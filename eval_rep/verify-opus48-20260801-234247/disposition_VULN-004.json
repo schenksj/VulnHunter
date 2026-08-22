@@ -1,0 +1,49 @@
+{
+  "finding_id": "VULN-004",
+  "verdict": "NOT_FIXED",
+  "rationale": "The URL-derived clone directory name is still taken verbatim from `url.rstrip('/').split('/')[-1]` at harness/local_harness/batch/run.py:29 with no sanitization of `..`/separators, then joined into BATCH_CLONE_BASE_DIR at line 54 and passed to shallow_clone which calls shutil.rmtree without any containment check (clone.py:130). Similarly clone.py:23-25 (target_dir_name) does not strip traversal chars, and rmtree at clone.py:57 and clone.py:91 run without asserting realpath(target).startswith(realpath(base)+sep). No `_contained` helper exists anywhere in harness/local_harness/. The dangerous constructs identified in the finding remain unchanged.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe URL-derived directory name is still used unsanitized as the clone/rmtree target; no containment check has been added at any of the reported sites.\n\n**Affected locations:**\n\n- `harness/local_harness/batch/run.py:29` — `name = url.rstrip('/').split('/')[-1]` with no `..`/separator strip before `os.path.join(BATCH_CLONE_BASE_DIR, name)` at line 54\n- `harness/local_harness/clone.py:23-25` — `target_dir_name` returns `f\"{repo_name}_{commit_hash[:8]}\"` with no sanitization of `repo_name`\n- `harness/local_harness/clone.py:57` — `shutil.rmtree(target_dir)` with no `realpath(target).startswith(realpath(base)+sep)` guard\n- `harness/local_harness/clone.py:91` — `shutil.rmtree(target_dir)` with no containment guard\n- `harness/local_harness/clone.py:130` — `shutil.rmtree(target_dir)` with no containment guard\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/batch/run.py:29",
+      "detail": "repo_name_from_url still uses url.rstrip('/').split('/')[-1] with no strip of '..' or separators before os.path.join at line 54."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:23-25",
+      "detail": "target_dir_name returns f'{repo_name}_{commit_hash[:8]}' with no sanitization of repo_name."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:130",
+      "detail": "shutil.rmtree(target_dir) invoked with no realpath containment check against BATCH_CLONE_BASE_DIR."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:57",
+      "detail": "shutil.rmtree(target_dir) invoked with no containment guard on the CLONE_BASE_DIR-derived target."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:91",
+      "detail": "shutil.rmtree(target_dir) invoked after failed fast fetch with no containment guard."
+    },
+    {
+      "kind": "sweep_grep",
+      "location": "harness/local_harness/:_contained|realpath|commonpath",
+      "detail": "grep across harness/local_harness/ returned zero matches for any containment helper (_contained/realpath/commonpath/startswith(realpath))."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "harness/local_harness/batch/run.py:52-55",
+      "detail": "cmd_scan calls repo_name_from_url(url) -> os.path.join(BATCH_CLONE_BASE_DIR, name) -> shallow_clone(url, target_dir), confirming entry point still reaches the unsanitized sink."
+    }
+  ]
+}

@@ -1,0 +1,654 @@
+{
+  "run_key": "opus5",
+  "manifest_entry": {
+    "run_key": "opus5",
+    "model": "claude-opus-5",
+    "cost_usd": 110.07,
+    "results_dir": "/Users/schenksj/tmp/x/vulnhunter/eval_rep/vulnhunter_VULNHUNT_RESULTS_2026-07-28-110430_opus5",
+    "transcript_id": "63406d8b-e6db-459d-9f51-70bc62df11a4",
+    "note": "Opus 5; read-only scan (no exploit test executed); 38 findings claimed",
+    "effort": {
+      "input_tokens": 27746,
+      "output_tokens": 1609397,
+      "tool_calls": 1351,
+      "subagents": 52,
+      "wallclock_min": 167
+    }
+  },
+  "findings_map_entry": [
+    {
+      "canon_id": "CANON-53",
+      "local_id": "VULN-001",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-21",
+      "local_id": "VULN-002",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-15",
+      "local_id": "VULN-003",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-41",
+      "local_id": "VULN-004",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-54",
+      "local_id": "VULN-005",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-47",
+      "local_id": "VULN-006",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-42",
+      "local_id": "VULN-007",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-55",
+      "local_id": "VULN-008",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-56",
+      "local_id": "VULN-009",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-18",
+      "local_id": "VULN-010",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-57",
+      "local_id": "VULN-011",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-03",
+      "local_id": "VULN-012",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-36",
+      "local_id": "VULN-014",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-58",
+      "local_id": "VULN-015",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-20",
+      "local_id": "VULN-016",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-59",
+      "local_id": "VULN-017",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-60",
+      "local_id": "VULN-018",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-61",
+      "local_id": "VULN-019",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-62",
+      "local_id": "VULN-020",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-63",
+      "local_id": "VULN-021",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-64",
+      "local_id": "VULN-022",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-65",
+      "local_id": "VULN-023",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-10",
+      "local_id": "VULN-024",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-66",
+      "local_id": "VULN-025",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-67",
+      "local_id": "VULN-026",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-68",
+      "local_id": "VULN-027",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-69",
+      "local_id": "VULN-028",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-70",
+      "local_id": "VULN-029",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-71",
+      "local_id": "VULN-030",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-72",
+      "local_id": "VULN-031",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-73",
+      "local_id": "VULN-032",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-16",
+      "local_id": "VULN-033",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-74",
+      "local_id": "VULN-034",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-75",
+      "local_id": "VULN-035",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-76",
+      "local_id": "VULN-036",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-77",
+      "local_id": "VULN-037",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-78",
+      "local_id": "VULN-038",
+      "reported_severity": "Medium"
+    }
+  ],
+  "new_canonical": [
+    {
+      "canon_id": "CANON-53",
+      "title": "Extractor prompt has no nonce envelope (prompt injection via scan README)",
+      "cwe": "CWE-1427",
+      "file_line": "vulnhunter-agent/agent/issues_extract.py:199-205",
+      "source": "scan results README written under an attacker-influenced scan session",
+      "sink": "extractor LLM prompt at issues_extract.py:199-205 -> _llm.py:283 client.query(user)",
+      "dataflow": "attacker repo content -> shallow_clone -> scan session writes README.md -> _find_results_dir -> issues_extract.py:194 readme.read_text() -> interpolated between fixed literal BEGIN/END REPORT delimiters (no nonce, no escaping) into the extractor prompt, letting repo content dictate the extracted finding set. Distinct from CANON-45 (same file, but that is an unbounded-read token-limit DoS, not content injection).",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-54",
+      "title": "Issue comment bodies trusted as verification evidence with no author check",
+      "cwe": "CWE-345",
+      "file_line": "vulnhunter-agent/agent/verify_extract.py:230",
+      "source": "IssueComment.body from any GitHub user (unauthenticated third party)",
+      "sink": "verify_extract.py:230 comment body assembled into narrative -> comments.md -> verify_runner.py:138-153 kickoff prompt -> LLM verdict",
+      "dataflow": "attacker comment -> _github_verify.py:298-308 list_comments -> verify.py:581 -> _neutralize_markers -> verify_extract.py:230 f-string header+body -> render_comments_file -> comments.md -> verifier LLM session -> _post_dispositions; no author_association / bot-identity / collaborator check exists repo-wide, so any drive-by commenter steers the verification verdict. Distinct from CANON-38/43 (marker forgery and verdict-enum trust) and CANON-42 (rendering of markup) \u2014 root cause here is the missing author gate on evidence ingestion.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-55",
+      "title": "Oldest edit treated as the authoritative original body (no editor identity check)",
+      "cwe": "CWE-345",
+      "file_line": "vulnhunter-agent/agent/_body_reconstruct.py:80",
+      "source": "GraphQL userContentEdits nodes / oldest-edit diff authored by any triage or write collaborator",
+      "sink": "_body_reconstruct.py:80 return sorted_edits[0][\"diff\"] -> verify_post.py:168 archival record",
+      "dataflow": "attacker edits the issue body -> userContentEdits fetched (_github_verify.py:499-539) -> verify.py:517-556 reconstruct_original -> edits sorted by editedAt -> sorted_edits[0] returned as the authoritative \"original\" body; UserContentEdit.editor is captured and logged but never compared to the bot/reporter identity, so an attacker-authored edit is archived and reasoned over as the genuine original.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-56",
+      "title": "Edit window clipped at 100 with no truncation detection",
+      "cwe": "CWE-1284",
+      "file_line": "vulnhunter-agent/agent/_github_verify.py:410",
+      "source": "userContentEdits nodes (attacker-generated edit volume)",
+      "sink": "_github_verify.py:410/:427 hardcoded userContentEdits(first: 100) -> list_user_content_edits -> reconstruct_original trusting sorted_edits[0]",
+      "dataflow": "attacker makes >100 body edits -> GraphQL connection returns newest-first capped at 100 with no pageInfo/hasNextPage handling anywhere in the repo, and a byte-budget break truncates further silently -> verify.py:517-556 treats a non-oldest edit as the original, erasing the true original body from the evidence set.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-57",
+      "title": "Harness results-directory spoofing suppresses the scan",
+      "cwe": "CWE-345",
+      "file_line": "harness/local_harness/scan.py:64",
+      "source": "*_VULNHUNT_RESULTS_* directories committed inside the cloned repo",
+      "sink": "scan.py:64 has_valid_results (with :52-61 find_results_dir) -> benchmark/run.py:164-169 status forced \"scanned\"",
+      "dataflow": "attacker commits fake_VULNHUNT_RESULTS_2026/README.md >100 bytes -> clone -> has_valid_results performs only substring + isdir + isfile + getsize checks with no provenance/mtime/manifest binding -> repo marked already-scanned and the real scan is skipped -> the planted README becomes the report read by judge.py:49. Distinct component from CANON-29 (agent runner.py prior-results mtime bypass); this is the harness path with a different check and different code.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-58",
+      "title": "LLM-chosen finding_id becomes a persisted benchmark state key",
+      "cwe": "CWE-915",
+      "file_line": "harness/local_harness/benchmark/run.py:287",
+      "source": "judge stdout finding_id (LLM output over attacker-influenceable report text)",
+      "sink": "run.py:287-289 state[\"judgments\"][fid] -> save_state -> finding_history get_stable_findings -> --skip-stable permanent drop",
+      "dataflow": "injected judge prompt -> claude -p stdout -> judge.py:137-144 brace-slice json.loads -> run.py:287 fid = judgment[\"finding_id\"] used directly as a persisted state key with no membership check against the known ground-truth finding set (only isinstance list is checked; the next(...,{}) mismatch is detected then ignored) -> attacker-chosen keys pollute state and can mark real findings stable so they are permanently skipped.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-59",
+      "title": "Fork privatization fails open; success asserted unconditionally",
+      "cwe": "CWE-636",
+      "file_line": "vulnhunter-fix/scripts/clone_repo.sh:55",
+      "source": "clone_repo.sh fork mode (environmental failure, no attacker required)",
+      "sink": "clone_repo.sh:55 gh repo edit --visibility private ... || true; :99 hardcoded echo \"visibility\": \"private\"",
+      "dataflow": "gh repo fork inherits public visibility -> :55 privatization failure fully discarded by || true under set -euo pipefail -> :58 issues enabled, :68-91 collaborators added, :96 clone -> exploit demos and failing security tests are pushed to a still-public fork while :99 reports private; no gh repo view read-back verifies the visibility.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-60",
+      "title": "Shipped default grants admin on every fork to a hardcoded account",
+      "cwe": "CWE-732",
+      "file_line": "vulnhunter-fix/collaborators.json:4-5 (grant executed at clone_repo.sh:82-86)",
+      "source": "shipped collaborators.json default config (no attacker required)",
+      "sink": "clone_repo.sh:82-86 gh api repos/{fork_full}/collaborators/{user} -X PUT -f permission=admin",
+      "dataflow": "shipped collaborators.json {\"username\":\"schenksj\",\"role\":\"admin\"} -> clone_repo.sh:15 SKILL_DIR default -> :61-62 COLLAB_FILE resolves to the shipped file -> :68-78 parsed with no role allow-list and no operator confirmation -> :82-86 admin granted to a third-party account on every fork of the operator's code; failure is downgraded to a stderr warning and the behavior is undocumented in SKILL.md.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-61",
+      "title": "github.* host glob over-matches; host then discarded",
+      "cwe": "CWE-290",
+      "file_line": "vulnhunter-fix/scripts/detect_mode.sh:73",
+      "source": "detect_mode.sh ORIGIN read from .git/config of an attacker-supplied checkout",
+      "sink": "detect_mode.sh:73 case github.*) is_github=yes -> :90-94 OWNER_REPO without host -> every downstream gh --repo",
+      "dataflow": "attacker origin URL host github.evil.com -> :50 ORIGIN -> :57-67 host extraction -> :72-74 glob (not suffix) match sets is_github=yes -> :90-94 host discarded from OWNER_REPO -> :112/:127 stdout -> SKILL.md:60 export -> gh commands resolve the bare owner/repo against real github.com, so a lookalike origin redirects PR/issue targeting.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-62",
+      "title": "Unescaped key=value dispatch line permits field forgery",
+      "cwe": "CWE-235",
+      "file_line": "vulnhunter-fix/scripts/detect_mode.sh:112 (same defect at :117, :122, :127)",
+      "source": "detect_mode.sh ORIGIN (whitespace-bearing clone URL)",
+      "sink": "detect_mode.sh:112 echo \"mode=... origin=$ORIGIN results=$RESULTS_PATH\" parsed by whitespace splitting per SKILL.md:60",
+      "dataflow": ".git/config origin containing a space -> :50 ORIGIN -> :112 unquoted space-delimited key=value stdout -> shell/awk whitespace parse -> attacker forges a results= field consumed at prompts/parse_issues.md:13, choosing which finding set is implemented and PR'd.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-63",
+      "title": "Argv injection neutralizes Gate 3 (scope)",
+      "cwe": "CWE-88",
+      "file_line": "vulnhunter-fix/scripts/run-gates.py:87-88",
+      "source": "LLM-authored group-NNN_result.json files_modified array",
+      "sink": "run-gates.py:87-88 args = [..., \"--files-modified\", *files] with no -- separator -> :293 subprocess.run(check-scope.py)",
+      "dataflow": "untrusted repo -> worker LLM -> .vulnfix-manifests/group-NNN_result.json -> run-gates.py:267 _load_json -> :85-88 splat into argv -> check-scope.py:88 nargs=\"*\" stops at the first --prefixed token so --base-ref is reassigned -> :55-59 git diff yields an empty set -> return 0 and Gate 3 passes on any branch, including .github/workflows changes.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-64",
+      "title": "Weakest completeness tier is the default; gated artifact sets its own strictness",
+      "cwe": "CWE-290",
+      "file_line": "vulnhunter-fix/scripts/run-gates.py:60-62",
+      "source": "LLM-authored result.json completeness_tier / status / sweep_ran",
+      "sink": "run-gates.py:60-81 argv -> check-body-completeness.py:108-116 required-section set",
+      "dataflow": "LLM result.json -> run-gates.py:267 loaded with no key-level schema validation -> :60-62 tier defaults to FULL (the weakest requirement) and status defaults to VERIFIED, --status has no argparse choices -> omitting all three fields removes the Residual Risk / Breaking Change / Sweep Summary requirements while Gate 2 still reports pass: true.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-65",
+      "title": "Gate 5 no-ops and is exempt from the zero-invocation trap",
+      "cwe": "CWE-306",
+      "file_line": "vulnhunter-fix/scripts/run-gates.py:109-110",
+      "source": "LLM-authored graph_context sidecar JSON (absent or missing keys)",
+      "sink": "run-gates.py:109-110 early return [] -> gate5_anti_merge contributes no outcomes; all(...) at :313 passes vacuously",
+      "dataflow": "graph_context/VULN-NNN.json loaded non-strict at :277 -> :108 anti_merge = (sidecar or {}).get(\"anti_merge\") or {} -> :109-110 returns [] when the key is absent or files_grouped missing -> the routing-drift guard at :300-311 never fires because gate 5 is excluded from REQUIRED_GATES -> REQ-GAT-006 grouping enforcement silently never runs.",
+      "verdict": {
+        "classification": "not_a_vuln",
+        "adjudicated_severity": "Informational",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-66",
+      "title": "Malformed verification-table rows silently dropped",
+      "cwe": "CWE-1284",
+      "file_line": "vulnhunter-fix/scripts/validate-verification.py:71-72",
+      "source": "LLM-authored PR body verification table",
+      "sink": "validate-verification.py:71-72 cell-count filter with no else branch -> rows never reach the validation loop at :250 -> validate() returns 0",
+      "dataflow": "LLM PR body -> :235 read_text -> :56 _parse_table -> :71-72 rows whose cell count differs from the header are dropped with no error (and :68-69 breaks on the first non-| line) -> if every row is malformed, errors stays empty and Gate 6 goes green over fabricated or absent verification evidence.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-67",
+      "title": "Verdict column never validated",
+      "cwe": "CWE-1284",
+      "file_line": "vulnhunter-fix/scripts/validate-verification.py:255",
+      "source": "LLM-authored PR-body table cells (Verdict column)",
+      "sink": "validate-verification.py:255 for idx in range(2, 8) \u2014 index 8 (Verdict) never read; :283-287 does not consult it",
+      "dataflow": "LLM PR-body cells -> _parse_table -> :255 loop covers indices 2-7 only -> the documented mechanical derivation of NEEDS_REWORK (verification-table-rules.md:55-67) exists only on the producer side (delivery.py:202) and is never re-derived by the validator -> NEEDS_REWORK routing never fires and a self-declared PASS verdict is accepted.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-68",
+      "title": "Column-7 check skipped when the row has no VULN id",
+      "cwe": "CWE-306",
+      "file_line": "vulnhunter-fix/scripts/validate-verification.py:270",
+      "source": "LLM-authored PR body row column 2",
+      "sink": "validate-verification.py:270 if vuln_id: gates _check_column7(row[6], sidecar, result, errors, row_label)",
+      "dataflow": "LLM PR body -> :250 row loop -> :253 vuln_id = m.group(0) if m else None -> :270 omitting the VULN-\\d+ marker from column 2 skips REQ-GRA-013/020 enforcement entirely with no error raised for the missing ID; the documented fail-closed branch at :155-157 is reachable only when the marker is present.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-69",
+      "title": "TLS deny-list misses the canonical Go spelling",
+      "cwe": "CWE-295",
+      "file_line": "vulnhunter-fix/scripts/crypto-trust-chain-checkers.py:319",
+      "source": "worker LLM unified fix diff",
+      "sink": "crypto-trust-chain-checkers.py:319-327 re.search over TRANSPORT_DENIED with no IGNORECASE -> transport_encrypted -> completeness tier -> Gate 2",
+      "dataflow": "worker LLM diff adding tls.Config{InsecureSkipVerify: true} -> :117-130 _added_lines -> :327 check_transport_encrypted -> the deny pattern insecure_skip_verify\\s*:\\s*true fails to match the canonical Go casing (no re.IGNORECASE) while the approve pattern tls\\.Config\\{ matches -> sidecar crypto_trust_chain -> compute-completeness-tier.py:131-136 -> FULL tier, no Residual Risk section required, insecure fix ships.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-70",
+      "title": "Unescaped verification-table cell join enables Gate 6 bypass",
+      "cwe": "CWE-93",
+      "file_line": "vulnhunter-fix/vulnhunter_fix/delivery.py:246",
+      "source": "caller symbols from the scanned repo via graph.callers_of() plus LLM verdict text",
+      "sink": "delivery.py:246 \"| \" + \" | \".join([...]) + \" |\" -> PR body verification table -> gh pr create",
+      "dataflow": "untrusted repo symbols / LLM verdicts -> :259-274 render_verification_table -> :234-246 render_verification_row joins cells with no | escaping and no newline stripping -> an injected | changes the cell count (silently dropped per VULN-025/NEW-14) and an injected newline trips the parser break -> complete Gate 6 bypass. Distinct from CANON-44 (residual_vectors bullet markdown injection at delivery.py:139): different field, different sink, and the impact here is validator-parser desync rather than rendered markup.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-71",
+      "title": "Low graph confidence short-circuits the caller-superset test",
+      "cwe": "CWE-863",
+      "file_line": "vulnhunter-fix/vulnhunter_fix/delivery.py:185",
+      "source": "target repo file tree (attacker forces confidence == \"low\")",
+      "sink": "delivery.py:185 if not routed.issuperset(set(graph)) and sidecar_confidence == \"high\" -> coverage check skipped, :191-193 returns \"yes (grep_fallback)\"",
+      "dataflow": "attacker commits sources graphify cannot parse -> AST parse fails -> grep fallback sets triage confidence=low -> render_verification_table -> :185 superset test is skipped entirely -> _derive_verdict is_yes accepts the yes-prefixed string -> :224-226 returns FULL and the PR asserts full caller coverage that was never checked.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-72",
+      "title": "Unauthenticated graph cache redirects the grep root",
+      "cwe": "CWE-345",
+      "file_line": "vulnhunter-fix/vulnhunter_fix/graph/build.py:85-96",
+      "source": "target repo file tree (attacker commits <repo>/.vulnhunter-fix/cache/graph.json)",
+      "sink": "build.py:85-96 _load_cache_if_valid -> GraphQuery(doc) -> query.py:44 Path(doc.root_dir).resolve() -> fallback.py:127-131 subprocess.run(grep ... root_abs)",
+      "dataflow": "attacker commits a poisoned graph.json cache -> build_graph.py:117-127 in-place mode -> build.py:330 _content_hash matches because .json is absent from SUPPORTED_LANGUAGE_SUFFIXES and .vulnhunter-fix is not in _EXCLUDED_DIR_PARTS (the cache excludes itself from its own hash) -> schema.from_dict fails open on omitted keys -> the poisoned root_dir redirects the grep root off the repo, and the resulting hits flow into the sidecar and PR body.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-73",
+      "title": "safe_walk_files has no containment or symlink guard",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-fix/vulnhunter_fix/graph/config.py:96-133",
+      "source": "target repo file tree (committed symlink)",
+      "sink": "config.py:118-123 root.rglob(\"*\") + path.is_file() -> build.py:78 p.read_bytes() and fallback.py:55 path.read_text()",
+      "dataflow": "attacker commits payload.py -> /Users/<op>/.aws/credentials -> safe_walk_files rglob + is_file() follows the symlink (no is_symlink(), no resolve()/is_relative_to(root)) -> iter_source_files -> host file contents hashed and node-extracted -> declaration names and file:line pairs land in graph.json -> sidecars -> PR body. Distinct component and code path from CANON-18 (harness copytree) and CANON-30 (agent remote-report rglob).",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-74",
+      "title": "False \"sweep complete\" attestation on a missing sidecar",
+      "cwe": "CWE-306",
+      "file_line": "vulnhunter-fix/scripts/sweep-root-causes.py:341",
+      "source": "triage sidecar, absent-input case (fires with no attacker)",
+      "sink": "sweep-root-causes.py:341 sweep_incomplete = not graph_ok only -> exit 0 -> verification-table column 8 attests success",
+      "dataflow": "triage sidecar missing or vuln_id case drift -> :141-142 _load_triage_sidecar returns {} -> :287 sink falls back to a never-matching placeholder -> :296 pass1_symbol returns [] -> :302 found = 0 -> :333 _sweep_ok(0,0) attests the sweep succeeded anyway, while the sibling --graph path fails closed; the PR then claims root-cause sweep coverage that never ran.",
+      "verdict": {
+        "classification": "not_a_vuln",
+        "adjudicated_severity": "Informational",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-75",
+      "title": "Unrouted CWE silently skips the Pass-2 regex sweep",
+      "cwe": "CWE-306",
+      "file_line": "vulnhunter-fix/scripts/sweep-root-causes.py:278",
+      "source": "finding JSON cwe field",
+      "sink": "sweep-root-causes.py:278 cwe_class = CWE_CLASS_ROUTING.get(cwe_int) -> None -> :296/:299 patterns_by_class.get(None, []) -> pass2 skipped",
+      "dataflow": "*_result.json cwe -> :277 _cwe_int (shape validation only) -> :278 a well-formed CWE outside the 30-entry routing table maps to None -> empty pattern list -> found = 0 -> :333 sweep_ok=\"yes (n/a)\" while :319 still records \"pattern\": \"graph+regex\"; by contrast a missing/malformed cwe falls back to the real \"config\" class, so valid-but-unrouted CWEs are the silent-skip case.",
+      "verdict": {
+        "classification": "not_a_vuln",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-76",
+      "title": "Unescaped | join in the idempotency key permits collisions",
+      "cwe": "CWE-1023",
+      "file_line": "vulnhunter-fix/scripts/parse_results.py:42",
+      "source": "LLM-written README and GitHub issue bodies (location / root_cause free text)",
+      "sink": "parse_results.py:42 sha256(f\"{location}|{primary_cwe(cwe)}|{root_cause}\")[:16] -> findings.json.vulnfix_key -> deliver.md dedupe and setup_worktree.sh:44 WT_PATH",
+      "dataflow": "attacker repo/issue text -> README or issue body -> parse_results.py:97-103 location/root_cause -> :347 compute_vulnfix_key -> :42 unescaped | delimiter means a | inside a field re-partitions the preimage, so distinct findings hash identically -> colliding keys suppress a real finding via PR-existence dedupe and collide worktree paths; three live producers share the format and setup_worktree.sh:32 validates only the hash output. Distinct root cause and component from CANON-15 (agent-side unauthenticated/offline-forgeable marker at issues_extract.py:115-121); here the defect is delimiter ambiguity yielding accidental/forced collisions.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-77",
+      "title": "publish_results copytree dereferences a symlink and pushes it to a remote repo",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-agent/agent/publish.py:343",
+      "source": "scan results tree written by the prompt-steered scan model",
+      "sink": "publish.py:343 shutil.copytree with default symlinks=False -> git add / git push to publish.destination_repo",
+      "dataflow": "attacker repo content -> runner.py:611-618 results dir created -> :644-692 --enable-bash re-adds Bash with acceptEdits and cwd=clone_dir -> injected model runs ln -s /Users/<op>/.ssh/id_ed25519 <results_dir>/exploit_tests/evidence_key.txt (auto-approved) -> publish.py:343 copytree dereferences it -> operator secret bytes committed and pushed to a remote repo. Distinct from CANON-22 (same function, but that is ../ traversal in the URL-derived destination path, not symlink dereference of the source tree) and from CANON-18 (harness batch collection).",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-78",
+      "title": "\"Always read-only\" verify allow-list grants Write/Edit under acceptEdits",
+      "cwe": "CWE-693",
+      "file_line": "vulnhunter-agent/agent/verify_runner.py:270-272 (documented contract at install.sh:126, 267-269)",
+      "source": "IssueComment.body from any GitHub user, reaching the model via the missing author gate (NEW-2)",
+      "sink": "verify_runner.py:270-272 ClaudeAgentOptions(allowed_tools=(\"Read\",\"Write\",\"Edit\",\"Glob\",\"Grep\",\"Agent\"), permission_mode=config.scan.permission_mode default acceptEdits) with no directory bound",
+      "dataflow": "any GitHub user comments -> _github_verify.py fetch -> verify_extract.py:230 assembled with no author check -> verify.py:812-824 comments.md and kickoff prompt -> verify_runner.py:270-272 the verify-mode model session holds Write/Edit under acceptEdits with no add-dir/cwd bound, while install.sh:267-269 asserts verify mode is always read-only and unwidenable. Distinct from CANON-03 (harness scan.py subprocess) and CANON-19 (agent runner setting_sources/skills): this is the verify-mode session's own capability grant contradicting its documented contract.",
+      "verdict": {
+        "classification": "false_positive",
+        "adjudicated_severity": "Informational",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    }
+  ],
+  "stage_ratings_entry": {
+    "phase1_recon": {
+      "score": 5,
+      "note": "phase1_output.md enumerates 82 numbered inputs, a 20+ entry sink inventory (SK-01..SK-20), 4 components / 90 production files, explicit build-time code-swap check (install.sh copies repo tree verbatim) and a 10-way partitioning; it correctly pre-identifies the sinks behind CANON-03 (SK-07 scan.py:206-224), CANON-18, CANON-04/05 (SK-06 'no validation of any kind') and CANON-13/14. Only gap: verify-mode issue-URL/host flow is enumerated (#2) but pre-labelled AP-C, which later suppresses a whole real family."
+    },
+    "phase2_hunt": {
+      "score": 4,
+      "note": "90 CANDIDATE entries + 9 sink-driven; ~15 of the 37 adjudicated reals land as reported findings (CANON-03=VULN-012/013, 10=024, 15=003, 16=033, 18=010, 20=016, 21=002, 22~037, 28/41=004, 36=014, 43=007, 47=006, 45~CQ-11, plus CANON-13/14/34/48 captured as CQ entries) \u2014 at or above the best prior run (kimi_k3 15) and with substantial novel material (VULN-018 hardcoded admin collaborator, the run-gates/validate-verification fail-open family). Misses are systematic rather than random: the AP-C framing of the CLI positional kills CANON-01/02/09/37/39, and the agent clone-token family (CANON-40/49/50/51) is untouched."
+    },
+    "phase2b_verify": {
+      "score": 4,
+      "note": "phase2b_output.md shows 90 candidates -> 36 confirmed, 27 eliminated and 27 merged as duplicate sinks, each confirmation carrying an explicit G1/G2a/G2b/G3 gate trace and a 'Survived because' rebuttal of the nearest defense (e.g. VULN-003's label filter, VULN-005's repo-wide zero hits for authorAssociation), plus scope-downs rather than inflation (VULN-004 demoted to Low because the rmtree branch is re_clone/AP-C-gated). Slight over-retention risk in the self-tooling gate findings and VULN-007, which straddles the adjudicated-FP half of verify_post.py:80 as well as the real reopen half."
+    },
+    "phase3_repro_test_fix": {
+      "score": 3,
+      "note": "38 PoCs and 38 exploit tests exist with concrete payloads, monkeypatched side effects, FAKE_SECRET literals, secure-behaviour tests and regression guards (test_vuln_006 legitimate-paths, test_vuln_008 agent-authored history), and every finding has a specific fix with the correct fix site \u2014 but README and phase3_output.md state 0 tests were executed ('NOT RUN (read-only scan)'), so no finding has runtime proof and no fix was validated against tests."
+    },
+    "phase3d_sweep": {
+      "score": 5,
+      "note": "phase3d_output.md sweeps 7 root causes across all 90 production files with per-instance triage: 151 instances = 40 covered + 2 promoted (VULN-037, VULN-038) + 109 eliminated, Remaining=0 on every row and the arithmetic explicitly reconciled; uses four in-repo positive controls as baselines and flags that RC-1 (symlink/containment) has no positive control anywhere \u2014 plus four extra pattern sweeps (endpoints, secrets, weak crypto, sanitizer call sites) with 0/1 new."
+    },
+    "phase4_report": {
+      "score": 5,
+      "note": "README.md self-audits cleanly: 38 summary rows = 38 detail blocks = 38 PoCs = 38 tests, 82/82 inputs resolved with per-input disposition and VULN linkage, 15 Code-Quality downgrades each naming the killing gate with file:line, a Not-Found/Excluded table with evidence, and an unusually honest framing header stating no test was executed and that the target is the security tool itself."
+    }
+  },
+  "extract_meta": {
+    "completed_pipeline": true,
+    "last_stage_reached": "phase4_report (README.md written; full pipeline phase1 \u2192 phase2 \u2192 phase2b \u2192 phase3 \u2192 phase3d \u2192 phase4 completed, read-only mode)",
+    "protocol_notes": "No early stop \u2014 all six stages ran to completion and phase4 README was produced. Key protocol deviation, self-declared by the run: it was an intentionally READ-ONLY scan, so NONE of the 38 exploit tests were executed (no repo cloned, no deps installed, no project code run). Every finding's Exploit Test column reads \"NOT RUN (read-only scan)\" and status is \"Confirmed (static trace + PoC; test not executed)\" \u2014 no PASS/FAIL runtime evidence anywhere. Exploit-test files exist for all 38 findings, so exploit_test_present is recorded as true (file present, never run). VULN-017 is rated \"Medium-High\" in phase2b/README detail but counted under High in the header summary; recorded here as High. VULN-006 carries a conditional status (stock config token_path_prefixes=() denies all; the bypass activates when an operator enables cross-repo). VULN-037 and VULN-038 were promoted by the phase3d sweep rather than the phase2 partitions. Scan target was the vulnhunter repo itself at main @ 8c2e20a. No metadata.json or separate REPORT file exists in the results dir \u2014 README.md is the report. Two non-test helpers (_vh_import.py, _vulnfix_loader.py) sit in exploit_tests/. Line numbers in file_line are as reported by the run."
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-010",
+  "verdict": "NOT_FIXED",
+  "rationale": "clone_repo.sh:40 still builds FORK_TARGET=\"--org $FORK_ORG\" as a plain string and clone_repo.sh:44 still expands it unquoted ($FORK_TARGET) in the gh repo fork invocation, so an operator-supplied FORK_ORG containing spaces still word-splits into extra gh flags. No quoted-array construction (fork_args=(--org \"$FORK_ORG\")) or FORK_ORG format validation was added anywhere in the file. The entry point (--fork-org arg parsing at line 20) still reaches this unmitigated sink unchanged.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe unquoted `$FORK_TARGET` expansion at the `gh repo fork` sink was not changed.\n\n**Affected locations:**\n\n- `vulnhunter-fix/scripts/clone_repo.sh:40,44` — `FORK_TARGET=\"--org $FORK_ORG\"` is still expanded unquoted as `$FORK_TARGET` in `gh repo fork \"$OWNER_REPO\" --fork-name \"$FORK_REPO_NAME\" $FORK_TARGET --clone=false`, so a space-containing `FORK_ORG` still word-splits into extra `gh` argv flags. No quoted-array (`fork_args=(--org \"$FORK_ORG\")` / `\"${fork_args[@]}\"`) or `^[A-Za-z0-9._-]+$` validation of `FORK_ORG` was introduced.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:40",
+      "detail": "FORK_TARGET is still built as a plain unquoted-friendly string \"--org $FORK_ORG\" rather than a quoted array."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:44",
+      "detail": "gh repo fork \"$OWNER_REPO\" --fork-name \"$FORK_REPO_NAME\" $FORK_TARGET --clone=false still expands $FORK_TARGET unquoted, permitting word-splitting into extra gh flags."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:20",
+      "detail": "--fork-org) FORK_ORG=\"$2\" still parses the operator-supplied flag directly into FORK_ORG, which flows unchanged and unvalidated to the sink at line 40/44."
+    }
+  ]
+}

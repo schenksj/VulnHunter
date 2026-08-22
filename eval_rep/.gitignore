@@ -1,0 +1,2 @@
+# merge_run.py writes these before each merge; the committed data files are authoritative
+eval/*.json.bak

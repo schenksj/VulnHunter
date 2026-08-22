@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-011",
+  "verdict": "NOT_FIXED",
+  "rationale": "In vulnhunter-agent/agent/issues_render.py:242-256, _render_clean_scan still builds the fields dict with raw attacker-influenceable values (SCAN_ID, REPO_SLUG, COMMIT_SHA, APP_ID, MODEL_VERSION, SKILL_VERSION) and substitutes them into the template verbatim via body.replace, whereas the findings render path (lines 136-150) routes every field through _sanitize_for_issue_body. The asymmetry the finding describes persists on main @ 8c2e20a.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe clean-scan template still substitutes attacker-influenceable fields verbatim while the findings path sanitizes them, so the markup-injection asymmetry remains.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/issues_render.py:242-256` — `_render_clean_scan` builds `SCAN_ID`/`REPO_SLUG`/`COMMIT_SHA`/`APP_ID`/`MODEL_VERSION`/`SKILL_VERSION` fields with raw values and applies `body.replace(...)` without routing through `_sanitize_for_issue_body` (contrast with the findings render at lines 136-150).\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/issues_render.py:242",
+      "detail": "_render_clean_scan fields dict passes ctx.scan_id/repo_slug/commit_sha_short/app_id/model_version/skill_version raw."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/issues_render.py:254",
+      "detail": "body.replace('{'+key+'}', value) substitutes raw values verbatim; no _sanitize_for_issue_body call in the clean-scan path."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/issues_render.py:136",
+      "detail": "Findings render path wraps every attacker-influenceable field in _sanitize_for_issue_body; the clean-scan path (line 242-256) does not, preserving the reported asymmetry."
+    }
+  ]
+}

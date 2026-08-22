@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-008",
+  "verdict": "NOT_FIXED",
+  "rationale": "vulnhunter-agent/agent/verify.py:909 still constructs allowed_hosts=(host, *config.verify.allowed_clone_hosts) where `host` is the attacker-derived issue host (verify.py:188-194, no allowlist gate against config.github.host). The proposed fix (drop the attacker host, or pin at the entry point per VULN-001) is absent on main @ 8c2e20a. reachability confirmed: run_verify -> _process_clone_request passes the attacker-derived host straight into resolve_repo_hint (verify.py:1001).",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe repo-hint preflight clone still seeds its host allowlist with the attacker-derived issue host; neither the VULN-001 entry-point host pin nor a local defense at the sink is present on main.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify.py:909` — `allowed_hosts=(host, *config.verify.allowed_clone_hosts)` where `host` is derived from the attacker issue URL (verify.py:188-194, no allowlist against `config.github.host`).\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify.py:909",
+      "detail": "Sink still reads `allowed_hosts=(host, *config.verify.allowed_clone_hosts)` — attacker-derived issue host still seeded."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/verify.py:188-194",
+      "detail": "`host` is taken directly from issue URLs via `ghv.issue_host(u)` with no allowlist gate against `config.github.host`, then flows to line 909."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/verify.py:1001",
+      "detail": "_process_clone_request forwards allowed_hosts into resolve_repo_hint, confirming the reported entry-point-to-sink chain still exists."
+    }
+  ]
+}

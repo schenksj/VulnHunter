@@ -1,0 +1,39 @@
+{
+  "finding_id": "VULN-001",
+  "verdict": "NOT_FIXED",
+  "rationale": "The proposed host-allowlist gate was never added. In vulnhunter-agent/agent/verify.py:188-194 the verify host is still taken directly from the attacker-supplied issue URL (`ghv.issue_host(u)`) with no comparison to `config.github.host`, and that raw `host` is passed straight into `clone_target_repo(..., github_host=host, ...)` at verify.py:307-313, which flows into `inject_token` inside clone.py. Likewise `_github_verify.get_issue` (agent/_github_verify.py:246) builds `api_base(host)` from the same unvalidated host. Both sinks named in the report are unchanged from the pre-fix description.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nNo host allowlist gate was added after host resolution; the scan token is still forwarded to whatever host the attacker's issue URL specifies.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify.py:188-194` — `host = next(iter(hosts))` derived from `ghv.issue_host(u)` with no check against `config.github.host`\n- `vulnhunter-agent/agent/verify.py:307-313` — `clone_target_repo(..., github_host=host, ...)` forwards the unvalidated attacker host into the token-bearing clone path (`inject_token` in clone.py)\n- `vulnhunter-agent/agent/_github_verify.py:246` — `api_base(host)` builds the REST base URL from the same unvalidated host, and the Bearer `scan_token` client (verify.py:197) is used against it\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify.py:188-194",
+      "detail": "host is taken from ghv.issue_host(u) (attacker-controlled issue URL) with no comparison to config.github.host or any allowlist before use."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/_github_verify.py:246",
+      "detail": "get_issue builds url = f\"{api_base(host)}/repos/...\" from the unvalidated attacker host; api_base() (agent/_github.py:24-32) performs no allowlist check either."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/verify.py:307-313",
+      "detail": "clone_target_repo(target_repo_url, ..., github_token=scan_token, github_host=host, ...) forwards the same unvalidated attacker host, which verify_resolve.clone_target_repo passes to clone.py's shallow_clone/clone_at_commit -> inject_token."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/clone.py:98-103",
+      "detail": "inject_token(repo_url, github_token, github_host, allowed_path_prefixes=allowed_token_path_prefixes) still attaches the token whenever github_host matches the caller-supplied (here attacker-derived) host; no independent allowlist gate exists upstream of this call for the target-repo clone path."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/verify.py:197",
+      "detail": "make_client(scan_token, ...) creates the Bearer-token client used for all subsequent REST/GraphQL calls against the unvalidated host, confirming the entry point is still wired end-to-end to both sinks."
+    }
+  ]
+}

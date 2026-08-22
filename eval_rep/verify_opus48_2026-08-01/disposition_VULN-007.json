@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-007",
+  "verdict": "NOT_FIXED",
+  "rationale": "BASE_BRANCH ($3) is still used unvalidated at vulnhunter-fix/scripts/setup_worktree.sh:107 (git fetch origin \"$BASE_BRANCH:$BASE_BRANCH\") and :109 (git worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\") with no ref-format check and no `--` separator, while KEY (line 32) and SLUG (line 46) do have guards. sink_mitigated fails, so downstream gates are not meaningfully evaluable and are recorded as skipped/n-a per the verdict mapping.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nBASE_BRANCH is still passed unvalidated into `git fetch`/`git worktree add`, unlike the KEY and SLUG parameters which already have guards.\n\n**Affected locations:**\n\n- `vulnhunter-fix/scripts/setup_worktree.sh:107` — `git -C \"$REPO_ROOT\" fetch origin \"$BASE_BRANCH:$BASE_BRANCH\"` still accepts a leading-dash `$BASE_BRANCH` with no ref-format/dash guard and no `--` separator\n- `vulnhunter-fix/scripts/setup_worktree.sh:109` — `git -C \"$REPO_ROOT\" worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\"` still accepts an unvalidated `$BASE_BRANCH` as the final operand, enabling option injection\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | ✗ | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "fail",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/setup_worktree.sh:107",
+      "detail": "git fetch origin \"$BASE_BRANCH:$BASE_BRANCH\" uses BASE_BRANCH with no ref-format validation and no -- separator."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/setup_worktree.sh:109",
+      "detail": "git worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\" passes BASE_BRANCH as the final operand with no dash/allowlist guard, unlike KEY (line 32, regex-gated) and SLUG (line 46, sanitized)."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-fix/scripts/setup_worktree.sh:28",
+      "detail": "BASE_BRANCH=\"${3:-}\" is the raw positional arg (or later derived from origin/HEAD / main / master / current branch) and flows unmodified to lines 107 and 109."
+    }
+  ]
+}

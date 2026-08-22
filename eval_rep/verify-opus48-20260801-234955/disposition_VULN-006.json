@@ -1,0 +1,39 @@
+{
+  "finding_id": "VULN-006",
+  "verdict": "NOT_FIXED",
+  "rationale": "OWNER_REPO in vulnhunter-fix/scripts/clone_repo.sh:27 and check_repo_access.sh:11 is still derived from the URL via sed with no shape validation, then passed unquoted-with-respect-to-argv-separator into `gh repo fork \"$OWNER_REPO\"` (clone_repo.sh:44) and `gh api \"repos/${OWNER_REPO}\"` (check_repo_access.sh:15). No `^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$` allowlist and no `--` separator have been added, so a leading-dash OWNER_REPO still option-injects and `../..` still traverses the API path. The fix strategy was not applied.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe sed-derived `OWNER_REPO` is still passed to `gh` argv and API paths with no well-formedness check and no `--` separator.\n\n**Affected locations:**\n\n- `vulnhunter-fix/scripts/clone_repo.sh:27` — `OWNER_REPO=$(echo \"$REPO_URL\" | sed -E '...')` with no `^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$` guard.\n- `vulnhunter-fix/scripts/clone_repo.sh:44` — `gh repo fork \"$OWNER_REPO\" ...` with no `--` before the operand, so a leading-dash value option-injects.\n- `vulnhunter-fix/scripts/check_repo_access.sh:11` — same unvalidated sed extraction of `OWNER_REPO`.\n- `vulnhunter-fix/scripts/check_repo_access.sh:15` — `gh api \"repos/${OWNER_REPO}\"` interpolates unchecked value into the API path (`../..` traversal remains possible).\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.\n",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:27",
+      "detail": "OWNER_REPO derived via `sed -E 's|.*github\\.com[:/]||; s|\\.git$||; s|/tree/.*||'` with no shape validation."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:44",
+      "detail": "`gh repo fork \"$OWNER_REPO\" --fork-name \"$FORK_REPO_NAME\" $FORK_TARGET --clone=false` — no `--` separator before OWNER_REPO; leading-dash value option-injects."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/check_repo_access.sh:11",
+      "detail": "OWNER_REPO extracted via sed with same regex; still no validation."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/check_repo_access.sh:15",
+      "detail": "`gh api \"repos/${OWNER_REPO}\"` interpolates unchecked value into the API path (path traversal possible)."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:8-27",
+      "detail": "Entry point receives REPO_URL as $1 and reaches sink at line 44 unchanged — code path intact."
+    }
+  ]
+}

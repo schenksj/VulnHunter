@@ -1,0 +1,24 @@
+{
+  "finding_id": "VULN-002",
+  "verdict": "NOT_FIXED",
+  "rationale": "The sink at harness/local_harness/clone.py:136-138 is unchanged: subprocess.run invokes [\"git\", \"clone\", \"--depth\", \"1\", url, target_dir] with no `--` separator, no scheme allowlist, and no GIT_ALLOW_PROTOCOL env restriction. The entry point in harness/local_harness/batch/run.py:52-55 also still passes REPO_LIST URLs to shallow_clone without validating scheme or host, leaving both git option-injection (--upload-pack=...) and transport-helper (ext::sh -c ...) RCE paths intact.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe reported argv/transport-injection sink remains unchanged in the current tree: no `--` separator, no URL scheme/host allowlist, and no `GIT_ALLOW_PROTOCOL` restriction on the subprocess.\n\n**Affected locations:**\n\n- `harness/local_harness/clone.py:136-138` — `subprocess.run([\"git\", \"clone\", \"--depth\", \"1\", url, target_dir], ...)` still accepts an attacker-controlled `url` with no `--` and no scheme allowlist.\n- `harness/local_harness/batch/run.py:52-55` — REPO_LIST URLs flow into `shallow_clone` without scheme or host validation at the entry point.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:136",
+      "detail": "subprocess.run([\"git\", \"clone\", \"--depth\", \"1\", url, target_dir], ...) unchanged; no `--` separator, no scheme allowlist, no GIT_ALLOW_PROTOCOL env."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "harness/local_harness/batch/run.py:52",
+      "detail": "cmd_scan iterates REPO_LIST URLs and calls shallow_clone(url, ...) with no scheme/host validation, confirming attacker-controlled URL still reaches the sink."
+    }
+  ]
+}

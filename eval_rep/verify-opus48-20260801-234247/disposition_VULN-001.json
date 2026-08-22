@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-001",
+  "verdict": "NOT_FIXED",
+  "rationale": "verify.py:194 still assigns `host = next(iter(hosts))` from the attacker-controlled issue URL with no allowlist against `config.github.host`; the value flows unchanged into make_client (verify.py:197), api_base (invoked via _github_verify.py:246), and clone_target_repo(..., github_host=host) (verify.py:312) which calls inject_token at clone.py:98. _github.api_base at _github.py:24-32 also lacks any allowlist and constructs `https://<host>/api/v3` for any non-github.com host. The prescribed host allowlist gate at verify.py:194 has not been added.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe verify-mode host is still taken from the attacker-controlled issue URL with no allowlist gate, and continues to flow into `make_client`, `api_base`, and `inject_token`.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify.py:194` — `host = next(iter(hosts))` derived from attacker issue URL with no check against `config.github.host`\n- `vulnhunter-agent/agent/verify.py:197,312` — attacker host passed to `make_client(scan_token, ...)` and `clone_target_repo(..., github_host=host)` which invokes `inject_token` at `clone.py:98`\n- `vulnhunter-agent/agent/_github.py:24-32` — `api_base(host)` still returns `https://<host>/api/v3` for any non-github.com host with no allowlist\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify.py:194",
+      "detail": "host = next(iter(hosts)) taken from attacker-controlled issue URL with no allowlist gate against config.github.host"
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/_github.py:24-32",
+      "detail": "api_base(host) unchanged; still builds https://<host>/api/v3 for any non-github.com host with no allowlist"
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/verify.py:197,312",
+      "detail": "host flows to make_client(scan_token, ...) and clone_target_repo(..., github_host=host); latter calls inject_token at clone.py:98 with attacker host"
+    }
+  ]
+}

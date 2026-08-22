@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-010",
+  "verdict": "NOT_FIXED",
+  "rationale": "The reported sink is unchanged at vulnhunter-fix/scripts/clone_repo.sh:40 and :44. FORK_TARGET is still constructed as a single string `--org $FORK_ORG` and expanded unquoted in `gh repo fork ... $FORK_TARGET`, and FORK_ORG receives no shape validation. Word-splitting from FORK_ORG can still inject additional gh flags, exactly as originally reported.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe unquoted-expansion sink at `vulnhunter-fix/scripts/clone_repo.sh:40,44` is unchanged; FORK_ORG still word-splits into additional `gh` flags.\n\n**Affected locations:**\n\n- `vulnhunter-fix/scripts/clone_repo.sh:40` — `FORK_TARGET=\"--org $FORK_ORG\"` still built as a single string with no validation of `FORK_ORG`.\n- `vulnhunter-fix/scripts/clone_repo.sh:44` — `gh repo fork ... $FORK_TARGET --clone=false` still expands `$FORK_TARGET` unquoted, allowing flag injection.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:40",
+      "detail": "FORK_TARGET=\"--org $FORK_ORG\" is still a single string built from unvalidated FORK_ORG."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:44",
+      "detail": "gh repo fork ... $FORK_TARGET --clone=false expands $FORK_TARGET unquoted; word-split flag injection still possible."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:20",
+      "detail": "--fork-org value is captured into FORK_ORG via `FORK_ORG=\"$2\"` with no ^[A-Za-z0-9._-]+$ validation, reaching the sink unchanged."
+    }
+  ]
+}

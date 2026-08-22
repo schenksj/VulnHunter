@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-005",
+  "verdict": "NOT_FIXED",
+  "rationale": "The reported sink at vulnhunter-agent/agent/verify.py:322-328 still calls stage_report(target_repo_url, records[0].markers.results_dir, ...) with the attacker-authored results_dir marker and no independent derivation of expected (owner, repo, scan_id) from the verify invocation. The stage_report implementation at vulnhunter-agent/agent/verify_resolve.py:201-255 explicitly documents this as 'accepted risk' in a docstring (lines 218-232) deferring authenticity enforcement to a wrapping orchestrator, but no in-process check, marker binding, or signature verification was added — the code path is unchanged from the vulnerable form.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe verify path still hands the attacker-controlled `results_dir` marker to `stage_report` with no authenticity binding; the code was annotated as 'accepted risk' but no in-process mitigation was added.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify.py:322-328` — `stage_report(target_repo_url, records[0].markers.results_dir, ...)` still trusts the attacker-authored marker with no derived-expected match.\n- `vulnhunter-agent/agent/verify_resolve.py:201-255` — `stage_report` accepts `results_dir_name` and downloads it; docstring at lines 218-232 declares the CWE-345 risk 'accepted' and deferred to an orchestrator wrapper, no signature/HMAC or expected-scan-id gate present.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | ✗ | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "fail",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify.py:322",
+      "detail": "stage_report is still invoked with records[0].markers.results_dir; no independent (owner, repo, scan_id) derivation or comparison guards the call."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify_resolve.py:218",
+      "detail": "Docstring explicitly labels the marker-trust behavior 'accepted risk' and defers enforcement to an external orchestrator; no code-level authenticity check was added."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/verify_resolve.py:236",
+      "detail": "download_named_report is called with attacker-supplied results_dir_name unchanged, so the class (attacker steering the verified report) remains intact."
+    }
+  ]
+}

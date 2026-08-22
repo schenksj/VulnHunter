@@ -1,0 +1,34 @@
+{
+  "finding_id": "VULN-007",
+  "verdict": "NOT_FIXED",
+  "rationale": "setup_worktree.sh still passes $BASE_BRANCH straight into `git fetch origin \"$BASE_BRANCH:$BASE_BRANCH\"` at line 107 and `git worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\"` at line 109 with no leading-dash guard, no `git check-ref-format` validation, and no `--` separator. Only KEY (line 32) and SLUG (line 46) are validated; BASE_BRANCH from $3 (line 28) reaches the git argv unchecked, so a value like `--upload-pack=...` still option-injects. The reported sink is unchanged from the pre-fix state.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nBASE_BRANCH from $3 is still passed unvalidated to git fetch and git worktree add, with no leading-dash guard, no git ref-format check, and no `--` separator.\n\n**Affected locations:**\n\n- `vulnhunter-fix/scripts/setup_worktree.sh:107` — `git ... fetch origin \"$BASE_BRANCH:$BASE_BRANCH\"` with unvalidated $BASE_BRANCH\n- `vulnhunter-fix/scripts/setup_worktree.sh:109` — `git ... worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\"` with unvalidated $BASE_BRANCH\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/setup_worktree.sh:107",
+      "detail": "git fetch origin \"$BASE_BRANCH:$BASE_BRANCH\" — BASE_BRANCH ($3) still unvalidated; no leading-dash guard, no check-ref-format, no `--` separator."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/setup_worktree.sh:109",
+      "detail": "git worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\" — unvalidated BASE_BRANCH placed as final positional argv."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/setup_worktree.sh:28",
+      "detail": "BASE_BRANCH=\"${3:-}\" with no subsequent shape/ref-format validation (contrast KEY guard at line 32 and SLUG sanitizer at line 46)."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-fix/scripts/setup_worktree.sh:106-109",
+      "detail": "Entry-point flow $3 -> BASE_BRANCH -> git fetch/git worktree add is still intact and reachable."
+    }
+  ]
+}

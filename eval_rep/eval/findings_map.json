@@ -1,0 +1,1457 @@
+{
+  "schema_version": 1,
+  "note": "Join table: for each run, which canonical vulns it reported and at what severity. Append a new run's list here (from the extract/reconcile step) to include it.",
+  "runs": {
+    "opus48": [
+      {
+        "canon_id": "CANON-01",
+        "local_id": "VULN-001",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-02",
+        "local_id": "VULN-005",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-04",
+        "local_id": "VULN-003",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-05",
+        "local_id": "VULN-002",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-06",
+        "local_id": "VULN-004",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-07",
+        "local_id": "VULN-011",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-11",
+        "local_id": "VULN-008",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-12",
+        "local_id": "VULN-006",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-13",
+        "local_id": "VULN-010",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-14",
+        "local_id": "VULN-007",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-15",
+        "local_id": "VULN-009",
+        "reported_severity": "Low"
+      }
+    ],
+    "glm52_run2": [
+      {
+        "canon_id": "CANON-01",
+        "local_id": "VULN-001",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-02",
+        "local_id": "VULN-002",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-03",
+        "local_id": "VULN-006",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-04",
+        "local_id": "VULN-007",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-06",
+        "local_id": "VULN-005",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-10",
+        "local_id": "VULN-003",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-16",
+        "local_id": "VULN-004",
+        "reported_severity": "Low"
+      }
+    ],
+    "kimi": [
+      {
+        "canon_id": "CANON-01",
+        "local_id": "VULN-007",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-02",
+        "local_id": "VULN-008",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-07",
+        "local_id": "VULN-002",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-08",
+        "local_id": "VULN-006",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-09",
+        "local_id": "VULN-009",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-17",
+        "local_id": "VULN-010",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-22",
+        "local_id": "VULN-001",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-23",
+        "local_id": "VULN-003",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-24",
+        "local_id": "VULN-004",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-25",
+        "local_id": "VULN-005",
+        "reported_severity": "Medium"
+      }
+    ],
+    "glm52_run1": [
+      {
+        "canon_id": "CANON-02",
+        "local_id": "VULN-004",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-03",
+        "local_id": "VULN-001",
+        "reported_severity": "Critical"
+      },
+      {
+        "canon_id": "CANON-09",
+        "local_id": "VULN-005",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-10",
+        "local_id": "VULN-008",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-18",
+        "local_id": "VULN-002",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-19",
+        "local_id": "VULN-003",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-20",
+        "local_id": "VULN-006",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-21",
+        "local_id": "VULN-007",
+        "reported_severity": "Low"
+      }
+    ],
+    "nemotron": [
+      {
+        "canon_id": "CANON-08",
+        "local_id": "VULN-001",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-26",
+        "local_id": "VULN-002",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-27",
+        "local_id": "VULN-003",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-28",
+        "local_id": "VULN-004",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-29",
+        "local_id": "VULN-005",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-30",
+        "local_id": "VULN-006",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-31",
+        "local_id": "VULN-007",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-32",
+        "local_id": "VULN-008",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-33",
+        "local_id": "VULN-009",
+        "reported_severity": "Medium"
+      }
+    ],
+    "glm52_run3": [
+      {
+        "canon_id": "CANON-03",
+        "local_id": "VULN-001",
+        "reported_severity": "Critical"
+      },
+      {
+        "canon_id": "CANON-20",
+        "local_id": "VULN-002",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-18",
+        "local_id": "VULN-003",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-34",
+        "local_id": "VULN-004",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-35",
+        "local_id": "VULN-005",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-36",
+        "local_id": "VULN-006",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-37",
+        "local_id": "VULN-007",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-09",
+        "local_id": "VULN-008",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-02",
+        "local_id": "VULN-009",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-38",
+        "local_id": "VULN-010",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-25",
+        "local_id": "VULN-011",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-21",
+        "local_id": "VULN-012",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-39",
+        "local_id": "VULN-013",
+        "reported_severity": "Medium"
+      }
+    ],
+    "opus2": [
+      {
+        "canon_id": "CANON-40",
+        "local_id": "VULN-001",
+        "reported_severity": "Critical"
+      },
+      {
+        "canon_id": "CANON-41",
+        "local_id": "VULN-002",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-21",
+        "local_id": "VULN-003",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-42",
+        "local_id": "VULN-004",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-02",
+        "local_id": "VULN-005",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-43",
+        "local_id": "VULN-006",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-44",
+        "local_id": "VULN-007",
+        "reported_severity": "Low"
+      }
+    ],
+    "kimi_k3": [
+      {
+        "canon_id": "CANON-28",
+        "local_id": "VULN-001",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-15",
+        "local_id": "VULN-002",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-29",
+        "local_id": "VULN-003",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-25",
+        "local_id": "VULN-004",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-21",
+        "local_id": "VULN-005",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-45",
+        "local_id": "VULN-006",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-46",
+        "local_id": "VULN-007",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-47",
+        "local_id": "VULN-008",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-48",
+        "local_id": "VULN-009",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-30",
+        "local_id": "VULN-011",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-16",
+        "local_id": "VULN-013",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-10",
+        "local_id": "VULN-014",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-49",
+        "local_id": "VULN-015",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-50",
+        "local_id": "VULN-016",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-51",
+        "local_id": "VULN-017",
+        "reported_severity": "Low"
+      }
+    ],
+    "qwen37_max": [
+      {
+        "canon_id": "CANON-13",
+        "local_id": "VULN-001",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-52",
+        "local_id": "VULN-002",
+        "reported_severity": "Low"
+      }
+    ],
+    "opus5": [
+      {
+        "canon_id": "CANON-53",
+        "local_id": "VULN-001",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-21",
+        "local_id": "VULN-002",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-15",
+        "local_id": "VULN-003",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-41",
+        "local_id": "VULN-004",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-54",
+        "local_id": "VULN-005",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-47",
+        "local_id": "VULN-006",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-42",
+        "local_id": "VULN-007",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-55",
+        "local_id": "VULN-008",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-56",
+        "local_id": "VULN-009",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-18",
+        "local_id": "VULN-010",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-57",
+        "local_id": "VULN-011",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-03",
+        "local_id": "VULN-012",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-36",
+        "local_id": "VULN-014",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-58",
+        "local_id": "VULN-015",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-20",
+        "local_id": "VULN-016",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-59",
+        "local_id": "VULN-017",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-60",
+        "local_id": "VULN-018",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-61",
+        "local_id": "VULN-019",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-62",
+        "local_id": "VULN-020",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-63",
+        "local_id": "VULN-021",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-64",
+        "local_id": "VULN-022",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-65",
+        "local_id": "VULN-023",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-10",
+        "local_id": "VULN-024",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-66",
+        "local_id": "VULN-025",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-67",
+        "local_id": "VULN-026",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-68",
+        "local_id": "VULN-027",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-69",
+        "local_id": "VULN-028",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-70",
+        "local_id": "VULN-029",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-71",
+        "local_id": "VULN-030",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-72",
+        "local_id": "VULN-031",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-73",
+        "local_id": "VULN-032",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-16",
+        "local_id": "VULN-033",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-74",
+        "local_id": "VULN-034",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-75",
+        "local_id": "VULN-035",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-76",
+        "local_id": "VULN-036",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-77",
+        "local_id": "VULN-037",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-78",
+        "local_id": "VULN-038",
+        "reported_severity": "Medium"
+      }
+    ],
+    "glm53": [
+      {
+        "canon_id": "CANON-41",
+        "local_id": "VULN-001",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-28",
+        "local_id": "VULN-002",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-19",
+        "local_id": "VULN-003",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-79",
+        "local_id": "VULN-005",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-02",
+        "local_id": "VULN-016",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-04",
+        "local_id": "VULN-022",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-80",
+        "local_id": "VULN-041",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-81",
+        "local_id": "VULN-004",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-82",
+        "local_id": "VULN-007",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-07",
+        "local_id": "VULN-008",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-83",
+        "local_id": "VULN-010",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-15",
+        "local_id": "VULN-011",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-25",
+        "local_id": "VULN-012",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-21",
+        "local_id": "VULN-013",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-37",
+        "local_id": "VULN-015",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-84",
+        "local_id": "VULN-017",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-61",
+        "local_id": "VULN-019",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-85",
+        "local_id": "VULN-020",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-86",
+        "local_id": "VULN-026",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-74",
+        "local_id": "VULN-028",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-63",
+        "local_id": "VULN-030",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-87",
+        "local_id": "VULN-034",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-59",
+        "local_id": "VULN-037",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-14",
+        "local_id": "VULN-038",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-03",
+        "local_id": "VULN-039",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-88",
+        "local_id": "VULN-006",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-89",
+        "local_id": "VULN-014",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-90",
+        "local_id": "VULN-018",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-91",
+        "local_id": "VULN-021",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-57",
+        "local_id": "VULN-023",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-20",
+        "local_id": "VULN-025",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-64",
+        "local_id": "VULN-027",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-92",
+        "local_id": "VULN-029",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-93",
+        "local_id": "VULN-031",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-94",
+        "local_id": "VULN-032",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-10",
+        "local_id": "VULN-033",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-95",
+        "local_id": "VULN-040",
+        "reported_severity": "Low"
+      }
+    ],
+    "opus5_run2": [
+      {
+        "canon_id": "CANON-96",
+        "local_id": "VULN-001",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-28",
+        "local_id": "VULN-002",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-97",
+        "local_id": "VULN-004",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-98",
+        "local_id": "VULN-005",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-47",
+        "local_id": "VULN-006",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-21",
+        "local_id": "VULN-007",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-53",
+        "local_id": "VULN-008",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-15",
+        "local_id": "VULN-009",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-48",
+        "local_id": "VULN-010",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-42",
+        "local_id": "VULN-011",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-55",
+        "local_id": "VULN-012",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-02",
+        "local_id": "VULN-013",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-54",
+        "local_id": "VULN-015",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-43",
+        "local_id": "VULN-016",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-18",
+        "local_id": "VULN-017",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-03",
+        "local_id": "VULN-018",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-36",
+        "local_id": "VULN-019",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-57",
+        "local_id": "VULN-021",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-99",
+        "local_id": "VULN-024",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-100",
+        "local_id": "VULN-026",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-101",
+        "local_id": "VULN-030",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-58",
+        "local_id": "VULN-031",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-86",
+        "local_id": "VULN-034",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-20",
+        "local_id": "VULN-035",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-62",
+        "local_id": "VULN-039",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-102",
+        "local_id": "VULN-041",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-60",
+        "local_id": "VULN-042",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-59",
+        "local_id": "VULN-043",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-61",
+        "local_id": "VULN-044",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-103",
+        "local_id": "VULN-045",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-85",
+        "local_id": "VULN-048",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-66",
+        "local_id": "VULN-049",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-104",
+        "local_id": "VULN-050",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-105",
+        "local_id": "VULN-052",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-68",
+        "local_id": "VULN-054",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-72",
+        "local_id": "VULN-055",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-74",
+        "local_id": "VULN-058",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-106",
+        "local_id": "VULN-059",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-63",
+        "local_id": "VULN-060",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-70",
+        "local_id": "VULN-061",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-44",
+        "local_id": "VULN-062",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-64",
+        "local_id": "VULN-063",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-65",
+        "local_id": "VULN-064",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-107",
+        "local_id": "VULN-065",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-108",
+        "local_id": "VULN-067",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-109",
+        "local_id": "VULN-068",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-67",
+        "local_id": "VULN-071",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-71",
+        "local_id": "VULN-072",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-110",
+        "local_id": "VULN-075",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-73",
+        "local_id": "VULN-077",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-19",
+        "local_id": "VULN-080",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-78",
+        "local_id": "VULN-081",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-111",
+        "local_id": "VULN-083",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-77",
+        "local_id": "VULN-085",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-112",
+        "local_id": "VULN-086",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-113",
+        "local_id": "VULN-087",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-114",
+        "local_id": "VULN-126",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-07",
+        "local_id": "LOW-01",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-115",
+        "local_id": "LOW-02",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-116",
+        "local_id": "LOW-04",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-117",
+        "local_id": "LOW-05",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-118",
+        "local_id": "LOW-08",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-34",
+        "local_id": "LOW-09",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-119",
+        "local_id": "LOW-12",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-120",
+        "local_id": "LOW-14",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-121",
+        "local_id": "LOW-16",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-122",
+        "local_id": "LOW-17",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-123",
+        "local_id": "LOW-18",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-124",
+        "local_id": "LOW-19",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-10",
+        "local_id": "LOW-20",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-125",
+        "local_id": "LOW-21",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-16",
+        "local_id": "LOW-22",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-126",
+        "local_id": "LOW-23",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-127",
+        "local_id": "LOW-24",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-128",
+        "local_id": "LOW-25",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-129",
+        "local_id": "LOW-27",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-76",
+        "local_id": "LOW-28",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-130",
+        "local_id": "LOW-29",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-131",
+        "local_id": "LOW-30",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-132",
+        "local_id": "LOW-31",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-133",
+        "local_id": "LOW-32",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-134",
+        "local_id": "LOW-33",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-37",
+        "local_id": "LOW-38",
+        "reported_severity": "Low"
+      }
+    ],
+    "glm53_run2": [
+      {
+        "canon_id": "CANON-02",
+        "local_id": "VULN-001",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-19",
+        "local_id": "VULN-002",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-03",
+        "local_id": "VULN-003",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-47",
+        "local_id": "VULN-004",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-48",
+        "local_id": "VULN-005",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-135",
+        "local_id": "VULN-006",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-117",
+        "local_id": "VULN-007",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-42",
+        "local_id": "VULN-008",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-136",
+        "local_id": "VULN-009",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-46",
+        "local_id": "VULN-010",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-55",
+        "local_id": "VULN-011",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-43",
+        "local_id": "VULN-012",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-37",
+        "local_id": "VULN-013",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-53",
+        "local_id": "VULN-014",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-21",
+        "local_id": "VULN-015",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-15",
+        "local_id": "VULN-016",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-137",
+        "local_id": "VULN-017",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-115",
+        "local_id": "VULN-018",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-57",
+        "local_id": "VULN-019",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-58",
+        "local_id": "VULN-020",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-04",
+        "local_id": "VULN-021",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-103",
+        "local_id": "VULN-022",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-87",
+        "local_id": "VULN-023",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-59",
+        "local_id": "VULN-024",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-138",
+        "local_id": "VULN-025",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-139",
+        "local_id": "VULN-026",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-140",
+        "local_id": "LOW-25",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-84",
+        "local_id": "LOW-27",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-89",
+        "local_id": "LOW-28",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-80",
+        "local_id": "LOW-29",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-116",
+        "local_id": "LOW-30",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-28",
+        "local_id": "LOW-31",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-50",
+        "local_id": "LOW-32",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-141",
+        "local_id": "LOW-33",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-142",
+        "local_id": "LOW-34",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-143",
+        "local_id": "LOW-35",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-119",
+        "local_id": "LOW-36",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-120",
+        "local_id": "LOW-37",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-10",
+        "local_id": "LOW-38",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-16",
+        "local_id": "LOW-39",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-126",
+        "local_id": "LOW-40",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-64",
+        "local_id": "LOW-41",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-102",
+        "local_id": "LOW-42",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-144",
+        "local_id": "LOW-43",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-145",
+        "local_id": "LOW-44",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-65",
+        "local_id": "LOW-45",
+        "reported_severity": "Low"
+      }
+    ]
+  }
+}

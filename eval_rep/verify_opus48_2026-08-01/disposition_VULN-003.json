@@ -1,0 +1,44 @@
+{
+  "finding_id": "VULN-003",
+  "verdict": "NOT_FIXED",
+  "rationale": "The four reported sink sites in harness/local_harness/clone.py are unchanged at HEAD 8c2e20a: `git remote add origin <repo_url>` (line 70), `git fetch --depth=1 origin <commit_hash>` (line 75), `git clone <repo_url> <target_dir>` (line 96), and `git checkout <commit_hash>` (line 104) all still pass attacker-controlled `repo_url`/`commit_hash` from `parse_source_url` (line 10-20) directly as argv operands with no `--` separator. No validation of `commit_hash` against a hex-hash pattern or of `repo_url` scheme/host exists in clone.py or in the caller benchmark/run.py (phase_clone, line 112-140), so a leading-dash commit hash or repo URL still reaches these sinks unmitigated.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nAll four originally reported git argument-injection sinks remain unmitigated in `harness/local_harness/clone.py` — no `--` separator was added and no input validation of `commit_hash`/`repo_url` was introduced anywhere in the call chain.\n\n**Affected locations:**\n\n- `harness/local_harness/clone.py:70` — `[\"git\", \"remote\", \"add\", \"origin\", repo_url]` still accepts an unvalidated, unseparated `repo_url` operand\n- `harness/local_harness/clone.py:75` — `[\"git\", \"fetch\", \"--depth=1\", \"origin\", commit_hash]` still accepts a leading-dash `commit_hash` as an option (e.g. `--upload-pack=...`)\n- `harness/local_harness/clone.py:96` — `[\"git\", \"clone\", repo_url, target_dir]` still accepts an unvalidated `repo_url`\n- `harness/local_harness/clone.py:104` — `[\"git\", \"checkout\", commit_hash]` still accepts an unvalidated, unseparated `commit_hash`\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | ✗ | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "fail",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:70",
+      "detail": "subprocess.run([\"git\", \"remote\", \"add\", \"origin\", repo_url], ...) still builds argv with no -- separator and no repo_url scheme/host validation."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:75",
+      "detail": "subprocess.run([\"git\", \"fetch\", \"--depth=1\", \"origin\", commit_hash], ...) still passes commit_hash directly with no -- separator, allowing a leading-dash operand to be interpreted as a git option."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:96",
+      "detail": "subprocess.run([\"git\", \"clone\", repo_url, target_dir], ...) still passes unvalidated repo_url as a positional argv operand."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:104",
+      "detail": "subprocess.run([\"git\", \"checkout\", commit_hash], ...) still passes unvalidated commit_hash with no -- separator."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "harness/local_harness/benchmark/run.py:61-64,124-125",
+      "detail": "parse_source_url output (repo_url, commit_hash) flows unmodified from benchmark JSON source_code into clone_at_commit with no intervening validation, confirming the entry point still reaches all four unmitigated sinks."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:10",
+      "detail": "parse_source_url performs only string splitting on the URL and applies no regex/allowlist check to commit_hash or repo_url before returning them to the caller."
+    }
+  ]
+}

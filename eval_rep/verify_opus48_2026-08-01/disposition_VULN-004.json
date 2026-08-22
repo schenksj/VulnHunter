@@ -1,0 +1,39 @@
+{
+  "finding_id": "VULN-004",
+  "verdict": "NOT_FIXED",
+  "rationale": "The URL/commit-derived directory name is still built with no sanitization: repo_name_from_url (harness/local_harness/batch/run.py:27-32) does a raw url.rstrip(\"/\").split(\"/\")[-1] and target_dir_name (harness/local_harness/clone.py:23-25) does an unsanitized f-string join, both still flow into os.path.join(BASE, name) (run.py:54) and shutil.rmtree(target_dir) at clone.py:57, 91, and 130 with no containment/realpath check anywhere in the module. sink_mitigated fails, so the verdict is NOT_FIXED regardless of reachability.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe URL/commit-derived directory name is still unsanitized and feeds directly into os.path.join and shutil.rmtree with no containment check.\n\n**Affected locations:**\n\n- `harness/local_harness/batch/run.py:27-32` — `repo_name_from_url` still does `url.rstrip(\"/\").split(\"/\")[-1]` with no `../`/separator stripping before `os.path.join(BATCH_CLONE_BASE_DIR, name)` at line 54\n- `harness/local_harness/clone.py:23-25` — `target_dir_name` still does an unsanitized f-string join of `repo_name`/`commit_hash`, and the resulting `target_dir` reaches `shutil.rmtree(target_dir)` unguarded at clone.py:57, 91, and 130\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "n/a",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/batch/run.py:27-32",
+      "detail": "repo_name_from_url still uses raw url.rstrip(\"/\").split(\"/\")[-1] with only a .git suffix strip; no character allowlist or ../ removal."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:23-25",
+      "detail": "target_dir_name builds f\"{repo_name}_{commit_hash[:8]}\" from unsanitized upstream values with no validation."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/batch/run.py:54",
+      "detail": "target_dir = os.path.join(BATCH_CLONE_BASE_DIR, name) joins the unsanitized name with no realpath/containment assertion afterward."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:57",
+      "detail": "shutil.rmtree(target_dir) executes on the unsanitized target_dir with no containment check (also at clone.py:91 and clone.py:130)."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "harness/local_harness/batch/run.py:52-55",
+      "detail": "cmd_scan still calls repo_name_from_url then shallow_clone(url, target_dir), confirming the entry point remains wired to the unmitigated sink."
+    }
+  ]
+}

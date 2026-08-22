@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-009",
+  "verdict": "NOT_FIXED",
+  "rationale": "The reported sink at vulnhunter-agent/agent/issues_extract.py:115-121 still computes a keyless truncated SHA-256 over (location|cwe|root_cause) with no HMAC or server-held secret — the construct is unchanged. The dedup fetch at vulnhunter-agent/agent/issues_fetch.py:55-129 filters GitHub issues by label only, with no trusted-author gate. A repo-wide grep finds zero uses of `hmac` in the agent tree, confirming no successor sanitizer was introduced.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe dedup key at `issues_extract.py:_compute_vulnfix_key` is still a keyless truncated SHA-256 and the dedup fetch has no trusted-author filter, so the offline-forgeable pre-post suppression remains exploitable.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/issues_extract.py:121` — `hashlib.sha256(raw).hexdigest()[:16]` with no HMAC / server-held secret\n- `vulnhunter-agent/agent/issues_fetch.py:92-98` — `/issues` query filters by `labels` only; no author gate on returned issues\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/issues_extract.py:121",
+      "detail": "_compute_vulnfix_key still returns hashlib.sha256(f\"{location}|{cwe}|{root_cause}\".encode()).hexdigest()[:16] — no HMAC / secret, so the key remains offline-forgeable."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/issues_fetch.py:92-98",
+      "detail": "fetch_open_issues_with_label queries /repos/{owner}/{name}/issues with only state+labels params; no trusted-author filter on the returned dedup pool."
+    },
+    {
+      "kind": "sweep_grep",
+      "location": "vulnhunter-agent/agent/",
+      "detail": "grep -rn 'hmac\\|HMAC' across vulnhunter-agent/agent/ returns no matches — no HMAC-based replacement was introduced anywhere in the agent."
+    }
+  ]
+}

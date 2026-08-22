@@ -1,0 +1,24 @@
+{
+  "finding_id": "VULN-008",
+  "verdict": "NOT_FIXED",
+  "rationale": "verify.py:909 still constructs `allowed_hosts=(host, *config.verify.allowed_clone_hosts)` where `host` is derived from the attacker-controlled issue URL at verify.py:188-194 with no allowlist check against `config.github.host`. The fix (drop the attacker-derived host from the seed, or pin the entry-point host per VULN-001) has not been applied on main @ 8c2e20a.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe cross-repo clone allowlist is still seeded with the attacker-derived issue host, so an LLM-extracted `repo_hint` can still resolve to attacker infrastructure (blind SSRF).\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify.py:909` — `allowed_hosts=(host, *config.verify.allowed_clone_hosts)` where `host` originates from the attacker issue URL at `verify.py:188-194` with no gate against `config.github.host`.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.\n",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify.py:909",
+      "detail": "allowed_hosts tuple still prepends attacker-derived `host` before config.verify.allowed_clone_hosts; no allowlist gate applied."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/verify.py:188-194",
+      "detail": "`host` is taken from the caller's issue URLs (ghv.issue_host) with only a homogeneity check, never compared to config.github.host, so it reaches line 909 unvalidated."
+    }
+  ]
+}

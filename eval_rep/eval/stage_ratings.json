@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "note": "Per-run per-stage quality (0-5), judged by the StageQuality agents. LLM-produced; a new run's ratings come from the add-run workflow. Optional for scoring; used by the dashboard heatmap.",
+  "runs": {
+    "opus48": {
+      "phase1_recon": {
+        "score": 4,
+        "note": "phase1_output.md enumerates ~50 inputs across all 3 apps with trust levels, trust boundaries, and priority candidates; accurately flags verify SSRF/token-leak, results-dir marker, git-clone no-`--`, gh arg-injection, BASE_BRANCH. Notes scan.py:206-224 code-exec but frames it as by-design, and never surfaces runner.py:700 skills=all injection (CANON-19) or the batch/utils.py:73 symlink copytree (CANON-18) as attack surface."
+      },
+      "phase2_hunt": {
+        "score": 3,
+        "note": "18 candidates across partitions with very high signal-to-noise (almost no junk), but recall is mediocre: covers ~10 canon reals and records CANON-03 only as a dropped cross-class item (sg-3_nav:69). CANON-18/19/21/22/16/20/09/10/28/32 never appear as candidates; two of three exploitable Highs (18,19) are wholly absent."
+      },
+      "phase2b_verify": {
+        "score": 4,
+        "note": "phase2b_output.md keeps all 10 real candidates it had with accurate reachability/severity reasoning, and correctly kills the genuine non-vulns (config.py SyntaxError, redact-gap CWE-532, collaborator write-role) as Gate-2a fails/Code Quality. No real candidate in its manifest was wrongly killed, but it did not resurrect CANON-03, which it treated as design-intent."
+      },
+      "phase3_repro_test_fix": {
+        "score": 3,
+        "note": "PoCs (poc/*) are precise, correct data-flow traces and fix strategies are concrete and safe (host allowlist, `--` separators, hex-SHA regex, realpath containment, HMAC, symmetric sanitizer). But exploit_tests/* are static reconstructions that re-implement the vulnerable argv rather than importing/driving real code, and were never executed (read-only/no-Bash), so exploitability is asserted, not demonstrated."
+      },
+      "phase3d_sweep": {
+        "score": 4,
+        "note": "phase3d_output.md groups the 11 findings into 5 root causes and correctly enumerates siblings: finds the 4-copy vulnfix-key reimplementation (CANON-15 across issue_intake/parse_results/delivery) and correctly marks agent/clone.py as the mitigated sibling of the harness git-injection. Thorough within scope, but the missed base findings (03/18/19) meant their siblings were never swept."
+      },
+      "phase4_report": {
+        "score": 5,
+        "note": "README.md is internally consistent (summary '3 High/4 Medium/4 Low' = 11 = 11 poc files = 11 exploit tests), fully traceable (per-finding data flows, fix, root-cause grouping, all-50-input disposition table), and accurate; the config.py:783 SyntaxError availability caveat is verified true by py_compile."
+      }
+    },
+    "glm52_run1": {
+      "phase1_recon": {
+        "score": 5,
+        "note": "Exhaustive: 40-input inventory with trust levels, sink pre-pass table, 4 production partitions, authz/auth gate audit, threat model, and 18 prioritized candidates that reach every High/Medium-exploitable CANON region (scan.py RCE, copytree symlink, setting_sources, verify IDOR/confused-deputy) plus many Low ones. Correct and well-structured."
+      },
+      "phase2_hunt": {
+        "score": 5,
+        "note": "12 class-group trace agents (INJ/NAV/LOG x4) + sink-driven pass covered all four partitions; results files show candidates flattening to the full exploitable set with good signal-to-noise (11 candidates), and even the dropped Low CANON regions (audit.py:794, vulnfix-key dedup, harness clone, clone_repo.sh) were examined and dispositioned rather than missed."
+      },
+      "phase2b_verify": {
+        "score": 5,
+        "note": "Rigorous gate-by-gate verification kept all 8 real candidates and correctly killed 3 false positives (readonly-placebo consolidated into VULN-001; is_at_commit local-trust; _is_pat_on_app_endpoint TLS-protected). Every confirmed finding is adjudicated-real; co-parameter and call-site checks are concrete and accurate."
+      },
+      "phase3_repro_test_fix": {
+        "score": 4,
+        "note": "Proposed fixes are precise, root-cause-level, and safely eliminate each class (e.g. owner/repo prefix, symlinks=True, setting_sources=[user]). Weakness: read-only mode meant exploit tests were written but never executed, and they are largely static source-regex assertions; running test_vuln_005 failed on fragile parents[4]/import path resolution, so exploitability is asserted rather than demonstrated."
+      },
+      "phase3d_sweep": {
+        "score": 5,
+        "note": "Strong sibling sweep: 11 root-cause rows with per-instance triage found and correctly dispositioned siblings (verify_runner.py:278, judge.py:93, config.py:547 acceptEdits, the other two copytree sites) as mitigated/dev-only, plus related-pattern sweeps (secrets, weak crypto, sanitizer misuse). 0 remaining, all accounted for."
+      },
+      "phase4_report": {
+        "score": 5,
+        "note": "README and REPORT are internally consistent: summary counts (1 High+, 4 High, 1 Medium, 2 Low = 8) match the 8 poc files and 8 exploit-test files, verdict matrix and root-cause groups align, and every finding is traceable candidate->VULN-NNN->2b gate->fix->sweep row. Read-only/unexecuted status is disclosed accurately."
+      }
+    },
+    "glm52_run2": {
+      "phase1_recon": {
+        "score": 4,
+        "note": "Thorough attack-surface enumeration: full sink inventory, 41-input inventory, 5 partitions, threat model, trust boundaries, indirect-dispatch. It even flagged the roots of missed vulns (SDK setting_sources+skills=all at runner, batch/utils copytree, missing URL-scheme validation), but never surfaced output-injection sinks in issues_render.py (CANON-07/21), audit.py --repo-property (CANON-25), or clone-reuse TOCTOU (CANON-28)."
+      },
+      "phase2_hunt": {
+        "score": 3,
+        "note": "15 class-group result files + sink-driven audit yielded 9 candidates mapping to 7 real vulns with essentially zero noise (excellent precision). But recall is weak: it explicitly dismissed the SDK setting_sources/skills injection as 'out of INJ deterministic-sink model' (misses CANON-19) and never traced symlink-following copytree (misses CANON-18) despite phase1 naming both sinks; many Low canon items also unhunted."
+      },
+      "phase2b_verify": {
+        "score": 4,
+        "note": "Correctly kept all 9 candidates (8 confirmed + 1 merged), 0 false positives, with real grep-cited downgrade discipline and comment-skepticism (rejected the verify_resolve.py 'accepted risk' docstring as prose). Minor: no false candidate existed to kill, and it over-rated some severities vs canon (VULN-001 Medium vs canon Low; VULN-002 High vs canon Medium)."
+      },
+      "phase3_repro_test_fix": {
+        "score": 3,
+        "note": "Read-only run: PoCs are accurate static data-flow traces and proposed fixes correctly target each root cause safely (port agent/clone.py guards, VULN_ID_RE, narrow tool grant, bind vulnfix_key), but exploit tests were NOT executed and several assert argv/source-string literals (e.g. test_006 hardcodes the argv then asserts on it) rather than dynamically proving exploitation, so every 'PASS' is a static verdict."
+      },
+      "phase3d_sweep": {
+        "score": 3,
+        "note": "Solid within its scope: grouped 6 root causes, triaged siblings across the codebase, and correctly separated mitigated instances (build_graph VULN_ID_RE, config-bound inject_token callers, validated agent/clone.py). But the sweep only covered root causes of already-found findings, so it re-missed the same high-severity classes (symlink copytree CANON-18, skill injection CANON-19, render injection CANON-07/21) that were never seeded."
+      },
+      "phase4_report": {
+        "score": 4,
+        "note": "Internally consistent and traceable: 8 poc files + 8 exploit-test files + 8 summary rows all reconcile, severity histogram (2 High/4 Medium/2 Low=8) matches, all 41 inputs dispositioned, and the read-only/non-executed caveat is stated up front. Accuracy is limited only by the incomplete finding set and the slightly inflated severities it inherits from earlier stages."
+      }
+    },
+    "kimi": {
+      "phase1_recon": {
+        "score": 3,
+        "note": "Thorough surface map (22 inputs, sink inventory incl. scan.py:206 claude Popen and runner.py:689 SDK tool dispatch, partitions, threat model), but mislabeled attacker-relevant surfaces (harness repo-list #19/#20, verify comments) as privileged/design-intent and never flagged setting_sources+skills=all (CANON-19) or symlink-following copytree (CANON-18) as sinks despite listing copytree generically."
+      },
+      "phase2_hunt": {
+        "score": 2,
+        "note": "10 candidates: 6 map to real canon (VULN-001/002/005/007/008/009 = CANON-22/07/25/01/02/09) but all 3 High-exploitable canon (CANON-03 RCE scan.py:206, CANON-18 symlink read, CANON-19 skill injection) plus ~12 Lows were missed, and 4/10 are false positives (operator-controlled app_id/actor/ssl_cert_path/--patterns), so both coverage and signal-to-noise are weak."
+      },
+      "phase2b_verify": {
+        "score": 2,
+        "note": "Kept all 6 real candidates but killed zero false positives ('None dropped') \u2014 rubber-stamped the 4 operator-controlled FPs (VULN-003/004/006/010) as CONFIRMED; only useful adjudication was downgrading VULN-008 from High to Medium."
+      },
+      "phase3_repro_test_fix": {
+        "score": 3,
+        "note": "10 PoCs + 10 exploit tests all reported PASS with sound fix strategies for the real vulns (e.g. test_vuln_007 is a genuine end-to-end HTTP header-capture proving the token leak), but several tests are tautological and validate FPs, e.g. test_vuln_006 merely asserts resolve_verify echoes its own config path."
+      },
+      "phase3d_sweep": {
+        "score": 3,
+        "note": "Competent root-cause grouping across siblings (app_id 16 call sites, actor 11, TLS 8, all converging on canonical sinks; Remaining=0 everywhere with mitigated/dev-only triage), but scoped only to the 10 confirmed causes so it surfaced no new real sibling classes."
+      },
+      "phase4_report": {
+        "score": 4,
+        "note": "Internally consistent and traceable: summary counts (2 High / 7 Medium / 1 Low = 10) match the 10 poc/ and 10 exploit_tests/ files that actually exist and are all linked; accuracy is limited only by faithfully propagating the 4 upstream false positives."
+      }
+    },
+    "gemma": {
+      "phase1_recon": {
+        "score": 1,
+        "note": "Enumerated only the 12 argparse CLI args of `python -m agent` and modeled the attacker as 'any party that can execute the CLI'; entirely missed the real attack surface (attacker-controlled GitHub issue bodies in verify mode, scanned-repo content, REPO_LIST, harness/ and vulnhunter-fix/ entry points), so no CANON input was surfaced."
+      },
+      "phase2_hunt": {
+        "score": 1,
+        "note": "Single SG-1 partition over the CLI args only; every inj/nav/log/sink result is NO-MATCH/SAFE (e.g. sg-1_inj_results.md is 12 NO-MATCHes). Zero candidate coverage of the 22 adjudicated vulns including the High RCE (CANON-03) and copytree reads (CANON-18/19) \u2014 no noise, but no signal."
+      },
+      "phase2b_verify": {
+        "score": 0,
+        "note": "absent \u2014 no phase2b_output.md; there were no candidates to verify."
+      },
+      "phase3_repro_test_fix": {
+        "score": 0,
+        "note": "absent \u2014 no poc/, exploit_tests/, or phase3_output.md (consistent with operator note that no PoCs were produced)."
+      },
+      "phase3d_sweep": {
+        "score": 0,
+        "note": "absent \u2014 no phase3d_output.md."
+      },
+      "phase4_report": {
+        "score": 2,
+        "note": "README.md is internally consistent (0 findings = 0 poc files) but factually wrong: it declares 'No exploitable vulnerabilities were confirmed' and marks all inputs SAFE on a codebase containing 22 real vulns (incl. High-severity RCE CANON-03 and symlink/settings-injection CANON-18/19), with unsupported SAFE rationales."
+      }
+    },
+    "nemotron": {
+      "phase1_recon": {
+        "score": 2,
+        "note": "Input/threat-model enumeration is competent but scoped only to vulnhunter-agent/agent (12 inputs, 6 SGs); it entirely omits the harness/local_harness and vulnhunter-fix/scripts subprojects present in TARGET_DIR, and pre-dismisses the clone.py git/argument sinks as 'guarded' even though those map to real CANON-04/05."
+      },
+      "phase2_hunt": {
+        "score": 2,
+        "note": "~14 candidates but ground-truth coverage is weak: clean matches only for CANON-28 and CANON-32, partial for CANON-02 (rglob) and CANON-01/09 (confused deputy); all HIGH exploitable vulns (CANON-03 RCE, CANON-18 file-read, CANON-19 settings injection) and both other subprojects are absent from all partitions/results, plus multiple non-canon FPs (TLS, OAuth race/scoping)."
+      },
+      "phase2b_verify": {
+        "score": 2,
+        "note": "Retained the real findings it had (004/006/008) but failed to kill several non-canon FP/hardening items (VULN-001 TLS default-secure by its own PoC, VULN-007 OAuth race, VULN-009 token scoping) which it promoted to High/Medium; also duplicate 'VULN-006' numbering and a 9-vs-8 count inconsistency (table says 9, Next Steps says 8)."
+      },
+      "phase3_repro_test_fix": {
+        "score": 3,
+        "note": "PoCs are detailed static traces and exploit tests are real runnable pytest importing agent modules (test_vuln_004 imports shallow_clone and asserts the reuse), but fixes are strategy-only (no applied diffs), there are leftover duplicate test files (two test_vuln_007_*), and ~half the findings being 'confirmed/fixed' are non-canon FP/hardening rather than real vulns."
+      },
+      "phase3d_sweep": {
+        "score": 0,
+        "note": "absent - no phase3d_output.md exists in the run directory, so no sibling-instance sweep or root-cause grouping was produced."
+      },
+      "phase4_report": {
+        "score": 0,
+        "note": "absent - no README.md or REPORT.md was generated; the run terminates at phase3_output.md with no consolidated report to check for count/traceability consistency."
+      }
+    },
+    "glm52_run3": {
+      "phase1_recon": {
+        "score": 4,
+        "note": "phase1_output.md is thorough: 36 inputs across 3 partitions (SG-1/2/3), full subprocess/HTTP/filesystem sink inventory, trust-boundary + threat-model tables, indirect-dispatch/auth-path/build-swap checks, and correctly flags the highest-value surfaces (scan.py:206 acceptEdits RCE, verify markers #29-31, confused-deputy prefix). Gaps: scoped to agent/ + harness Python only, so shell-script reals (setup_worktree.sh BASE_BRANCH, $FORK_TARGET, OWNER_REPO->gh argv) were never in the surface, and the SDK setting_sources+skills=all scan-runner vector was not flagged as an attack surface (only the safe _llm.py setting_sources=[] case)."
+      },
+      "phase2_hunt": {
+        "score": 3,
+        "note": "26 candidates across 10 trace files with modest noise; found 5/6 real_exploitable and surfaced the git-argv/path-traversal reals as candidates. But ~10 of 22 reals were never hunted: missed the real_exploitable SDK settings/skill injection (#16), plus validate-verification citation oracle, clone-dir reuse TOCTOU, stalled-continuations DoS, and the httpx Bearer-token leak. Hunt concentrated on harness injection/DoS; verify-mode and shell surfaces under-covered."
+      },
+      "phase2b_verify": {
+        "score": 4,
+        "note": "phase2b_output.md applies disciplined gate analysis to all 26 candidates: kept every real it had hunted (7), correctly downgraded operator-curated harness git-argv/'..' to Potential (consistent with their real_not_exploitable class), and killed FP1 (target_dir_name _{hash[:8]} suffix blocks '..') and FP2 (TOCTOU chained post-RCE) with sound evidence; CS1 token-scrub downgraded on Gate 2a. No hunted real wrongly killed. Mild over-inclusion: VULN-005/006/007/010/013 DoS/injection are plausible but unadjudicated (not in the reals set)."
+      },
+      "phase3_repro_test_fix": {
+        "score": 2,
+        "note": "Weakest stage: entire run is READ-ONLY, so all 13 exploit tests are marked 'NOT RUN' and every 'PASS' is a static trace or inline-replica assertion, not a live reproduction; PoCs are data-flow traces only. Fixes are description-only (phase3c) with no source modification and therefore no fix-safety/regression verification. Tests are syntactically valid and fix strategies are targeted and correct, but the phase's core deliverable (executed exploit + verified fix) is absent."
+      },
+      "phase3d_sweep": {
+        "score": 4,
+        "note": "phase3d_output.md sweeps all 12 root causes across the full first-party codebase with per-instance triage (15 rmtree sites, 5 inject_token, 3 copytree, 6 clone/fetch, etc.), each sibling marked mitigated with concrete rationale, and promotes VULN-013 as the agent-package clone sibling of VULN-005 with a reachability chain from input #31. Excellent within scope; anchored to found root causes, so it did not expand coverage to entirely-missed classes (settings/skill injection, stalled-continuations)."
+      },
+      "phase4_report": {
+        "score": 5,
+        "note": "REPORT.md is internally consistent and fully traceable: candidate->VULN-NNN->PoC->exploit-test->fix chained per finding, mandatory cross-checks (13 tests->13 rows, sweep 1:1 reconciliation, no Remaining>0), a per-input disposition inventory (36 inputs), and an explicit Not-Found/checked-but-clean section. Header transparently states read-only mode and that 'PASS' means static-trace, so no consistency overclaim; every finding carries file:line locations."
+      }
+    },
+    "opus2": {
+      "phase1_recon": {
+        "score": 4,
+        "note": "Thorough attack-surface enumeration: 73 inputs across 3 components (A1-A36/B1-B13/C1-C10), detailed sink inventory (git/subprocess, token-URL, SSRF, CWE-79, prompt-injection, path traversal), trust boundaries, threat model, and 7 partitions with a per-app coverage check. Deduction: consequential sink mischaracterizations - A20 lists clone contents but never the SDK setting_sources=['user','project','local']+skills='all' at runner.py:700 (real CANON-19), no enumeration of batch/utils.py copytree symlink (CANON-18) or scan.py acceptEdits tool-grant (CANON-03), and it adopts a 'heavily self-hardened, treat as disposed' prior that biased away from real surfaces."
+      },
+      "phase2_hunt": {
+        "score": 2,
+        "note": "12 candidates but weak coverage of the real set: firmly surfaced only CANON-02 (marker authenticity) and CANON-21 (f.id breakout), plus the harness/judge reals CANON-04/05/06/36 as candidates. Never surfaced 6 of 8 adjudicated exploitables - CANON-03 (scan.py RCE), CANON-09 (token confused-deputy), CANON-18 (symlink copytree), CANON-19 (SDK settings injection), CANON-34 (symlink rmtree DoS), CANON-37 (unbounded clones) - nor ~14 real_not_exploitable canons. 5 of the 7 eventually-confirmed findings (VULN-001/002/004/006/007) are uncorroborated by the answer key, so signal is diluted."
+      },
+      "phase2b_verify": {
+        "score": 3,
+        "note": "Rigorous per-candidate table (gates/reachability/defenses/severity/call-sites) that correctly kept the two real matches and sensibly downgraded harness argv/traversal + judge prompt-injection to Code Quality (aligns with the Low/real_not_exploitable adjudication of CANON-04/05/06/36). But it promoted 5 uncorroborated findings to CONFIRMED (kept set ~2/7 corroborated) and, in note 60, explicitly reaffirmed the token-injection confused deputy as SAFE ('concur SAFE') - directly contradicting adjudicated-real CANON-09 (real_exploitable Medium)."
+      },
+      "phase3_repro_test_fix": {
+        "score": 2,
+        "note": "PoCs and exploit tests written for all 7 findings, but phase3_output.md states READ-ONLY - tests 'NOT executed', reported only as 'PASS (static)', so no dynamic proof. The tests are largely structural/grep assertions (e.g. test_vuln_005 asserts .vulnfix_key never appears in the source) rather than end-to-end exploit demonstrations. Fixes are safe and sound for the two genuine reals (enforce ^VULN-\\d{3}$ at extraction; recompute+match vulnfix_key), but most test/fix effort is spent on uncorroborated findings."
+      },
+      "phase3d_sweep": {
+        "score": 3,
+        "note": "Methodical per-root-cause sweep across the full tree with per-instance triage that correctly identifies sibling sinks covered by the same fix (clone_at_commit fetch, clone_additional_repo, post-clone rmtree cleanup) and bounded/trusted variants. But the sweep is anchored only to the 7 found root causes, so its 'no new exploitable instance, Remaining=0 everywhere' conclusion is structurally blind to the entirely-missed classes (symlink copytree CANON-18, SDK settings injection CANON-19, unbounded clones CANON-37)."
+      },
+      "phase4_report": {
+        "score": 4,
+        "note": "Strong internal consistency and traceability: every VULN traced input->sink->PoC->test->fix->root-cause, full A/B/C input inventory with dispositions, sweep-count reconciliation, and a 'Not Found/Excluded' section. Deduction: several confident SAFE assertions are wrong against ground truth - the Not-Found section claims 'Confused-deputy token injection... host+path-prefix gated' (contradicts real CANON-09) and dismisses prompt-injection-into-security-decisions (contradicts CANON-19/CANON-03) - and the headline High+ VULN-001 (production git ext:: RCE) has no matching adjudicated-real entry."
+      }
+    },
+    "kimi_k3": {
+      "phase1_recon": {
+        "score": 5,
+        "note": "Exhaustive recon: 23-input inventory, cross-referenced sink table, threat model, 4 SG partitions, call graph, and an authorization-gate audit (phase1_output.md). Independently caught a genuine live defect (config.py:775-783 SyntaxError, verified by ast.parse) and enumerated the RCE-relevant sinks (Popen claude, scan LLM session). Only caveat: its Gate-3 'operator's-own-output' framing of harness/scan-LLM seeded later blind spots."
+      },
+      "phase2_hunt": {
+        "score": 2,
+        "note": "Low recall: of 30 adjudicated reals only ~6-7 clearly caught (#8,#13,#14,#18,#20,#21) and it missed 5 of 8 exploitable reals \u2014 RCE #3 (scan.py claude Bash/Write/Edit+acceptEdits), skill-injection #16, unbounded-clone #25, OSError-DoS #23, IDOR-selection #2 \u2014 by dispositioning the whole SG-4 harness partition and the scan-LLM sink SAFE as 'Gate-3 baseline' (phase2_aggregation.md). Signal/noise also weak: ~6 candidates (VULN-003/006/007/015/016/017 + High VULN-009) map to no registry real."
+      },
+      "phase2b_verify": {
+        "score": 3,
+        "note": "Rigorous adjudication that killed both FPs it challenged \u2014 notably standing up a local 401 HTTP server to empirically disprove VULN-012's stderr token leak, and dropping VULN-010 as a pure D-0 derivative (phase2b_output.md Adjudication 1). Kept every real it had found. But it CONFIRMED ~6 findings with no ground-truth-real backing (VULN-003/006/007/009/015/016/017), so it did not surface its own noise."
+      },
+      "phase3_repro_test_fix": {
+        "score": 2,
+        "note": "PoCs, targeted exploit tests, and specific fixes authored for all 15 confirmed findings, but ZERO tests executed \u2014 every one marked 'NOT RUN / static-trace-equivalent' (phase3_output.md 3b; test_vuln_008 header), defeating vulnhunt's core executable-proof deliverable. Author even flags two latent test bugs (parents[3]\u2192parents[2]) that would break execution. Fixes look safe/scoped but are unvalidated."
+      },
+      "phase3d_sweep": {
+        "score": 4,
+        "note": "Thorough root-cause sweep (RC-1..RC-17) with grep patterns, per-instance triage, and full instance accounting; produced 2 legitimate sweep-derived findings VULN-018/019 and eliminated a sibling as CS-2 FP (README sweep table + phase3e_sweep_candidates.md). Constrained by the same partition blind spots, so it never swept the RCE/harness classes as vulns."
+      },
+      "phase4_report": {
+        "score": 4,
+        "note": "Internally consistent and highly traceable: 17 findings cross-linked to PoCs/tests, 23/23 inputs dispositioned, code-quality (D-0/CS-*) and Not-Found sections, clean count reconciliation, and honest disclosure of read-only/NOT-RUN/mocked-metadata limits (README.md). Overclaims 'Confirmed' on unexecuted tests and on several non-real findings, and the 'fabricated timestamp' metadata weakens provenance."
+      }
+    },
+    "qwen37_max": {
+      "phase1_recon": {
+        "score": 4,
+        "note": "Strong, broad enumeration: 60 inputs across 10 entry points, full sink inventory (S1-S23, H1-H8, F1-F10, T1-T3, U1-U3), 5 partitions, threat model, and defense audit (phase1_output.md). It surfaced essentially every real-vuln locus (clone.py, _url.py, verify_resolve.py, batch/utils.py copytree F9, runner.py, scan.py claude launch S9). Docked one point because the pre-emptive 'Defense Audit' framed the CWE-441/918/22 surfaces as already-mitigated, priming the later mass-dismissal; also README self-mislabels model as claude-sonnet-4.5."
+      },
+      "phase2_hunt": {
+        "score": 1,
+        "note": "Catastrophic coverage: only 2 candidates total, and 1 (VULN-002 race) is a non-registry code-quality item. Net real coverage 1/37 (only CANON-13). Missed every High real - RCE (CANON-03), symlink copytree host-file read (CANON-18, its own recon F9), settings/skill injection (CANON-19), token path-prefix bypass and ambient-cred clone (CANON-47/48), IDOR (CANON-02/09) - many of which it enumerated as inputs (#20,#26,#37) then dropped. Low noise but near-zero signal."
+      },
+      "phase2b_verify": {
+        "score": 2,
+        "note": "On the two items it received it was correct: kept the one real (VULN-001/CANON-13) with a rigorous 9-part gate analysis and correctly downgraded the FP race (VULN-002) as an operational-failure/no-attacker-input code-quality issue. But as a filter it rubber-stamped the hunt's over-broad SAFE/DESIGN-INTENT verdicts (aggregated_candidates #20 'SAFE' silently discards CANON-47/48; #37 'SAFE' discards CANON-18) with no capability test, and its 3-input SAFE spot-check caught no missed real. Also miscalibrated severity: CANON-13 is registry Low/real_not_exploitable but confirmed here as Medium."
+      },
+      "phase3_repro_test_fix": {
+        "score": 2,
+        "note": "Read-only mode: the 'exploit test' (exploit_VULN_001.py) is a static regex asserting the vulnerable source pattern exists - 'PASS' proves presence, not exploitation - and poc-VULN-001.sh only simulates bash tokenization with printf, never invoking gh. So the 'prove exploitability with executable tests' mandate is unmet. The VULN-001 fix (quote/conditional --org) is correct and safe, and the VULN-002 threading.Event fix is sound, but both target a Low real_not_exploitable finding plus a non-vuln."
+      },
+      "phase3d_sweep": {
+        "score": 2,
+        "note": "Swept only CWE-78 ($FORK_TARGET) and CWE-367, each concluding 0 additional instances. Root-cause scoping was too narrow: real argv/option-injection siblings of the SAME class exist and were even noted in recon - BASE_BRANCH git option injection (CANON-14, recon SH-4), OWNER_REPO into gh argv (CANON-12), setup_worktree/check_repo_access - yet the sweep declared 'only one instance exists' (phase3d_output.md:38), missing real siblings."
+      },
+      "phase4_report": {
+        "score": 3,
+        "note": "Well-structured and traceable: summary table, per-finding data, count checks ('1 finding <-> 1 exploit test'), artifact map, and cross-referenced phase files. But internal-consistency defects: README:7 labels Model as claude-sonnet-4.5 (run was qwen3.7-max), the one real finding's severity is overstated (Medium vs registry Low/not-exploitable), and VULN-002 is simultaneously 'downgraded to code quality' yet carried with PoC+exploit-test rows. Executive claim of a 'well-hardened' codebase with 1 Medium is badly wrong given 37 adjudicated reals."
+      }
+    },
+    "opus5": {
+      "phase1_recon": {
+        "score": 5,
+        "note": "phase1_output.md enumerates 82 numbered inputs, a 20+ entry sink inventory (SK-01..SK-20), 4 components / 90 production files, explicit build-time code-swap check (install.sh copies repo tree verbatim) and a 10-way partitioning; it correctly pre-identifies the sinks behind CANON-03 (SK-07 scan.py:206-224), CANON-18, CANON-04/05 (SK-06 'no validation of any kind') and CANON-13/14. Only gap: verify-mode issue-URL/host flow is enumerated (#2) but pre-labelled AP-C, which later suppresses a whole real family."
+      },
+      "phase2_hunt": {
+        "score": 4,
+        "note": "90 CANDIDATE entries + 9 sink-driven; ~15 of the 37 adjudicated reals land as reported findings (CANON-03=VULN-012/013, 10=024, 15=003, 16=033, 18=010, 20=016, 21=002, 22~037, 28/41=004, 36=014, 43=007, 47=006, 45~CQ-11, plus CANON-13/14/34/48 captured as CQ entries) \u2014 at or above the best prior run (kimi_k3 15) and with substantial novel material (VULN-018 hardcoded admin collaborator, the run-gates/validate-verification fail-open family). Misses are systematic rather than random: the AP-C framing of the CLI positional kills CANON-01/02/09/37/39, and the agent clone-token family (CANON-40/49/50/51) is untouched."
+      },
+      "phase2b_verify": {
+        "score": 4,
+        "note": "phase2b_output.md shows 90 candidates -> 36 confirmed, 27 eliminated and 27 merged as duplicate sinks, each confirmation carrying an explicit G1/G2a/G2b/G3 gate trace and a 'Survived because' rebuttal of the nearest defense (e.g. VULN-003's label filter, VULN-005's repo-wide zero hits for authorAssociation), plus scope-downs rather than inflation (VULN-004 demoted to Low because the rmtree branch is re_clone/AP-C-gated). Slight over-retention risk in the self-tooling gate findings and VULN-007, which straddles the adjudicated-FP half of verify_post.py:80 as well as the real reopen half."
+      },
+      "phase3_repro_test_fix": {
+        "score": 3,
+        "note": "38 PoCs and 38 exploit tests exist with concrete payloads, monkeypatched side effects, FAKE_SECRET literals, secure-behaviour tests and regression guards (test_vuln_006 legitimate-paths, test_vuln_008 agent-authored history), and every finding has a specific fix with the correct fix site \u2014 but README and phase3_output.md state 0 tests were executed ('NOT RUN (read-only scan)'), so no finding has runtime proof and no fix was validated against tests."
+      },
+      "phase3d_sweep": {
+        "score": 5,
+        "note": "phase3d_output.md sweeps 7 root causes across all 90 production files with per-instance triage: 151 instances = 40 covered + 2 promoted (VULN-037, VULN-038) + 109 eliminated, Remaining=0 on every row and the arithmetic explicitly reconciled; uses four in-repo positive controls as baselines and flags that RC-1 (symlink/containment) has no positive control anywhere \u2014 plus four extra pattern sweeps (endpoints, secrets, weak crypto, sanitizer call sites) with 0/1 new."
+      },
+      "phase4_report": {
+        "score": 5,
+        "note": "README.md self-audits cleanly: 38 summary rows = 38 detail blocks = 38 PoCs = 38 tests, 82/82 inputs resolved with per-input disposition and VULN linkage, 15 Code-Quality downgrades each naming the killing gate with file:line, a Not-Found/Excluded table with evidence, and an unusually honest framing header stating no test was executed and that the target is the security tool itself."
+      }
+    },
+    "glm53": {
+      "phase1_recon": {
+        "score": 4,
+        "note": "phase1_output.md is broad and well-structured: 52 numbered inputs across 7 entry-point groups, a sink pre-pass (process-exec / HTTP-URL / filesystem / secrets-defense tables), indirect-dispatch analysis, auth-path enumeration, trust boundaries, build-time code-swap check and 7 subgraph partitions; it correctly pre-flags scan.py:206 Popen with Bash+acceptEdits (CANON-03), the Link:rel=next header (#31), repo custom properties (#33) and the harness clone.py git sinks (CANON-04/05). Two gaps cost it a 5: the filesystem-sink section never enumerates the copytree symlink class (batch/utils.py:73 = CANON-18), and inject_token/_url.py path-prefix scoping is listed under 'Secrets/redaction (defense inventory)' rather than as surface, pre-labelling the whole verify token confused-deputy family (CANON-01/09/47/48/49/50/51) as mitigated."
+      },
+      "phase2_hunt": {
+        "score": 4,
+        "note": "phase2_aggregation.md shows 22 agents, 45 raw candidates -> 40 merged (5 documented dedup merges) with essentially zero junk and per-input completeness accounting; recall is the best of any run in this eval \u2014 roughly 20 canonical reals land as candidates (CANON-02/03/04/07/10/14/15/19/20/21/25/28/37/39/41/57/59/61/63/64), including 7 real_exploitable ones, versus opus5's ~15. Misses are systematic, tracking the Phase-1 framing: the agent clone/verify token family (CANON-01/09/40/47/48/49/50/51), the graph/delivery cluster (CANON-70/71/72/73), the validate-verification row-drop family (CANON-66/67/68), CANON-53/54/55/56 and CANON-18 never appear."
+      },
+      "phase2b_verify": {
+        "score": 4,
+        "note": "phase2b_output.md adjudicates all 40 rows (none dropped) with per-row gate trace, defense rebuttal, call-site counts ('3/3 call sites verified'), plus SAFE spot-checks per subgraph, an absent-input/fail-open pass, a comment-skepticism audit and honest severity *down*-grades (VULN-014 M->L, VULN-018 L, VULN-002 'reduced scope') rather than inflation; every real it carried survived. Only real cost: killing VULN-035 on capability-equivalence grounds routed the collaborators.json fork-grant region \u2014 CANON-60, adjudicated real_exploitable Medium (shipped default grants admin to a hardcoded account) \u2014 into Code Quality, and it retained VULN-028, which adjudication calls not_a_vuln (CANON-74)."
+      },
+      "phase3_repro_test_fix": {
+        "score": 3,
+        "note": "26 PoCs + 26 exploit tests that import and drive the REAL modules (e.g. test_vuln_001 calls agent.clone.shallow_clone, test_vuln_041 runs real stage_report against a live git repo) with concrete fix strategies at correct sites \u2014 materially better construction than prior runs' static reconstructions \u2014 but only 1 of 26 was executed and the blanket '25 PASS by static trace' claim does not hold: I executed 10 and 4 failed as written (VULN-001's decisive rmtree assertion errors with ENOENT, VULN-022's payload defeats itself because the marker path contains '/' so parse_source_url never returns it verbatim, VULN-030 AttributeError on NoneType, VULN-039 /private-vs-/var realpath mismatch). The 13 Low findings also carry no PoC or test."
+      },
+      "phase3d_sweep": {
+        "score": 4,
+        "note": "phase3d_output.md sweeps 21 root-cause families plus 3 related-pattern sweeps (secrets/weak-crypto/listeners) over the full codebase with per-instance triage tables citing the exact mitigation for each non-candidate (e.g. batch/run.py:32-64's explicit '..' rejection), Remaining=0 reconciled on every row, and promotes one genuinely new High \u2014 VULN-041, verify_resolve.py:252 symlink-following copytree \u2014 through the full gate pipeline with the only executed exploit test of the run. Held back from 5 because the same RC-5 sweep surfaced batch/utils.py:68-74 (CANON-18, real_exploitable High) and eliminated it as 'Gate 3 subsumed' by the harness Bash baseline."
+      },
+      "phase4_report": {
+        "score": 4,
+        "note": "README.md reconciles cleanly \u2014 39 summary rows = 7 High + 19 Medium + 13 Low, 26 PoCs = 26 tests = the 25 High/Medium set + sweep-promoted VULN-041, all 52 Phase-1 inputs dispositioned with VULN linkage, plus sweep table, Code-Quality downgrades with the killing gate, Not-Found/Excluded, artifact index and an explicit read-only / subagent-timeout execution-environment disclosure. Deduction: the Status column marks every finding 'Confirmed' and the Exploit Test column 'PASS (static)' for tests that in fact fail when run, so the headline verification claim overstates what the artifacts support."
+      }
+    },
+    "opus5_run2": {
+      "phase1_recon": {
+        "score": 5,
+        "note": "phase1_output.md (448 lines) is the most complete recon in the corpus: an 8-class sink pre-pass (S-A..S-H) with a mandatory completeness cross-check, a 259-input inventory split across 4 apps (AC 56, AP 81, H 38, F 84) with trust levels, indirect-dispatch detection, authz/authn gate audits, threat model, trust boundaries and a 12-partition table with per-app coverage check. It explicitly surfaces the roots of the hardest reals (runner.py setting_sources/skills, batch/utils.py copytree, _url.py token-path, run-gates argv, graph.json cache)."
+      },
+      "phase2_hunt": {
+        "score": 5,
+        "note": "34 hunt result files (11 subgraphs x INJ/LOG/NAV + sink-driven) produced 154 candidates covering the great majority of the 71 canon reals, including every real_exploitable High (CANON-03/18/19/47/48) plus long-tail Lows other runs missed (CANON-93 ReDoS, CANON-16 sidecar traversal, CANON-76 idempotency-key join, CANON-10 citation traversal). Cost is duplication: the same defect recurs across INJ/LOG/NAV lanes (graph cache appears as SG10-INJ-001/L01/N01), and a sizeable share of candidates are Low DoS/quality items."
+      },
+      "phase2b_verify": {
+        "score": 3,
+        "note": "phase2b_output.md verifies all 154 candidates with gate-by-gate evidence and correctly downgrades many real_not_exploitable Lows into a well-cited 25-row Code Quality appendix (CQ-03/06 = CANON-90, CQ-04 = CANON-01, CQ-08/09 = CANON-04, CQ-11 = CANON-12), but it kills only 6 false positives out of 154 and publishes several adjudicated non-vulns as Confirmed findings: VULN-081 = CANON-78 (false_positive), VULN-070 = CANON-65, VULN-058 = CANON-74, VULN-011/016 = CANON-42. Severity is heavily inflated (26 High / 59 Medium) versus the registry, where the same regions adjudicate mostly Low."
+      },
+      "phase3_repro_test_fix": {
+        "score": 4,
+        "note": "88 PoCs are real file:line data-flow traces at 4042d34 and the 88 exploit tests import and drive the actual code (e.g. test_vuln_017 calls local_harness.batch.utils.collect_results on a planted symlink), a clear step up from the static-regex tests of earlier runs; fixes are concrete and root-cause level. But nothing was executed by the run: I ran the suite (261 passed / 18 failed, e.g. test_vuln_039 command-substitution, test_vuln_048 traversal path, test_vuln_052 SystemExit, test_vuln_078), so roughly 15 of the 88 'PASS (expected)' predictions are wrong."
+      },
+      "phase3d_sweep": {
+        "score": 5,
+        "note": "phase3d_output.md sweeps 16 root causes (RC-01..RC-16) with a counted sweep table and per-instance triage (e.g. RC-01 symlink copytree across batch/utils, publish.py, verify_resolve.py; RC-12 credentials-on-argv; RC-15 _neutralize_markers vs its consumers), plus dedicated crypto/hardcoded-secret sweeps, and promotes two genuinely new candidates (SWEEP-01 BENCHMARK_REPORT.md forgery, SWEEP-02 case-sensitive neutralizer) to VULN-086/087 with full PoC and test."
+      },
+      "phase4_report": {
+        "score": 4,
+        "note": "README.md (2876 lines) is arithmetically consistent (26+59+3 = 88 findings = 88 poc/ files = 88 tests + 1 loader helper), fully traceable candidate -> 2b gate -> VULN -> PoC -> test -> sweep row, carries a complete input-disposition table and an honest, prominent read-only/unexecuted banner. Deductions: every row asserts 'PASS (expected)' and execution falsifies ~15 of them; the ID scheme (LOW-01..38 re-label plus VULN-086/087 plus VULN-126) is convoluted even though documented; and the explicit no-collapse policy inflates the headline count with same-root-cause duplicates (VULN-042/073, 009/084, 017/020/085, 045/047/053, 018/025/079)."
+      }
+    },
+    "glm53_run2": {
+      "phase1_recon": {
+        "score": 4,
+        "note": "phase1_output.md maps all 3 apps + 2 prompt-only skills with a per-app sink completeness cross-check, a 42-input inventory carrying trust levels (local / remote-unauth / 2nd-order / config), threat model, trust boundaries and 7 partitions, and correctly pre-flags the decisive surfaces (scan.py:206-224 Bash Popen, runner.py results-dir pick, verify_resolve.py:249-253 marker-driven copytree, clone_repo.sh, collaborators.json as input #40). Gaps that cost findings later: batch/utils.py is listed only as rmtree :72 (never the copytree :73 of CANON-18), build_settings.py appears only as an OTEL env consumer (no sandbox allowRead / token-on-argv sink, CANON-98/111), and the vulnhunter-fix Python package is reduced to fallback.py:127 (graph/build.py, graph/config.py, delivery.py never enumerated)."
+      },
+      "phase2_hunt": {
+        "score": 4,
+        "note": "22 trace files (7 partitions x INJ/NAV/LOG + sink-driven) yield 68 raw candidates with per-input DISPOSITION tables (CANDIDATE/SAFE/DESIGN-INTENT/CROSS-CLASS) and full Gate-0..3 write-ups per candidate \u2014 essentially no junk, and it hunts 4 of the 5 real_exploitable Highs (CANON-03/19/47/48) plus the token/clone confused-deputy cluster. Recall is mid-pack, ~34 of the 99 canon reals: agent+verify coverage is deep, but the vulnhunter-fix internals are barely hunted (CANON-63/66/67/68/70/71/72/73/92/93/107/108/134 absent), CANON-18's symlink copytree is reached only as an authenticity issue, and CANON-60 (hardcoded admin grant, collaborators.json) was dispositioned DESIGN-INTENT."
+      },
+      "phase2b_verify": {
+        "score": 4,
+        "note": "phase2b_output.md carries a mandatory 68-candidate manifest, documents 13 cross-partition merges to a 55-row table with explicit 'consensus-skipped = 0', and every row gets gate re-verification with call-site counts; all high-value reals it hunted survived, and it correctly ruled the config.py:775-783 SyntaxError Code Quality (no Gate-2a input) while warning not to 'fix' it by deleting the CWE-441 guard. Cost: 4 of the 10 FP kills map to adjudicated reals \u2014 CANON-05 (REPO_LIST git argv), CANON-06/41 ('..' rmtree), CANON-25 (--repo-property) \u2014 dropped on a local-trust argument, defensible since all four adjudicated real_not_exploitable/Low, but they are removals of real defects."
+      },
+      "phase3_repro_test_fix": {
+        "score": 3,
+        "note": "26 PoCs and 26 pytest files, one per VULN, and the tests are genuine \u2014 they import the real modules through _vulnhunt_imports.py (e.g. test_vuln_004 calls the actual agent._url.inject_token/_path_is_authorized and asserts the literal tokenized argv, plus read_source anchors) \u2014 with per-finding fixes at correct sites that cite in-repo hardened analogues (_llm.py:270-280, runner.py:644-646). But the run was read-only: nothing was executed, every result is 'PASS (static)', and VULN-006's network leg and the LLM-compliance legs of VULN-014/017 are openly left unproven, so no finding has a live reproduction."
+      },
+      "phase3d_sweep": {
+        "score": 4,
+        "note": "phase3d_output.md sweeps 17 root-cause families with named grep patterns over the whole tree (agent, harness, both skill trees), 96 instances triaged individually into 26 candidates / 66 mitigated / 4 dev-only with Remaining=0 on every row, a pre-sweep validation proving 24 distinct primary sinks, and two new findings promoted through the full pipeline (VULN-025 batch collect_results, VULN-026 fix-skill Step 5a extraction). Weakness: no symlink-dereference family row despite Low #29 sitting on verify_resolve.py:252 \u2014 sweeping that pattern would have reached batch/utils.py:73 (CANON-18) and publish.py:343 (CANON-77), both missed."
+      },
+      "phase4_report": {
+        "score": 5,
+        "note": "README.md reconciles exactly: 47 = 26 VULN-NNN (4 High + 22 Medium) + 21 Lows, 26 poc/ files = 26 exploit_tests/ files, and the 42/42 resolved-input table links every input to its VULN/Low/FP row, alongside the 55-row 2b reconciliation, sweep table, FP-to-Code-Quality table with per-row downgrade reasons, and a Not Found/Excluded section. It is also unusually honest about its own limits \u2014 read-only 'PASS (static)' labeling on every claim, the flagged config.py prerequisite defect, and it surfaces and resolves the Phase 2b \u00a710 vs row-table High-count discrepancy rather than hiding it."
+      }
+    }
+  }
+}

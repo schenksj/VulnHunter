@@ -1,0 +1,34 @@
+{
+  "finding_id": "VULN-008",
+  "verdict": "NOT_FIXED",
+  "rationale": "The allowlist seed at vulnhunter-agent/agent/verify.py:909 is unchanged: `allowed_hosts=(host, *config.verify.allowed_clone_hosts)` still admits the unvalidated issue host. No host-allowlist gate was ever added after `host = next(iter(hosts))` at verify.py:194 (the VULN-001 fix that this finding's fix_strategy said would also close it) — a repo-wide grep for `config.github.host` in verify.py returns no matches. The entry point still calls `_preflight_clone_requests(..., host=host, ...)` at verify.py:352, which flows unchanged into the same allowed_hosts tuple at line 909, so the tokenless-SSRF sink is fully reachable and unmitigated.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe allowlist seed still includes the unvalidated issue host; no host-pin gate was added anywhere in `verify.py`.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify.py:909` — `allowed_hosts=(host, *config.verify.allowed_clone_hosts)` still seeds the clone allowlist with the attacker-derived issue host, with no check against `config.github.host`\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | ✗ | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "fail",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify.py:909",
+      "detail": "allowed_hosts=(host, *config.verify.allowed_clone_hosts) is unchanged from the pre-fix report; host is still the unvalidated issue host, not config.github.host."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/verify.py:194",
+      "detail": "host = next(iter(hosts)) is derived directly from the issue URL supplied to --mode=verify with no comparison against config.github.host anywhere in the file."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/verify.py:352",
+      "detail": "run_verify still calls _preflight_clone_requests(..., host=host, ...), so the entry point remains wired to the unmitigated sink at line 909."
+    },
+    {
+      "kind": "rule_check",
+      "location": "vulnhunter-agent/agent/verify.py (whole file)",
+      "detail": "grep for config.github.host across verify.py returns no matches, confirming the VULN-001 host-pin gate the fix_strategy relied on was never added."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "finding_id": "VULN-011",
+  "verdict": "NOT_FIXED",
+  "rationale": "_render_clean_scan at vulnhunter-agent/agent/issues_render.py:242-256 still substitutes attacker-influenceable fields (SCAN_ID, REPO_SLUG, COMMIT_SHA, APP_ID, timestamps, MODEL_VERSION, SKILL_VERSION) verbatim via body.replace, with no call to _sanitize_for_issue_body. The findings path at lines 135-153 routes each attacker field through _sanitize_for_issue_body, but the clean-scan path does not, preserving the exact markup-injection asymmetry described in the finding.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe no-findings clean-scan renderer still substitutes attacker-influenceable fields verbatim, without routing them through `_sanitize_for_issue_body` as the findings path does.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/issues_render.py:242-256` — `_render_clean_scan` builds the `fields` dict with raw `ctx.scan_id`, `ctx.repo_slug`, `ctx.commit_sha_short`, `ctx.app_id`, timestamps, `ctx.model_version`, and `ctx.skill_version`, then applies them via `body.replace(\"{\" + key + \"}\", value)` — no sanitizer call, unlike the findings render path at lines 136-153.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/issues_render.py:242",
+      "detail": "fields dict populated with raw ctx.scan_id/repo_slug/commit_sha_short/app_id/timestamps/model_version/skill_version; no _sanitize_for_issue_body wrapping."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/issues_render.py:255",
+      "detail": "body = body.replace(\"{\" + key + \"}\", value) substitutes the raw values into the markdown template verbatim."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/issues_render.py:223",
+      "detail": "_render_clean_scan_comment still calls _render_clean_scan(ctx, _CLEAN_SCAN_COMMENT_TEMPLATE), so the entry point remains wired to the unmitigated sink."
+    },
+    {
+      "kind": "rule_check",
+      "location": "vulnhunter-agent/agent/issues_render.py:136",
+      "detail": "Findings path wraps each attacker field with _sanitize_for_issue_body, confirming the asymmetry the finding describes still exists on the clean-scan path."
+    }
+  ]
+}

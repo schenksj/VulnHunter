@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-007",
+  "verdict": "NOT_FIXED",
+  "rationale": "vulnhunter-fix/scripts/setup_worktree.sh still passes the caller-supplied BASE_BRANCH ($3) directly into `git fetch origin \"$BASE_BRANCH:$BASE_BRANCH\"` (line 107) and `git worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\"` (line 109) with no shape check, no leading-dash guard, no `git check-ref-format`, and no `--` separator. The KEY argument gained a `^[0-9a-f]{16}$` guard (line 32) and SLUG is sanitized (line 46), but the BASE_BRANCH validation prescribed by the fix strategy is absent, so a `--upload-pack=...` style branch value still option-injects into git.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\n`BASE_BRANCH` ($3) is still consumed by `git fetch` and `git worktree add` in `vulnhunter-fix/scripts/setup_worktree.sh` with no ref-shape validation, no leading-dash guard, and no `--` separator, so a hostile value still option-injects into git.\n\n**Affected locations:**\n\n- `vulnhunter-fix/scripts/setup_worktree.sh:107` — `git -C \"$REPO_ROOT\" fetch origin \"$BASE_BRANCH:$BASE_BRANCH\"` runs with `BASE_BRANCH` unvalidated (KEY at line 32 is guarded but BASE_BRANCH is not).\n- `vulnhunter-fix/scripts/setup_worktree.sh:109` — `git -C \"$REPO_ROOT\" worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\"` passes `BASE_BRANCH` as a positional argv with no `--` separator, permitting leading-dash option injection.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/setup_worktree.sh:107",
+      "detail": "git fetch origin \"$BASE_BRANCH:$BASE_BRANCH\" still consumes BASE_BRANCH with no ref-shape/leading-dash guard and no `--` separator."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/setup_worktree.sh:109",
+      "detail": "git worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\" passes BASE_BRANCH as unvalidated positional argv with no `--` separator (option injection remains reachable)."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-fix/scripts/setup_worktree.sh:28",
+      "detail": "BASE_BRANCH=\"${3:-}\" is taken directly from $3 with no validation before flowing to the git sinks; only KEY (line 32) and SLUG (line 46) are guarded, matching the finding's data-flow claim."
+    }
+  ]
+}

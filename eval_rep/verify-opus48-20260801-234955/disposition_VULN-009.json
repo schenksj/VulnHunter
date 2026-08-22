@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-009",
+  "verdict": "NOT_FIXED",
+  "rationale": "The dedup key at vulnhunter-agent/agent/issues_extract.py:115-121 is still a keyless truncated SHA-256 (`hashlib.sha256(f\"{location}|{cwe}|{root_cause}\".encode()).hexdigest()[:16]`) — no HMAC/server secret is applied, so anyone can compute it offline. The dedup fetch at vulnhunter-agent/agent/issues_fetch.py:55-129 filters only by `labels=<label>` and `state=open`; there is no `creator=` / trusted-bot-author gate, and `dedup()` in issues_dedup.py:339 treats every returned issue as authoritative for suppression. Both halves of the fix strategy are absent on main @ 8c2e20a.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe keyless SHA-256 dedup key and label-only dedup fetch are both still present on `main`, so an attacker can pre-post an issue with a forged `<!-- vulnfix-key: ... -->` to suppress a real finding.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/issues_extract.py:121` — `hashlib.sha256(f\"{location}|{cwe}|{root_cause}\".encode()).hexdigest()[:16]` (no HMAC/server secret; offline-computable).\n- `vulnhunter-agent/agent/issues_fetch.py:92-98` — `/issues` request filters only on `state=open` and `labels=<label>`; no `creator=`/trusted-bot-author gate before results feed `dedup()` in `issues_dedup.py:339`.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/issues_extract.py:121",
+      "detail": "_compute_vulnfix_key still returns hashlib.sha256(f'{location}|{cwe}|{root_cause}'.encode()).hexdigest()[:16] with no HMAC/server secret — offline-forgeable."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/issues_fetch.py:92-98",
+      "detail": "fetch_open_issues_with_label queries /issues with only state=open and labels=<label>; no creator/author filter before results feed dedup()."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/issues_dedup.py:356-359",
+      "detail": "dedup()._key_pass matches any open issue whose body contains the computed vulnfix-key, regardless of author — reachability from scan entry point confirmed."
+    }
+  ]
+}

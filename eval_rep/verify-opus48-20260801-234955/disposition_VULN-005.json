@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-005",
+  "verdict": "NOT_FIXED",
+  "rationale": "At vulnhunter-agent/agent/verify.py:322-328 stage_report is still invoked with records[0].markers.results_dir directly from the attacker-authored issue body, with no independent derivation of (owner, repo, scan_id) from the invocation and no authenticity binding. The stage_report docstring at vulnhunter-agent/agent/verify_resolve.py:218-232 explicitly acknowledges VULN-005 as an 'accepted risk' rather than a fix, deferring the binding to an out-of-process wrapper. The proposed fix_strategy (derive expected identity from invocation and require marker to match) has not been applied.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe reported sink still trusts the attacker-authored `results_dir` marker with no authenticity binding; the code documents this as an accepted in-process risk rather than a fix.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify.py:322-328` — `stage_report(..., records[0].markers.results_dir, ...)` still passes the issue-body marker unbound to invocation identity\n- `vulnhunter-agent/agent/verify_resolve.py:201-233` — `stage_report` docstring explicitly marks VULN-005 as an accepted risk, delegating authenticity to an out-of-process wrapper\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify.py:323",
+      "detail": "stage_report is still called with records[0].markers.results_dir taken from the attacker issue body; no invocation-derived identity check gates the download."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify_resolve.py:218",
+      "detail": "Docstring for stage_report explicitly labels VULN-005 as 'accepted risk' and states the authenticity binding is deliberately NOT enforced in-process."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/verify.py:322",
+      "detail": "Entry path agent --mode=verify still reaches stage_report via the records[0].markers path; reachability preserved."
+    }
+  ]
+}

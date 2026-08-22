@@ -1,0 +1,39 @@
+{
+  "finding_id": "VULN-003",
+  "verdict": "NOT_FIXED",
+  "rationale": "All four reported sinks in harness/local_harness/clone.py remain unchanged on main @ 8c2e20a: `git remote add origin <repo_url>` (line 70), `git fetch --depth=1 origin <commit_hash>` (line 75), `git clone <repo_url> <target_dir>` (line 96), and `git checkout <commit_hash>` (line 104) still pass benchmark-JSON-derived operands with no `--` separator and no shape validation. `parse_source_url` (lines 10-20) does no scheme/host/commit-hash validation either, so a leading-dash repo_url or commit_hash still option-injects into git.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nAll four reported git call sites still pass benchmark-JSON-derived operands without `--` and without input validation.\n\n**Affected locations:**\n\n- `harness/local_harness/clone.py:70` — `git remote add origin <repo_url>` with no `--` and no scheme/host validation on `repo_url`.\n- `harness/local_harness/clone.py:75` — `git fetch --depth=1 origin <commit_hash>` with no `--` and no `^[0-9a-f]{7,40}$` guard on `commit_hash`.\n- `harness/local_harness/clone.py:96` — `git clone <repo_url> <target_dir>` with no `--` separator.\n- `harness/local_harness/clone.py:104` — `git checkout <commit_hash>` with no `--` and no shape validation.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:70",
+      "detail": "`['git','remote','add','origin',repo_url]` with no `--` and no scheme/host validation on repo_url."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:75",
+      "detail": "`['git','fetch','--depth=1','origin',commit_hash]` with no `--` and no `^[0-9a-f]{7,40}$` shape check on commit_hash."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:96",
+      "detail": "`['git','clone',repo_url,target_dir]` with no `--` separator between subcommand and URL operand."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:104",
+      "detail": "`['git','checkout',commit_hash]` with no `--` and no shape validation on commit_hash."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "harness/local_harness/clone.py:10-20",
+      "detail": "`parse_source_url` splits the URL and returns (repo_url, repo_name, commit_hash) with no validation; benchmark run.py phase_clone still calls `clone_at_commit(repo_url, commit_hash, target_dir)` so the entry point remains wired to all four unmitigated sinks."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "finding_id": "VULN-011",
+  "verdict": "NOT_FIXED",
+  "rationale": "_render_clean_scan (vulnhunter-agent/agent/issues_render.py:226-262) still substitutes SCAN_ID, REPO_SLUG, COMMIT_SHA, APP_ID, and the other clean-scan fields verbatim into the fields dict at lines 242-253, with no call to _sanitize_for_issue_body anywhere in the function. This is unchanged from the reported vulnerability and contrasts with render_body (issues_render.py:136-152), which routes every attacker-influenced Finding field through _sanitize_for_issue_body. issues.py:645-646 still calls render_clean_scan_body/render_clean_scan_comment with a CleanScanContext built at issues.py:500, so the vulnerable path remains reachable.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe no-findings (clean-scan) issue template still substitutes attacker-influenceable fields verbatim instead of routing them through the sanitizer used on the findings path.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/issues_render.py:242-253` — `_render_clean_scan` builds its `fields` dict from raw `ctx.scan_id`, `ctx.repo_slug`, `ctx.commit_sha_short`, `ctx.app_id`, etc. with no `_sanitize_for_issue_body` call, unlike `render_body` (issues_render.py:136-152) which sanitizes every attacker-influenced field.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/issues_render.py:242-253",
+      "detail": "_render_clean_scan builds fields from ctx.scan_id/repo_slug/commit_sha_short/app_id/etc verbatim with no _sanitize_for_issue_body call, unlike render_body at lines 136-152."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/issues.py:645-646",
+      "detail": "issues.py still calls render_clean_scan_body and render_clean_scan_comment with a CleanScanContext constructed at issues.py:500, so the unsanitized path is reachable from the no-findings scan-post flow."
+    }
+  ]
+}

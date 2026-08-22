@@ -1,0 +1,34 @@
+{
+  "finding_id": "VULN-005",
+  "verdict": "NOT_FIXED",
+  "rationale": "The sink at vulnhunter-agent/agent/verify_resolve.py:201-255 (stage_report) still downloads the attacker-controllable results_dir_name with no authenticity binding to the finding under review; a code comment at lines 218-232 explicitly documents this as an accepted, unfixed risk (\"deliberately NOT enforced in-process\"). The fix_strategy called for independently deriving the expected (owner, repo, scan_id) and requiring the marker to match before download, but no such check exists anywhere in verify.py, verify_resolve.py, or verify_extract.py; the only cross-record check is _enforce_homogeneity (verify.py:622-640), which only confirms internal consistency across issues in the same run, not authenticity against a trusted source. Gate sink_mitigated fails, so the overall verdict is NOT_FIXED.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe reported sink still trusts the attacker-controllable `results_dir` marker with no authenticity binding before downloading and staging the report.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify_resolve.py:236-241` — `stage_report` calls `download_named_report(source_repo_url, results_dir_name, ...)` using the unvalidated, issue-body-derived `results_dir_name` with no check that it matches an independently-derived expected `(owner, repo, scan_id)`.\n- `vulnhunter-agent/agent/verify.py:322-328` — `run_verify` passes `records[0].markers.results_dir` straight through to `stage_report` with no prior authenticity check.\n\nA code comment at `verify_resolve.py:218-232` explicitly acknowledges this as an accepted, unenforced risk (\"deliberately NOT enforced in-process\") rather than implementing the recommended fix (independently derive the expected `(owner, repo, scan_id)` and require the marker to match before download).\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | ✗ | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "fail",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify_resolve.py:236-241",
+      "detail": "download_named_report is invoked with the attacker-supplied results_dir_name and no authenticity check against an independently derived expected value."
+    },
+    {
+      "kind": "rule_check",
+      "location": "vulnhunter-agent/agent/verify_resolve.py:218-232",
+      "detail": "A docstring comment explicitly labels this VULN-005/VULN-006 trust boundary as an accepted, unenforced risk rather than describing a fix."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/verify.py:322-328",
+      "detail": "run_verify still passes records[0].markers.results_dir directly to stage_report, confirming the entry point remains wired to the unmitigated sink."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify.py:622-640",
+      "detail": "_enforce_homogeneity only checks that all issues in the run share the same (owner, repo, results_dir) tuple; it does not validate that tuple against any trusted/expected source, so it provides no authenticity binding."
+    }
+  ]
+}

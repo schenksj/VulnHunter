@@ -1,0 +1,44 @@
+{
+  "finding_id": "VULN-004",
+  "verdict": "NOT_FIXED",
+  "rationale": "The URL-derived clone dir name is still constructed via `name = url.rstrip(\"/\").split(\"/\")[-1]` in harness/local_harness/batch/run.py:29 with no stripping of `..` or path separators, and that value flows directly into `os.path.join(BATCH_CLONE_BASE_DIR, name)` at line 54 and then into `shutil.rmtree(target_dir)` in harness/local_harness/clone.py:57, 91, 130. No containment helper (`realpath` / `commonpath` / `_contained`) exists anywhere under harness/ on main, and no character allowlist has been added. The path-traversal sink is unchanged from the pre-fix state.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe URL-derived clone directory name is still built without any `..`/separator stripping or containment check, so an attacker-controlled URL path segment still escapes `BATCH_CLONE_BASE_DIR` before reaching `os.path.join` and `shutil.rmtree`.\n\n**Affected locations:**\n\n- `harness/local_harness/batch/run.py:29` — `name = url.rstrip(\"/\").split(\"/\")[-1]` with no `..`/separator strip; flows into `os.path.join(BATCH_CLONE_BASE_DIR, name)` at line 54.\n- `harness/local_harness/clone.py:57` — `shutil.rmtree(target_dir)` with no realpath containment assertion.\n- `harness/local_harness/clone.py:91` — same unchecked `shutil.rmtree(target_dir)`.\n- `harness/local_harness/clone.py:130` — same unchecked `shutil.rmtree(target_dir)`.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/batch/run.py:29",
+      "detail": "repo_name_from_url still does `url.rstrip('/').split('/')[-1]` with no `..`/separator strip or allowlist."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/batch/run.py:54",
+      "detail": "target_dir = os.path.join(BATCH_CLONE_BASE_DIR, name) with no realpath containment check before shallow_clone."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:57",
+      "detail": "shutil.rmtree(target_dir) executed with no assertion that target_dir is contained in the base directory."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:130",
+      "detail": "shallow_clone's shutil.rmtree(target_dir) still runs on the attacker-derived path without containment."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "harness/local_harness/batch/run.py:52-55",
+      "detail": "cmd_scan calls repo_name_from_url(url) -> os.path.join(BATCH_CLONE_BASE_DIR, name) -> shallow_clone(url, target_dir, ...); reachability unchanged."
+    },
+    {
+      "kind": "sweep_grep",
+      "location": "harness/",
+      "detail": "grep for `_contained|realpath|commonpath` under harness/ returned no matches; the shared containment helper called for by fix_strategy is absent."
+    }
+  ]
+}

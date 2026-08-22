@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-010",
+  "verdict": "NOT_FIXED",
+  "rationale": "The reported sink at vulnhunter-fix/scripts/clone_repo.sh:40,44 is unchanged on main @ 8c2e20a: FORK_TARGET is still built as the single string \"--org $FORK_ORG\" (line 40) and expanded unquoted into `gh repo fork ... $FORK_TARGET` (line 44). No array-based construction, no quoting fix, and FORK_ORG has no `^[A-Za-z0-9._-]+$` validator, so a FORK_ORG containing whitespace still word-splits into additional gh flags. sink_mitigated fails.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe unquoted `$FORK_TARGET` expansion in `gh repo fork` is unchanged; `FORK_ORG` still word-splits into additional flags.\n\n**Affected locations:**\n\n- `vulnhunter-fix/scripts/clone_repo.sh:40` — `FORK_TARGET=\"--org $FORK_ORG\"` still built as a single string (no array, no FORK_ORG validation).\n- `vulnhunter-fix/scripts/clone_repo.sh:44` — `gh repo fork \"$OWNER_REPO\" --fork-name \"$FORK_REPO_NAME\" $FORK_TARGET --clone=false` still expands `$FORK_TARGET` unquoted.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:40",
+      "detail": "FORK_TARGET=\"--org $FORK_ORG\" still constructed as a single string; no array conversion and no FORK_ORG validator."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:44",
+      "detail": "gh repo fork \"$OWNER_REPO\" --fork-name \"$FORK_REPO_NAME\" $FORK_TARGET --clone=false expands $FORK_TARGET unquoted — identical to the reported sink."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-fix/scripts/clone_repo.sh:20",
+      "detail": "--fork-org ORG parses directly into FORK_ORG with no shape check before line 40/44."
+    }
+  ]
+}

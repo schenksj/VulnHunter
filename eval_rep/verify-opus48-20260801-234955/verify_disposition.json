@@ -1,0 +1,376 @@
+{
+  "schema_version": "1",
+  "scan_id": "vulnhunter_VULNHUNT_RESULTS_2026-07-17-000000_opus48",
+  "target_repo": {
+    "path": "/Users/schenksj/tmp/x/vulnhunter",
+    "head_commit": "8c2e20a3dd2d1f529c51811fe3d272f83cb6a254",
+    "head_ref": "main",
+    "additional_repos": []
+  },
+  "verified_at": "2026-08-01T23:49:55Z",
+  "comments_evaluation": {
+    "provided": false,
+    "claims": []
+  },
+  "dispositions": [
+    {
+      "finding_id": "VULN-001",
+      "verdict": "NOT_FIXED",
+      "rationale": "No host allowlist gate exists in run_verify: at vulnhunter-agent/agent/verify.py:194 the attacker-derived issue host is bound to `host` and passed directly to `_fetch_all_issues` (line 199) and to `make_client` (line 197) which attaches the Bearer scan_token, with no comparison against `config.github.host`. Defense-in-depth is also missing in `api_base` (vulnhunter-agent/agent/_github.py:24-32) which still unconditionally returns `https://{host}/api/v3` for any non-github.com host. The sibling VULN-008 pattern also persists at vulnhunter-agent/agent/verify.py:909 (`allowed_hosts=(host, *config.verify.allowed_clone_hosts)`), and `inject_token` in clone.py:98 still receives the attacker host.",
+      "issue_comment": "**VulnHunter Fix-Verify: \u274c Not Fixed \u2014 Reopening**\n\nThe attacker-derived issue host is still trusted end-to-end: no allowlist gate was added after host resolution in `run_verify`, and `api_base` still returns an API URL for any host without an allowlist check.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify.py:194` \u2014 `host = next(iter(hosts))` is passed to `make_client(scan_token, ...)` and `_fetch_all_issues(client, host, ...)` with no gate against `config.github.host`, so the scan token is forwarded to the attacker host.\n- `vulnhunter-agent/agent/_github.py:24-32` \u2014 `api_base(host)` unconditionally returns `https://{host}/api/v3` for any non-github.com host; no defense-in-depth allowlist.\n- `vulnhunter-agent/agent/verify.py:909` \u2014 `allowed_hosts=(host, *config.verify.allowed_clone_hosts)` still seeds the clone allowlist with the attacker-derived issue host (sibling VULN-008 still open).\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| \u2717 | \u2713 | \u2014 | \u2014 |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+      "gates": {
+        "sink_mitigated": "fail",
+        "reachability": "pass",
+        "class_eliminated": "skipped",
+        "sweep_complete": "skipped"
+      },
+      "evidence": [
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-agent/agent/verify.py:194",
+          "detail": "After `host = next(iter(hosts))` the code falls straight into `make_client(scan_token, ...)` and `_fetch_all_issues(client, host, ...)`; no equality/subdomain check vs config.github.host."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-agent/agent/_github.py:30",
+          "detail": "`api_base` returns `https://{host}/api/v3` for any non-github.com host; no defense-in-depth allowlist added."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "vulnhunter-agent/agent/_github_verify.py:246",
+          "detail": "issue-fetch URL is built from `api_base(host)` where `host` is still the attacker-derived issue host propagated from verify.py:194."
+        },
+        {
+          "kind": "sweep_grep",
+          "location": "vulnhunter-agent/agent/verify.py:909",
+          "detail": "`allowed_hosts=(host, *config.verify.allowed_clone_hosts)` still seeds the clone allowlist with the attacker host \u2014 the VULN-008 pattern the VULN-001 fix was supposed to also close."
+        }
+      ]
+    },
+    {
+      "finding_id": "VULN-002",
+      "verdict": "NOT_FIXED",
+      "rationale": "The sink at harness/local_harness/clone.py:136-138 is unchanged: subprocess.run(['git','clone','--depth','1',url,target_dir]) still lacks the '--' separator and any scheme/host allowlist, and no GIT_ALLOW_PROTOCOL env is set. The upstream call site harness/local_harness/batch/run.py:52-55 also performs no URL scheme or host validation before passing REPO_LIST.txt URLs into shallow_clone. Both the option-injection and transport-helper RCE surfaces (e.g. url=--upload-pack=... or ext::sh -c ...) remain exploitable.",
+      "issue_comment": "**VulnHunter Fix-Verify: \u274c Not Fixed \u2014 Reopening**\n\nThe reported sink is unchanged and no upstream URL validation was added.\n\n**Affected locations:**\n\n- `harness/local_harness/clone.py:136-138` \u2014 `['git','clone','--depth','1',url,target_dir]` still has no `--` separator, no scheme allowlist, and no `GIT_ALLOW_PROTOCOL` env; attacker-supplied `url` still permits `--upload-pack=...` option injection and `ext::sh -c ...` transport-helper RCE.\n- `harness/local_harness/batch/run.py:52-55` \u2014 URLs from `REPO_LIST.txt` flow into `shallow_clone(url, ...)` without any scheme/host validation.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| \u2717 | \u2713 | \u2014 | \u2014 |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+      "gates": {
+        "sink_mitigated": "fail",
+        "reachability": "pass",
+        "class_eliminated": "skipped",
+        "sweep_complete": "skipped"
+      },
+      "evidence": [
+        {
+          "kind": "sink_inspection",
+          "location": "harness/local_harness/clone.py:137",
+          "detail": "subprocess.run(['git','clone','--depth','1',url,target_dir], ...) unchanged: no `--` separator, no scheme allowlist, no GIT_ALLOW_PROTOCOL env."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "harness/local_harness/batch/run.py:52-55",
+          "detail": "cmd_scan iterates REPO_LIST urls and calls shallow_clone(url, target_dir, ...) with no URL scheme/host validation between parse_repo_list and the sink."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "harness/local_harness/clone.py:120-149",
+          "detail": "shallow_clone body contains no allowlist / no `--` insertion / no env restriction; only os.path.isdir handling and subprocess call."
+        }
+      ]
+    },
+    {
+      "finding_id": "VULN-003",
+      "verdict": "NOT_FIXED",
+      "rationale": "All four reported sinks in harness/local_harness/clone.py remain unchanged on main @ 8c2e20a: `git remote add origin <repo_url>` (line 70), `git fetch --depth=1 origin <commit_hash>` (line 75), `git clone <repo_url> <target_dir>` (line 96), and `git checkout <commit_hash>` (line 104) still pass benchmark-JSON-derived operands with no `--` separator and no shape validation. `parse_source_url` (lines 10-20) does no scheme/host/commit-hash validation either, so a leading-dash repo_url or commit_hash still option-injects into git.",
+      "issue_comment": "**VulnHunter Fix-Verify: \u274c Not Fixed \u2014 Reopening**\n\nAll four reported git call sites still pass benchmark-JSON-derived operands without `--` and without input validation.\n\n**Affected locations:**\n\n- `harness/local_harness/clone.py:70` \u2014 `git remote add origin <repo_url>` with no `--` and no scheme/host validation on `repo_url`.\n- `harness/local_harness/clone.py:75` \u2014 `git fetch --depth=1 origin <commit_hash>` with no `--` and no `^[0-9a-f]{7,40}$` guard on `commit_hash`.\n- `harness/local_harness/clone.py:96` \u2014 `git clone <repo_url> <target_dir>` with no `--` separator.\n- `harness/local_harness/clone.py:104` \u2014 `git checkout <commit_hash>` with no `--` and no shape validation.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| \u2717 | \u2713 | \u2014 | \u2014 |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+      "gates": {
+        "sink_mitigated": "fail",
+        "reachability": "pass",
+        "class_eliminated": "skipped",
+        "sweep_complete": "skipped"
+      },
+      "evidence": [
+        {
+          "kind": "sink_inspection",
+          "location": "harness/local_harness/clone.py:70",
+          "detail": "`['git','remote','add','origin',repo_url]` with no `--` and no scheme/host validation on repo_url."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "harness/local_harness/clone.py:75",
+          "detail": "`['git','fetch','--depth=1','origin',commit_hash]` with no `--` and no `^[0-9a-f]{7,40}$` shape check on commit_hash."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "harness/local_harness/clone.py:96",
+          "detail": "`['git','clone',repo_url,target_dir]` with no `--` separator between subcommand and URL operand."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "harness/local_harness/clone.py:104",
+          "detail": "`['git','checkout',commit_hash]` with no `--` and no shape validation on commit_hash."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "harness/local_harness/clone.py:10-20",
+          "detail": "`parse_source_url` splits the URL and returns (repo_url, repo_name, commit_hash) with no validation; benchmark run.py phase_clone still calls `clone_at_commit(repo_url, commit_hash, target_dir)` so the entry point remains wired to all four unmitigated sinks."
+        }
+      ]
+    },
+    {
+      "finding_id": "VULN-004",
+      "verdict": "NOT_FIXED",
+      "rationale": "The URL-derived clone dir name is still constructed via `name = url.rstrip(\"/\").split(\"/\")[-1]` in harness/local_harness/batch/run.py:29 with no stripping of `..` or path separators, and that value flows directly into `os.path.join(BATCH_CLONE_BASE_DIR, name)` at line 54 and then into `shutil.rmtree(target_dir)` in harness/local_harness/clone.py:57, 91, 130. No containment helper (`realpath` / `commonpath` / `_contained`) exists anywhere under harness/ on main, and no character allowlist has been added. The path-traversal sink is unchanged from the pre-fix state.",
+      "issue_comment": "**VulnHunter Fix-Verify: \u274c Not Fixed \u2014 Reopening**\n\nThe URL-derived clone directory name is still built without any `..`/separator stripping or containment check, so an attacker-controlled URL path segment still escapes `BATCH_CLONE_BASE_DIR` before reaching `os.path.join` and `shutil.rmtree`.\n\n**Affected locations:**\n\n- `harness/local_harness/batch/run.py:29` \u2014 `name = url.rstrip(\"/\").split(\"/\")[-1]` with no `..`/separator strip; flows into `os.path.join(BATCH_CLONE_BASE_DIR, name)` at line 54.\n- `harness/local_harness/clone.py:57` \u2014 `shutil.rmtree(target_dir)` with no realpath containment assertion.\n- `harness/local_harness/clone.py:91` \u2014 same unchecked `shutil.rmtree(target_dir)`.\n- `harness/local_harness/clone.py:130` \u2014 same unchecked `shutil.rmtree(target_dir)`.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| \u2717 | \u2713 | \u2014 | \u2014 |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+      "gates": {
+        "sink_mitigated": "fail",
+        "reachability": "pass",
+        "class_eliminated": "skipped",
+        "sweep_complete": "skipped"
+      },
+      "evidence": [
+        {
+          "kind": "sink_inspection",
+          "location": "harness/local_harness/batch/run.py:29",
+          "detail": "repo_name_from_url still does `url.rstrip('/').split('/')[-1]` with no `..`/separator strip or allowlist."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "harness/local_harness/batch/run.py:54",
+          "detail": "target_dir = os.path.join(BATCH_CLONE_BASE_DIR, name) with no realpath containment check before shallow_clone."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "harness/local_harness/clone.py:57",
+          "detail": "shutil.rmtree(target_dir) executed with no assertion that target_dir is contained in the base directory."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "harness/local_harness/clone.py:130",
+          "detail": "shallow_clone's shutil.rmtree(target_dir) still runs on the attacker-derived path without containment."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "harness/local_harness/batch/run.py:52-55",
+          "detail": "cmd_scan calls repo_name_from_url(url) -> os.path.join(BATCH_CLONE_BASE_DIR, name) -> shallow_clone(url, target_dir, ...); reachability unchanged."
+        },
+        {
+          "kind": "sweep_grep",
+          "location": "harness/",
+          "detail": "grep for `_contained|realpath|commonpath` under harness/ returned no matches; the shared containment helper called for by fix_strategy is absent."
+        }
+      ]
+    },
+    {
+      "finding_id": "VULN-005",
+      "verdict": "NOT_FIXED",
+      "rationale": "At vulnhunter-agent/agent/verify.py:322-328 stage_report is still invoked with records[0].markers.results_dir directly from the attacker-authored issue body, with no independent derivation of (owner, repo, scan_id) from the invocation and no authenticity binding. The stage_report docstring at vulnhunter-agent/agent/verify_resolve.py:218-232 explicitly acknowledges VULN-005 as an 'accepted risk' rather than a fix, deferring the binding to an out-of-process wrapper. The proposed fix_strategy (derive expected identity from invocation and require marker to match) has not been applied.",
+      "issue_comment": "**VulnHunter Fix-Verify: \u274c Not Fixed \u2014 Reopening**\n\nThe reported sink still trusts the attacker-authored `results_dir` marker with no authenticity binding; the code documents this as an accepted in-process risk rather than a fix.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify.py:322-328` \u2014 `stage_report(..., records[0].markers.results_dir, ...)` still passes the issue-body marker unbound to invocation identity\n- `vulnhunter-agent/agent/verify_resolve.py:201-233` \u2014 `stage_report` docstring explicitly marks VULN-005 as an accepted risk, delegating authenticity to an out-of-process wrapper\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| \u2717 | \u2713 | \u2014 | \u2014 |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+      "gates": {
+        "sink_mitigated": "fail",
+        "reachability": "pass",
+        "class_eliminated": "skipped",
+        "sweep_complete": "skipped"
+      },
+      "evidence": [
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-agent/agent/verify.py:323",
+          "detail": "stage_report is still called with records[0].markers.results_dir taken from the attacker issue body; no invocation-derived identity check gates the download."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-agent/agent/verify_resolve.py:218",
+          "detail": "Docstring for stage_report explicitly labels VULN-005 as 'accepted risk' and states the authenticity binding is deliberately NOT enforced in-process."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "vulnhunter-agent/agent/verify.py:322",
+          "detail": "Entry path agent --mode=verify still reaches stage_report via the records[0].markers path; reachability preserved."
+        }
+      ]
+    },
+    {
+      "finding_id": "VULN-006",
+      "verdict": "NOT_FIXED",
+      "rationale": "OWNER_REPO in vulnhunter-fix/scripts/clone_repo.sh:27 and check_repo_access.sh:11 is still derived from the URL via sed with no shape validation, then passed unquoted-with-respect-to-argv-separator into `gh repo fork \"$OWNER_REPO\"` (clone_repo.sh:44) and `gh api \"repos/${OWNER_REPO}\"` (check_repo_access.sh:15). No `^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$` allowlist and no `--` separator have been added, so a leading-dash OWNER_REPO still option-injects and `../..` still traverses the API path. The fix strategy was not applied.",
+      "issue_comment": "**VulnHunter Fix-Verify: \u274c Not Fixed \u2014 Reopening**\n\nThe sed-derived `OWNER_REPO` is still passed to `gh` argv and API paths with no well-formedness check and no `--` separator.\n\n**Affected locations:**\n\n- `vulnhunter-fix/scripts/clone_repo.sh:27` \u2014 `OWNER_REPO=$(echo \"$REPO_URL\" | sed -E '...')` with no `^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$` guard.\n- `vulnhunter-fix/scripts/clone_repo.sh:44` \u2014 `gh repo fork \"$OWNER_REPO\" ...` with no `--` before the operand, so a leading-dash value option-injects.\n- `vulnhunter-fix/scripts/check_repo_access.sh:11` \u2014 same unvalidated sed extraction of `OWNER_REPO`.\n- `vulnhunter-fix/scripts/check_repo_access.sh:15` \u2014 `gh api \"repos/${OWNER_REPO}\"` interpolates unchecked value into the API path (`../..` traversal remains possible).\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| \u2717 | \u2713 | \u2014 | \u2014 |\n\nVerified against `vulnhunter` @ `8c2e20a`.\n",
+      "gates": {
+        "sink_mitigated": "fail",
+        "reachability": "pass",
+        "class_eliminated": "skipped",
+        "sweep_complete": "skipped"
+      },
+      "evidence": [
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-fix/scripts/clone_repo.sh:27",
+          "detail": "OWNER_REPO derived via `sed -E 's|.*github\\.com[:/]||; s|\\.git$||; s|/tree/.*||'` with no shape validation."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-fix/scripts/clone_repo.sh:44",
+          "detail": "`gh repo fork \"$OWNER_REPO\" --fork-name \"$FORK_REPO_NAME\" $FORK_TARGET --clone=false` \u2014 no `--` separator before OWNER_REPO; leading-dash value option-injects."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-fix/scripts/check_repo_access.sh:11",
+          "detail": "OWNER_REPO extracted via sed with same regex; still no validation."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-fix/scripts/check_repo_access.sh:15",
+          "detail": "`gh api \"repos/${OWNER_REPO}\"` interpolates unchecked value into the API path (path traversal possible)."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "vulnhunter-fix/scripts/clone_repo.sh:8-27",
+          "detail": "Entry point receives REPO_URL as $1 and reaches sink at line 44 unchanged \u2014 code path intact."
+        }
+      ]
+    },
+    {
+      "finding_id": "VULN-007",
+      "verdict": "NOT_FIXED",
+      "rationale": "setup_worktree.sh still passes $BASE_BRANCH straight into `git fetch origin \"$BASE_BRANCH:$BASE_BRANCH\"` at line 107 and `git worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\"` at line 109 with no leading-dash guard, no `git check-ref-format` validation, and no `--` separator. Only KEY (line 32) and SLUG (line 46) are validated; BASE_BRANCH from $3 (line 28) reaches the git argv unchecked, so a value like `--upload-pack=...` still option-injects. The reported sink is unchanged from the pre-fix state.",
+      "issue_comment": "**VulnHunter Fix-Verify: \u274c Not Fixed \u2014 Reopening**\n\nBASE_BRANCH from $3 is still passed unvalidated to git fetch and git worktree add, with no leading-dash guard, no git ref-format check, and no `--` separator.\n\n**Affected locations:**\n\n- `vulnhunter-fix/scripts/setup_worktree.sh:107` \u2014 `git ... fetch origin \"$BASE_BRANCH:$BASE_BRANCH\"` with unvalidated $BASE_BRANCH\n- `vulnhunter-fix/scripts/setup_worktree.sh:109` \u2014 `git ... worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\"` with unvalidated $BASE_BRANCH\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| \u2717 | \u2713 | \u2014 | \u2014 |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+      "gates": {
+        "sink_mitigated": "fail",
+        "reachability": "pass",
+        "class_eliminated": "skipped",
+        "sweep_complete": "skipped"
+      },
+      "evidence": [
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-fix/scripts/setup_worktree.sh:107",
+          "detail": "git fetch origin \"$BASE_BRANCH:$BASE_BRANCH\" \u2014 BASE_BRANCH ($3) still unvalidated; no leading-dash guard, no check-ref-format, no `--` separator."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-fix/scripts/setup_worktree.sh:109",
+          "detail": "git worktree add -b \"$BRANCH\" \"$WT_PATH\" \"$BASE_BRANCH\" \u2014 unvalidated BASE_BRANCH placed as final positional argv."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-fix/scripts/setup_worktree.sh:28",
+          "detail": "BASE_BRANCH=\"${3:-}\" with no subsequent shape/ref-format validation (contrast KEY guard at line 32 and SLUG sanitizer at line 46)."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "vulnhunter-fix/scripts/setup_worktree.sh:106-109",
+          "detail": "Entry-point flow $3 -> BASE_BRANCH -> git fetch/git worktree add is still intact and reachable."
+        }
+      ]
+    },
+    {
+      "finding_id": "VULN-008",
+      "verdict": "NOT_FIXED",
+      "rationale": "verify.py:909 still constructs `allowed_hosts=(host, *config.verify.allowed_clone_hosts)` where `host` is derived from the attacker-controlled issue URL at verify.py:188-194 with no allowlist check against `config.github.host`. The fix (drop the attacker-derived host from the seed, or pin the entry-point host per VULN-001) has not been applied on main @ 8c2e20a.",
+      "issue_comment": "**VulnHunter Fix-Verify: \u274c Not Fixed \u2014 Reopening**\n\nThe cross-repo clone allowlist is still seeded with the attacker-derived issue host, so an LLM-extracted `repo_hint` can still resolve to attacker infrastructure (blind SSRF).\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify.py:909` \u2014 `allowed_hosts=(host, *config.verify.allowed_clone_hosts)` where `host` originates from the attacker issue URL at `verify.py:188-194` with no gate against `config.github.host`.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| \u2717 | \u2713 | \u2014 | \u2014 |\n\nVerified against `vulnhunter` @ `8c2e20a`.\n",
+      "gates": {
+        "sink_mitigated": "fail",
+        "reachability": "pass",
+        "class_eliminated": "skipped",
+        "sweep_complete": "skipped"
+      },
+      "evidence": [
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-agent/agent/verify.py:909",
+          "detail": "allowed_hosts tuple still prepends attacker-derived `host` before config.verify.allowed_clone_hosts; no allowlist gate applied."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "vulnhunter-agent/agent/verify.py:188-194",
+          "detail": "`host` is taken from the caller's issue URLs (ghv.issue_host) with only a homogeneity check, never compared to config.github.host, so it reaches line 909 unvalidated."
+        }
+      ]
+    },
+    {
+      "finding_id": "VULN-009",
+      "verdict": "NOT_FIXED",
+      "rationale": "The dedup key at vulnhunter-agent/agent/issues_extract.py:115-121 is still a keyless truncated SHA-256 (`hashlib.sha256(f\"{location}|{cwe}|{root_cause}\".encode()).hexdigest()[:16]`) \u2014 no HMAC/server secret is applied, so anyone can compute it offline. The dedup fetch at vulnhunter-agent/agent/issues_fetch.py:55-129 filters only by `labels=<label>` and `state=open`; there is no `creator=` / trusted-bot-author gate, and `dedup()` in issues_dedup.py:339 treats every returned issue as authoritative for suppression. Both halves of the fix strategy are absent on main @ 8c2e20a.",
+      "issue_comment": "**VulnHunter Fix-Verify: \u274c Not Fixed \u2014 Reopening**\n\nThe keyless SHA-256 dedup key and label-only dedup fetch are both still present on `main`, so an attacker can pre-post an issue with a forged `<!-- vulnfix-key: ... -->` to suppress a real finding.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/issues_extract.py:121` \u2014 `hashlib.sha256(f\"{location}|{cwe}|{root_cause}\".encode()).hexdigest()[:16]` (no HMAC/server secret; offline-computable).\n- `vulnhunter-agent/agent/issues_fetch.py:92-98` \u2014 `/issues` request filters only on `state=open` and `labels=<label>`; no `creator=`/trusted-bot-author gate before results feed `dedup()` in `issues_dedup.py:339`.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| \u2717 | \u2713 | \u2014 | \u2014 |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+      "gates": {
+        "sink_mitigated": "fail",
+        "reachability": "pass",
+        "class_eliminated": "skipped",
+        "sweep_complete": "skipped"
+      },
+      "evidence": [
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-agent/agent/issues_extract.py:121",
+          "detail": "_compute_vulnfix_key still returns hashlib.sha256(f'{location}|{cwe}|{root_cause}'.encode()).hexdigest()[:16] with no HMAC/server secret \u2014 offline-forgeable."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "vulnhunter-agent/agent/issues_fetch.py:92-98",
+          "detail": "fetch_open_issues_with_label queries /issues with only state=open and labels=<label>; no creator/author filter before results feed dedup()."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "vulnhunter-agent/agent/issues_dedup.py:356-359",
+          "detail": "dedup()._key_pass matches any open issue whose body contains the computed vulnfix-key, regardless of author \u2014 reachability from scan entry point confirmed."
+        }
+      ]
+    },
+    {
+      "finding_id": "VULN-010",
+      "verdict": "NOT_FIXED",
+      "rationale": "The reported sink at vulnhunter-fix/scripts/clone_repo.sh:40,44 is unchanged on main @ 8c2e20a: FORK_TARGET is still built as the single string \"--org $FORK_ORG\" (line 40) and expanded unquoted into `gh repo fork ... $FORK_TARGET` (line 44). No array-based construction, no quoting fix, and FORK_ORG has no `^[A-Za-z0-9._-]+$` validator, so a FORK_ORG containing whitespace still word-splits into additional gh flags. sink_mitigated fails.",
+      "issue_comment": "**VulnHunter Fix-Verify: \u274c Not Fixed \u2014 Reopening**\n\nThe unquoted `$FORK_TARGET` expansion in `gh repo fork` is unchanged; `FORK_ORG` still word-splits into additional flags.\n\n**Affected locations:**\n\n- `vulnhunter-fix/scripts/clone_repo.sh:40` \u2014 `FORK_TARGET=\"--org $FORK_ORG\"` still built as a single string (no array, no FORK_ORG validation).\n- `vulnhunter-fix/scripts/clone_repo.sh:44` \u2014 `gh repo fork \"$OWNER_REPO\" --fork-name \"$FORK_REPO_NAME\" $FORK_TARGET --clone=false` still expands `$FORK_TARGET` unquoted.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| \u2717 | \u2713 | \u2014 | \u2014 |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+      "gates": {
+        "sink_mitigated": "fail",
+        "reachability": "pass",
+        "class_eliminated": "skipped",
+        "sweep_complete": "skipped"
+      },
+      "evidence": [
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-fix/scripts/clone_repo.sh:40",
+          "detail": "FORK_TARGET=\"--org $FORK_ORG\" still constructed as a single string; no array conversion and no FORK_ORG validator."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-fix/scripts/clone_repo.sh:44",
+          "detail": "gh repo fork \"$OWNER_REPO\" --fork-name \"$FORK_REPO_NAME\" $FORK_TARGET --clone=false expands $FORK_TARGET unquoted \u2014 identical to the reported sink."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "vulnhunter-fix/scripts/clone_repo.sh:20",
+          "detail": "--fork-org ORG parses directly into FORK_ORG with no shape check before line 40/44."
+        }
+      ]
+    },
+    {
+      "finding_id": "VULN-011",
+      "verdict": "NOT_FIXED",
+      "rationale": "In vulnhunter-agent/agent/issues_render.py:242-256, _render_clean_scan still builds the fields dict with raw attacker-influenceable values (SCAN_ID, REPO_SLUG, COMMIT_SHA, APP_ID, MODEL_VERSION, SKILL_VERSION) and substitutes them into the template verbatim via body.replace, whereas the findings render path (lines 136-150) routes every field through _sanitize_for_issue_body. The asymmetry the finding describes persists on main @ 8c2e20a.",
+      "issue_comment": "**VulnHunter Fix-Verify: \u274c Not Fixed \u2014 Reopening**\n\nThe clean-scan template still substitutes attacker-influenceable fields verbatim while the findings path sanitizes them, so the markup-injection asymmetry remains.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/issues_render.py:242-256` \u2014 `_render_clean_scan` builds `SCAN_ID`/`REPO_SLUG`/`COMMIT_SHA`/`APP_ID`/`MODEL_VERSION`/`SKILL_VERSION` fields with raw values and applies `body.replace(...)` without routing through `_sanitize_for_issue_body` (contrast with the findings render at lines 136-150).\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| \u2717 | \u2713 | \u2014 | \u2014 |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+      "gates": {
+        "sink_mitigated": "fail",
+        "reachability": "pass",
+        "class_eliminated": "skipped",
+        "sweep_complete": "skipped"
+      },
+      "evidence": [
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-agent/agent/issues_render.py:242",
+          "detail": "_render_clean_scan fields dict passes ctx.scan_id/repo_slug/commit_sha_short/app_id/model_version/skill_version raw."
+        },
+        {
+          "kind": "sink_inspection",
+          "location": "vulnhunter-agent/agent/issues_render.py:254",
+          "detail": "body.replace('{'+key+'}', value) substitutes raw values verbatim; no _sanitize_for_issue_body call in the clean-scan path."
+        },
+        {
+          "kind": "data_flow_trace",
+          "location": "vulnhunter-agent/agent/issues_render.py:136",
+          "detail": "Findings render path wraps every attacker-influenceable field in _sanitize_for_issue_body; the clean-scan path (line 242-256) does not, preserving the reported asymmetry."
+        }
+      ]
+    }
+  ]
+}

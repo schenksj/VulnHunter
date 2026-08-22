@@ -1,0 +1,8 @@
+{
+  "VULNHUNT_DIR": "/Users/schenksj/tmp/x/vulnhunter/vulnhunter_VULNHUNT_RESULTS_2026-07-17-143000",
+  "VULNHUNT_BRANCH": "main 82153a0",
+  "REPOSITORY_URL": "https://github.com/capitalone/vulnhunter",
+  "TARGET_DIR": "/Users/schenksj/tmp/x/vulnhunter",
+  "MODE": "bash",
+  "TIMESTAMP": "2026-07-17-143000"
+}

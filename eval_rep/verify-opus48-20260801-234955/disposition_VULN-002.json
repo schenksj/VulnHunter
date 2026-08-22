@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-002",
+  "verdict": "NOT_FIXED",
+  "rationale": "The sink at harness/local_harness/clone.py:136-138 is unchanged: subprocess.run(['git','clone','--depth','1',url,target_dir]) still lacks the '--' separator and any scheme/host allowlist, and no GIT_ALLOW_PROTOCOL env is set. The upstream call site harness/local_harness/batch/run.py:52-55 also performs no URL scheme or host validation before passing REPO_LIST.txt URLs into shallow_clone. Both the option-injection and transport-helper RCE surfaces (e.g. url=--upload-pack=... or ext::sh -c ...) remain exploitable.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe reported sink is unchanged and no upstream URL validation was added.\n\n**Affected locations:**\n\n- `harness/local_harness/clone.py:136-138` — `['git','clone','--depth','1',url,target_dir]` still has no `--` separator, no scheme allowlist, and no `GIT_ALLOW_PROTOCOL` env; attacker-supplied `url` still permits `--upload-pack=...` option injection and `ext::sh -c ...` transport-helper RCE.\n- `harness/local_harness/batch/run.py:52-55` — URLs from `REPO_LIST.txt` flow into `shallow_clone(url, ...)` without any scheme/host validation.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:137",
+      "detail": "subprocess.run(['git','clone','--depth','1',url,target_dir], ...) unchanged: no `--` separator, no scheme allowlist, no GIT_ALLOW_PROTOCOL env."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "harness/local_harness/batch/run.py:52-55",
+      "detail": "cmd_scan iterates REPO_LIST urls and calls shallow_clone(url, target_dir, ...) with no URL scheme/host validation between parse_repo_list and the sink."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:120-149",
+      "detail": "shallow_clone body contains no allowlist / no `--` insertion / no env restriction; only os.path.isdir handling and subprocess call."
+    }
+  ]
+}

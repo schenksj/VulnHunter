@@ -1,0 +1,29 @@
+{
+  "finding_id": "VULN-002",
+  "verdict": "NOT_FIXED",
+  "rationale": "The sink at harness/local_harness/clone.py:136-138 is unchanged from the pre-fix location: `[\"git\", \"clone\", \"--depth\", \"1\", url, target_dir]` still has no `--` separator before the URL operand, no scheme/host allowlist, and no `GIT_ALLOW_PROTOCOL` env restriction on the subprocess.run call. batch/run.py:52-55 (cmd_scan) still passes the raw REPO_LIST URL straight to shallow_clone with no validation. The entry point remains fully wired to the unmitigated sink, so an attacker-controlled URL beginning with `--upload-pack=` or `ext::sh -c ...` still reaches git argv/transport injection.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe reported git argv/transport-injection sink is unchanged; no `--` separator, scheme allowlist, or `GIT_ALLOW_PROTOCOL` restriction was added.\n\n**Affected locations:**\n\n- `harness/local_harness/clone.py:136-138` — `subprocess.run([\"git\", \"clone\", \"--depth\", \"1\", url, target_dir], ...)` still has no `--` before `url` and no protocol restriction, so a leading-dash URL (e.g. `--upload-pack=...`) or an `ext::` transport URL still reaches git's argv/transport-helper unmitigated.\n- `harness/local_harness/batch/run.py:52-55` — `cmd_scan` still passes the raw `REPO_LIST` URL to `shallow_clone` with no scheme/host validation beforehand.\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "n/a",
+    "sweep_complete": "n/a"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "harness/local_harness/clone.py:136-138",
+      "detail": "subprocess.run([\"git\", \"clone\", \"--depth\", \"1\", url, target_dir], ...) has no `--` separator before the url operand, no scheme/host allowlist, and no GIT_ALLOW_PROTOCOL env restriction — identical to the pre-fix construct."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "harness/local_harness/batch/run.py:52-55",
+      "detail": "cmd_scan iterates urls from REPO_LIST and calls shallow_clone(url, target_dir, re_clone=args.re_clone) with no scheme/host validation on url beforehand."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "harness/local_harness/batch/run.py:35",
+      "detail": "cmd_scan is still the wired entry point that reaches shallow_clone, confirming reachability is unchanged despite the sink remaining unmitigated."
+    }
+  ]
+}

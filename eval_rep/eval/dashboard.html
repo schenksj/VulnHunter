@@ -1,0 +1,213 @@
+<title>VulnHunter Model Bake-Off — Scorecard</title>
+<style>
+  :root{--bg:#eef1f4;--panel:#fff;--panel-2:#f6f8fa;--ink:#131a20;--ink-2:#465561;--line:#d3dae1;--line-2:#e4e9ee;--accent:#1f8a7d;--accent-soft:#d3ece8;--sev-high:#d83a3f;--sev-med:#cf8330;--sev-low:#5d7186;--fp:#98a2ac;--good:#1f8a7d;--warn:#cf8330;--crit:#d83a3f;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--sh:0 1px 2px rgba(20,30,40,.06),0 4px 16px rgba(20,30,40,.05)}
+  @media (prefers-color-scheme:dark){:root{--bg:#0c1114;--panel:#141c21;--panel-2:#101619;--ink:#e7edf1;--ink-2:#93a3ae;--line:#25313a;--line-2:#1c262d;--accent:#3fb9a9;--accent-soft:#12332e;--sev-high:#f0595d;--sev-med:#e0a05a;--sev-low:#8296a8;--fp:#5f6b74;--good:#3fb9a9;--warn:#e0a05a;--crit:#f0595d;--sh:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35)}}
+  :root[data-theme="light"]{--bg:#eef1f4;--panel:#fff;--panel-2:#f6f8fa;--ink:#131a20;--ink-2:#465561;--line:#d3dae1;--line-2:#e4e9ee;--accent:#1f8a7d;--accent-soft:#d3ece8;--sev-high:#d83a3f;--sev-med:#cf8330;--sev-low:#5d7186;--fp:#98a2ac;--good:#1f8a7d;--warn:#cf8330;--crit:#d83a3f;--sh:0 1px 2px rgba(20,30,40,.06),0 4px 16px rgba(20,30,40,.05)}
+  :root[data-theme="dark"]{--bg:#0c1114;--panel:#141c21;--panel-2:#101619;--ink:#e7edf1;--ink-2:#93a3ae;--line:#25313a;--line-2:#1c262d;--accent:#3fb9a9;--accent-soft:#12332e;--sev-high:#f0595d;--sev-med:#e0a05a;--sev-low:#8296a8;--fp:#5f6b74;--good:#3fb9a9;--warn:#e0a05a;--crit:#f0595d;--sh:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.35)}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+  .wrap{max-width:1120px;margin:0 auto;padding:clamp(20px,4vw,52px) clamp(16px,3vw,36px)}
+  .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
+  h1{font-size:clamp(26px,4.4vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;font-weight:750}
+  h2{font-size:clamp(18px,2.4vw,23px);letter-spacing:-.01em;margin:44px 0 4px;text-wrap:balance;font-weight:700}
+  .sub{color:var(--ink-2);font-size:15px;max-width:66ch;margin:0 0 6px}
+  .lede{font-size:17px;max-width:70ch;margin:6px 0 0}
+  code{font-family:var(--mono)}
+  .mono{font-family:var(--mono)}.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+  .verdict{display:flex;flex-wrap:wrap;gap:18px;margin-top:22px}
+  .verdict .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--sh);flex:1 1 260px}
+  .verdict .card.win{border-left:4px solid var(--accent)}
+  .verdict .card h3{margin:0 0 4px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+  .verdict .card .big{font-size:19px;font-weight:750;letter-spacing:-.01em}
+  .verdict .card .why{color:var(--ink-2);font-size:13.5px;margin-top:4px}
+  .win .big{color:var(--accent)}
+  .caveat{margin-top:18px;background:var(--panel-2);border:1px dashed var(--line);border-left:3px solid var(--warn);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--ink-2)}
+  .caveat b{color:var(--ink)}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:22px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--sh)}
+  .kpi .v{font-family:var(--mono);font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1}
+  .kpi .l{font-size:12px;color:var(--ink-2);margin-top:6px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);margin-top:16px;overflow:hidden}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:720px}
+  thead th{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:600;text-align:right;padding:13px 12px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--panel-2)}
+  thead th:first-child,tbody td:first-child{text-align:left}
+  tbody td{padding:12px;border-bottom:1px solid var(--line-2);text-align:right;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr.rowwin{background:linear-gradient(90deg,var(--accent-soft),transparent 60%)}
+  tbody tr.dim td:not(:first-child){color:var(--ink-2)}
+  .model{font-family:var(--mono);font-weight:650;color:var(--ink)}
+  .modelsub{display:block;font-family:var(--sans);font-size:11px;color:var(--ink-2);font-weight:400;white-space:normal}
+  .rank{font-family:var(--mono);color:var(--ink-2);font-size:12px}
+  td .num{font-weight:600}.bad{color:var(--crit)}.medok{color:var(--warn)}.ok{color:var(--good)}
+  .pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:999px;font-weight:600}
+  .pill.perf{background:var(--accent-soft);color:var(--accent)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  .chart{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:18px 20px}
+  .chart h3{margin:0 0 2px;font-size:15px;font-weight:700}.chart .cap{font-size:12.5px;color:var(--ink-2);margin:0 0 14px}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--ink-2);font-family:var(--mono);margin-top:12px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}.sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+  .covrow{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:12px;margin:9px 0}
+  .covrow .nm{font-family:var(--mono);font-size:12px}
+  .covbar{position:relative;height:24px;background:var(--panel-2);border-radius:6px;overflow:hidden;border:1px solid var(--line-2)}
+  .covseg{position:absolute;top:0;bottom:0;left:0;display:flex;align-items:center;padding-left:8px;font-family:var(--mono);font-size:11px;font-weight:700;color:#fff}
+  .cov0{color:var(--ink-2);font-family:var(--mono);font-size:11px;padding-left:8px;line-height:24px}
+  .heat{display:grid;grid-template-columns:104px repeat(6,1fr) 56px;gap:5px;font-family:var(--mono);font-size:12px;min-width:640px}
+  .heat .h{font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:center;padding-bottom:4px;align-self:end}
+  .heat .rl{align-self:center;font-weight:650}
+  .cell{aspect-ratio:1.9/1;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;min-height:30px}
+  .sumcell{align-self:center;text-align:center;font-weight:700}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:16px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .findlist{list-style:none;margin:8px 0 0;padding:0;font-size:13px}
+  .findlist li{display:flex;gap:9px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line-2)}
+  .findlist li:last-child{border:none}
+  .sevtag{font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;color:#fff;flex:none}
+  .venn{font-family:var(--mono);font-size:13px;line-height:1.9;margin-top:6px}.venn b{color:var(--accent)}
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-2);font-size:12.5px}
+  footer code{background:var(--panel-2);padding:1px 5px;border-radius:4px}
+  .toggle{position:fixed;top:14px;right:14px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;background:var(--panel);border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:6px 12px;cursor:pointer;box-shadow:var(--sh)}
+  .toggle:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}a{color:var(--accent)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<button class="toggle" id="tgl" aria-label="Toggle light and dark theme">◐ theme</button>
+<div class="wrap">
+  <p class="eyebrow">VulnHunter · 14-model bake-off · one codebase</p>
+  <h1>Which model actually finds the vulnerabilities?</h1>
+  <p class="lede">Each model ran the identical <code>/vulnhunt</code> pipeline against the VulnHunter codebase. Every finding was re-judged blind against the real source — 3 independent votes each — to build one answer key of <b>104 real vulnerabilities</b>. The ranking below is scored against that key, not against each other.</p>
+  <div class="verdict" id="verdict"></div>
+  <div class="caveat" id="caveat"></div>
+  <div class="kpis" id="kpis"></div>
+
+  <h2>Scorecard</h2>
+  <p class="sub">Ranked by severity-weighted recall — what a security team actually cares about, not raw count. <span class="mono" style="color:var(--good)">green</span> leads a column, <span class="mono" style="color:var(--crit)">red</span> trails it.</p>
+  <div class="panel scroll"><table id="score"><thead><tr>
+    <th>Run</th><th>Cost</th><th>Rep.</th><th>TP</th><th>FP</th><th>Prec.</th><th>Recall</th><th>Wtd&nbsp;Rec.</th><th>$/TP</th><th>TP/$</th><th>Sev&#8593;</th><th>Stage&nbsp;&Sigma;</th>
+  </tr></thead><tbody id="scorebody"></tbody></table></div>
+
+  <h2>The table that reorders everything</h2>
+  <p class="sub">Raw TP count rewards volume. Coverage of the vulns that matter — the 42 exploitable, of which 5 are High — tells a different story.</p>
+  <div class="grid2">
+    <div class="chart"><h3>Exploitable-vuln coverage</h3>
+      <p class="cap">Solid = High-severity exploitables (of 5). Lighter = all exploitables found (of 42).</p>
+      <div id="covbars"></div>
+      <div class="legend"><span><i class="sw" style="background:var(--sev-high)"></i>High exploitable</span><span><i class="sw" style="background:var(--sev-low)"></i>Other exploitable</span></div>
+    </div>
+    <div class="chart"><h3>Cost vs. true positives</h3>
+      <p class="cap">Pareto frontier (teal dashed). Grey points are dominated — beaten on both axes.</p>
+      <div id="pareto"></div>
+    </div>
+  </div>
+
+  <h2>Per-stage quality</h2>
+  <p class="sub">Each run's six pipeline stages, rated 0–5 against the answer key.</p>
+  <div class="panel" style="padding:18px 20px"><div class="scroll"><div class="heat" id="heat"></div></div></div>
+
+  <div class="two">
+    <div class="chart" id="varpanel"><h3>Run-to-run variance · same model, twice</h3>
+      <p class="cap">Two runs of one model on the identical code. How much recurs?</p>
+      <div class="venn" id="venn"></div></div>
+    <div class="chart"><h3>Diversity value · unique real findings</h3>
+      <p class="cap">Findings no other run reported.</p>
+      <ul class="findlist" id="uniq"></ul></div>
+  </div>
+
+  <footer id="foot"></footer>
+</div>
+<script>
+const P={"answer_key": {"canonical": 145, "real": 104, "real_weight": 233, "exploitable": 42, "high": 5}, "runs": [{"rank": 1, "key": "opus5_run2", "model": "claude-opus-5", "sub": "run 2 \u00b7 $203.02 \u00b7 Opus 5 second run; rea", "cost": 203.02, "rep": 83, "tp": 67, "fp": 16, "prec": 0.807, "rec": 0.644, "wrec": 0.665, "cpt": 3.03, "tpd": 0.33, "inf": 34, "stage": 26, "high": 5, "expl": 35, "win": true, "dim": false}, {"rank": 2, "key": "glm53_run2", "model": "glm-5.3", "sub": "run 2 \u00b7 $43.29 \u00b7 GLM-5.3 second run; ra", "cost": 43.29, "rep": 46, "tp": 37, "fp": 9, "prec": 0.804, "rec": 0.356, "wrec": 0.382, "cpt": 1.17, "tpd": 0.855, "inf": 13, "stage": 24, "high": 4, "expl": 17, "win": false, "dim": false}, {"rank": 3, "key": "opus5", "model": "claude-opus-5", "sub": "run 1 \u00b7 $110.07 \u00b7 Opus 5; read-only scan", "cost": 110.07, "rep": 37, "tp": 32, "fp": 5, "prec": 0.865, "rec": 0.308, "wrec": 0.339, "cpt": 3.44, "tpd": 0.291, "inf": 14, "stage": 26, "high": 3, "expl": 15, "win": false, "dim": true}, {"rank": 4, "key": "glm53", "model": "glm-5.3", "sub": "run 1 \u00b7 $54.04 \u00b7 GLM-5.3; model check b", "cost": 54.04, "rep": 37, "tp": 31, "fp": 6, "prec": 0.838, "rec": 0.298, "wrec": 0.305, "cpt": 1.74, "tpd": 0.574, "inf": 15, "stage": 23, "high": 2, "expl": 12, "win": false, "dim": true}, {"rank": 5, "key": "kimi_k3", "model": "kimi-k3", "sub": "$15.92 \u00b7 Kimi K3; claims 17 fin", "cost": 15.92, "rep": 15, "tp": 13, "fp": 2, "prec": 0.867, "rec": 0.125, "wrec": 0.129, "cpt": 1.22, "tpd": 0.817, "inf": 4, "stage": 20, "high": 2, "expl": 3, "win": false, "dim": false}, {"rank": 6, "key": "glm52_run3", "model": "glm-5.2", "sub": "run 3 \u00b7 $14.01 \u00b7 post prompt-change (ca", "cost": 14.01, "rep": 13, "tp": 11, "fp": 2, "prec": 0.846, "rec": 0.106, "wrec": 0.12, "cpt": 1.27, "tpd": 0.785, "inf": 5, "stage": 22, "high": 2, "expl": 7, "win": false, "dim": false}, {"rank": 7, "key": "glm52_run1", "model": "glm-5.2", "sub": "run 1 \u00b7 $12.59 \u00b7 did extra work the oth", "cost": 12.59, "rep": 8, "tp": 8, "fp": 0, "prec": 1.0, "rec": 0.077, "wrec": 0.103, "cpt": 1.57, "tpd": 0.635, "inf": 4, "stage": 29, "high": 3, "expl": 6, "win": false, "dim": false}, {"rank": 8, "key": "opus48", "model": "claude-opus-4-8", "sub": "run 1 \u00b7 $28.17", "cost": 28.17, "rep": 11, "tp": 10, "fp": 1, "prec": 0.909, "rec": 0.096, "wrec": 0.09, "cpt": 2.82, "tpd": 0.355, "inf": 6, "stage": 23, "high": 0, "expl": 1, "win": false, "dim": true}, {"rank": 9, "key": "glm52_run2", "model": "glm-5.2", "sub": "run 2 \u00b7 $10.08", "cost": 10.08, "rep": 7, "tp": 7, "fp": 0, "prec": 1.0, "rec": 0.067, "wrec": 0.073, "cpt": 1.44, "tpd": 0.694, "inf": 4, "stage": 21, "high": 1, "expl": 2, "win": false, "dim": false}, {"rank": 10, "key": "kimi", "model": "kimi-k2.7-code", "sub": "$15.66", "cost": 15.66, "rep": 10, "tp": 6, "fp": 4, "prec": 0.6, "rec": 0.058, "wrec": 0.06, "cpt": 2.61, "tpd": 0.383, "inf": 4, "stage": 17, "high": 0, "expl": 2, "win": false, "dim": true}, {"rank": 11, "key": "opus2", "model": "claude-opus-4-8", "sub": "run 2 \u00b7 $43.01 \u00b7 post prompt-change; ru", "cost": 43.01, "rep": 7, "tp": 6, "fp": 1, "prec": 0.857, "rec": 0.058, "wrec": 0.047, "cpt": 7.17, "tpd": 0.14, "inf": 5, "stage": 18, "high": 0, "expl": 2, "win": false, "dim": true}, {"rank": 12, "key": "nemotron", "model": "nemotron-3-ultra-550b-a55b", "sub": "$29.24", "cost": 29.24, "rep": 9, "tp": 2, "fp": 7, "prec": 0.222, "rec": 0.019, "wrec": 0.017, "cpt": 14.62, "tpd": 0.068, "inf": 2, "stage": 9, "high": 0, "expl": 0, "win": false, "dim": true}, {"rank": 13, "key": "qwen37_max", "model": "qwen3.7-max", "sub": "$19.02 \u00b7 Qwen 3.7 Max; README s", "cost": 19.02, "rep": 2, "tp": 1, "fp": 1, "prec": 0.5, "rec": 0.01, "wrec": 0.009, "cpt": 19.02, "tpd": 0.053, "inf": 1, "stage": 14, "high": 0, "expl": 0, "win": false, "dim": true}, {"rank": 14, "key": "gemma", "model": "gemma-4-31b-it", "sub": "$1.69 \u00b7 stalled at recon; prod", "cost": 1.69, "rep": 0, "tp": 0, "fp": 0, "prec": null, "rec": 0.0, "wrec": 0.0, "cpt": null, "tpd": 0.0, "inf": 0, "stage": 4, "high": 0, "expl": 0, "win": false, "dim": true}], "coverage": [{"lab": "claude-opus-5 r2", "high": 5, "other": 35}, {"lab": "glm-5.3 r2", "high": 4, "other": 17}, {"lab": "claude-opus-5 r1", "high": 3, "other": 15}, {"lab": "glm-5.2 r1", "high": 3, "other": 6}, {"lab": "glm-5.3 r1", "high": 2, "other": 12}, {"lab": "glm-5.2 r3", "high": 2, "other": 7}, {"lab": "kimi-k3", "high": 2, "other": 3}, {"lab": "glm-5.2 r2", "high": 1, "other": 2}, {"lab": "kimi-k2.7-code", "high": 0, "other": 2}, {"lab": "claude-opus-4-8 r2", "high": 0, "other": 2}, {"lab": "claude-opus-4-8 r1", "high": 0, "other": 1}, {"lab": "nemotron-3-ultra-550b-a55b", "high": 0, "other": 0}, {"lab": "qwen3.7-max", "high": 0, "other": 0}, {"lab": "gemma-4-31b-it", "high": 0, "other": 0}], "pareto": [{"x": 203.02, "y": 67, "key": "claude-opus-5", "front": true, "win": true}, {"x": 43.29, "y": 37, "key": "glm-5.3", "front": true, "win": false}, {"x": 110.07, "y": 32, "key": "claude-opus-5", "front": false, "win": false}, {"x": 54.04, "y": 31, "key": "glm-5.3", "front": false, "win": false}, {"x": 15.92, "y": 13, "key": "kimi-k3", "front": true, "win": false}, {"x": 14.01, "y": 11, "key": "glm-5.2", "front": true, "win": false}, {"x": 12.59, "y": 8, "key": "glm-5.2", "front": true, "win": false}, {"x": 28.17, "y": 10, "key": "claude-opus-4-8", "front": false, "win": false}, {"x": 10.08, "y": 7, "key": "glm-5.2", "front": true, "win": false}, {"x": 15.66, "y": 6, "key": "kimi-k2.7-code", "front": false, "win": false}, {"x": 43.01, "y": 6, "key": "claude-opus-4-8", "front": false, "win": false}, {"x": 29.24, "y": 2, "key": "nemotron-3-ultra-550b-a55b", "front": false, "win": false}, {"x": 19.02, "y": 1, "key": "qwen3.7-max", "front": false, "win": false}, {"x": 1.69, "y": 0, "key": "gemma-4-31b-it", "front": true, "win": false}], "heat": [{"k": "glm-5.2\u00b7r1", "v": [5, 5, 5, 4, 5, 5], "sum": 29}, {"k": "claude-opus-5\u00b7r2", "v": [5, 5, 3, 4, 5, 4], "sum": 26}, {"k": "claude-opus-5\u00b7r1", "v": [5, 4, 4, 3, 5, 5], "sum": 26}, {"k": "glm-5.3\u00b7r2", "v": [4, 4, 4, 3, 4, 5], "sum": 24}, {"k": "glm-5.3\u00b7r1", "v": [4, 4, 4, 3, 4, 4], "sum": 23}, {"k": "claude-opus-4-8\u00b7r1", "v": [4, 3, 4, 3, 4, 5], "sum": 23}, {"k": "glm-5.2\u00b7r3", "v": [4, 3, 4, 2, 4, 5], "sum": 22}, {"k": "glm-5.2\u00b7r2", "v": [4, 3, 4, 3, 3, 4], "sum": 21}, {"k": "kimi-k3", "v": [5, 2, 3, 2, 4, 4], "sum": 20}, {"k": "claude-opus-4-8\u00b7r2", "v": [4, 2, 3, 2, 3, 4], "sum": 18}, {"k": "kimi-k2.7-code", "v": [3, 2, 2, 3, 3, 4], "sum": 17}, {"k": "qwen3.7-max", "v": [4, 1, 2, 2, 2, 3], "sum": 14}, {"k": "nemotron-3-ultra-550b-a55b", "v": [2, 2, 2, 3, 0, 0], "sum": 9}, {"k": "gemma-4-31b-it", "v": [1, 1, 0, 0, 0, 2], "sum": 4}], "variance": {"model": "claude-opus-5", "a_only": ["CANON-41", "CANON-56", "CANON-69"], "b_only": ["CANON-02", "CANON-07", "CANON-100", "CANON-101", "CANON-102", "CANON-103", "CANON-104", "CANON-105", "CANON-106", "CANON-107", "CANON-108", "CANON-109", "CANON-110", "CANON-111", "CANON-112", "CANON-114", "CANON-115", "CANON-116", "CANON-117", "CANON-119", "CANON-120", "CANON-121", "CANON-122", "CANON-127", "CANON-128", "CANON-129", "CANON-134", "CANON-19", "CANON-28", "CANON-34", "CANON-37", "CANON-43", "CANON-44", "CANON-48", "CANON-85", "CANON-96", "CANON-98", "CANON-99"], "shared": ["CANON-03", "CANON-10", "CANON-15", "CANON-16", "CANON-18", "CANON-20", "CANON-21", "CANON-36", "CANON-47", "CANON-53", "CANON-54", "CANON-55", "CANON-57", "CANON-58", "CANON-59", "CANON-60", "CANON-61", "CANON-62", "CANON-63", "CANON-64", "CANON-66", "CANON-67", "CANON-68", "CANON-70", "CANON-71", "CANON-72", "CANON-73", "CANON-76", "CANON-77"], "jaccard": 0.41, "a_high": ["CANON-03", "CANON-18", "CANON-47"], "b_high": ["CANON-03", "CANON-18", "CANON-19", "CANON-47", "CANON-48"], "a_run": 1, "b_run": 2, "union_high": ["CANON-03", "CANON-18", "CANON-19", "CANON-47", "CANON-48"]}, "uniques": [{"run": "claude-opus-5 r2", "sev": "Medium", "ids": "CANON-98, CANON-111, CANON-134"}, {"run": "claude-opus-5 r2", "sev": "Low", "ids": "CANON-96, CANON-99, CANON-100, CANON-101, CANON-104, CANON-105, CANON-106, CANON-107, CANON-108, CANON-109, CANON-110, CANON-114, CANON-121, CANON-127, CANON-128, CANON-129"}, {"run": "claude-opus-5 r2", "sev": "Informational", "ids": "CANON-112, CANON-122"}, {"run": "glm-5.3 r2", "sev": "Medium", "ids": "CANON-139"}, {"run": "glm-5.3 r2", "sev": "Low", "ids": "CANON-138, CANON-141, CANON-142, CANON-145"}, {"run": "claude-opus-5 r1", "sev": "Low", "ids": "CANON-56, CANON-69"}, {"run": "glm-5.3 r1", "sev": "Medium", "ids": "CANON-81"}, {"run": "glm-5.3 r1", "sev": "Low", "ids": "CANON-82, CANON-90, CANON-91, CANON-92, CANON-93"}, {"run": "glm-5.3 r1", "sev": "Informational", "ids": "CANON-88"}, {"run": "kimi-k3", "sev": "Low", "ids": "CANON-45, CANON-49, CANON-51"}, {"run": "glm-5.2 r3", "sev": "Low", "ids": "CANON-39"}, {"run": "claude-opus-4-8 r1", "sev": "Low", "ids": "CANON-05, CANON-12"}, {"run": "kimi-k2.7-code", "sev": "Low", "ids": "CANON-22"}, {"run": "claude-opus-4-8 r2", "sev": "Low", "ids": "CANON-40"}, {"run": "nemotron-3-ultra-550b-a55b", "sev": "Low", "ids": "CANON-32"}], "verdict": {"best_abs": {"model": "claude-opus-5", "tag": "run 2", "expl": 35, "high": 5, "prec": 0.807, "cost": 203.02}, "best_val": {"model": "glm-5.2", "tag": "run 2", "cost": 10.08, "tpd": 0.694}, "variance_model": "claude-opus-5", "variance_union_high": 5, "opus_present": true}, "n_runs": 14};
+const f3=x=>x==null?"—":x.toFixed(3),f2=x=>x==null?"—":x.toFixed(2);
+// verdict
+const va=P.verdict;
+document.getElementById("verdict").innerHTML=`
+ <div class="card win"><h3>Best absolute</h3><div class="big">${va.best_abs.model}${va.best_abs.tag?" · "+va.best_abs.tag:""}</div>
+   <div class="why">Catches <b>${va.best_abs.expl} exploitable</b>${va.best_abs.high?` incl. <b>${va.best_abs.high} High</b>`:""}, precision ${f3(va.best_abs.prec)}, at $${va.best_abs.cost.toFixed(2)}.</div></div>
+ <div class="card"><h3>Best value</h3><div class="big">${va.best_val.model}${va.best_val.tag?" · "+va.best_val.tag:""}</div>
+   <div class="why">$${va.best_val.cost.toFixed(2)}, best TP-per-dollar (${f3(va.best_val.tpd)}) among high-precision runs.</div></div>
+ ${va.variance_model?`<div class="card"><h3>Most reliable config</h3><div class="big">Ensemble 2× ${va.variance_model}</div>
+   <div class="why">Single runs vary a lot (see variance panel); unioning the two runs covers <b>${va.variance_union_high}/${P.answer_key.high}</b> High-severity vulns.</div></div>`:""}`;
+// caveat
+document.getElementById("caveat").innerHTML = va.opus_present
+ ? `<b>Objectivity caveat.</b> The blind adjudicators ran on Opus — itself a contestant. Blindness (no model attribution during judging) mitigates self-preference but doesn't eliminate it. A re-adjudication on a non-contestant model would harden the exact ordering near the top.`
+ : `<b>Method note.</b> The answer key was built by blind 3-vote adjudication reading the real source; verdicts are model-independent.`;
+// kpis
+const ak=P.answer_key;
+document.getElementById("kpis").innerHTML=[
+ [ak.real,"real vulns (answer key)"],[ak.exploitable,"truly exploitable"],[ak.high,"High severity"],
+ [P.n_runs,"models compared"],[0,"vulns the ensemble missed"]
+].map(([v,l])=>`<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div></div>`).join("");
+// scorecard
+const COLS=[["prec",1],["rec",1],["wrec",1],["cpt",0],["tpd",1],["inf",0],["stage",1]];
+const EX={};for(const [k,hb] of COLS){const vs=P.runs.map(r=>r[k]).filter(x=>x!=null);EX[k]={mx:Math.max(...vs),mn:Math.min(...vs),hb}}
+function cls(k,val){if(val==null)return"";const e=EX[k];const best=e.hb?e.mx:e.mn,worst=e.hb?e.mn:e.mx;if(val===best)return"ok";if(val===worst)return"bad";return""}
+const tb=document.getElementById("scorebody");
+P.runs.forEach(d=>{const tr=document.createElement("tr");
+ tr.className=d.win?"rowwin":(d.dim?"dim":"");
+ const precCell=d.prec===1?'<span class="pill perf">1.000</span>':`<span class="num ${cls('prec',d.prec)}">${f3(d.prec)}</span>`;
+ tr.innerHTML=`<td><span class="rank">#${d.rank}</span> <span class="model">${d.model}</span><span class="modelsub">${d.sub}</span></td>
+  <td class="num">$${d.cost.toFixed(2)}</td><td class="num">${d.rep}</td>
+  <td class="num" style="font-weight:700">${d.tp}</td>
+  <td class="num ${d.fp>2?'bad':d.fp>0?'medok':''}">${d.fp}</td>
+  <td>${precCell}</td><td class="num ${cls('rec',d.rec)}">${f3(d.rec)}</td>
+  <td class="num ${cls('wrec',d.wrec)}" style="font-weight:700">${f3(d.wrec)}</td>
+  <td class="num ${cls('cpt',d.cpt)}">${d.cpt==null?'—':'$'+f2(d.cpt)}</td>
+  <td class="num ${cls('tpd',d.tpd)}">${f3(d.tpd)}</td>
+  <td class="num ${d.inf>=6?'bad':d.inf>0?'medok':''}">${d.inf}</td>
+  <td class="num ${cls('stage',d.stage)}">${d.stage}</td>`;
+ tb.appendChild(tr);});
+// coverage
+const cb=document.getElementById("covbars"),EXPL=ak.exploitable;
+P.coverage.forEach(c=>{const row=document.createElement("div");row.className="covrow";
+ const highSeg=c.high/EXPL*100,fullSeg=c.other/EXPL*100;
+ const inner=c.other===0?`<span class="cov0">0 / ${EXPL}</span>`:
+  `<div class="covseg" style="left:0;width:${fullSeg}%;background:var(--sev-low)"></div>`+
+  (c.high>0?`<div class="covseg" style="left:0;width:${highSeg}%;background:var(--sev-high)">${c.high}H</div>`:``)+
+  `<span style="position:absolute;right:8px;top:0;line-height:24px;font-family:var(--mono);font-size:11px;color:var(--ink)">${c.other}/${EXPL}</span>`;
+ row.innerHTML=`<span class="nm">${c.lab}</span><div class="covbar">${inner}</div>`;cb.appendChild(row);});
+// pareto
+(function(){const W=440,H=250,pad={l:42,r:18,t:14,b:34};
+ const xmax=Math.max(...P.pareto.map(p=>p.x))*1.1||10, ymax=Math.max(...P.pareto.map(p=>p.y),1)+1;
+ const sx=v=>pad.l+v/xmax*(W-pad.l-pad.r), sy=v=>H-pad.b-v/ymax*(H-pad.t-pad.b);
+ let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Cost versus true positives">`;
+ const xstep=xmax>25?10:5;
+ for(let gx=0;gx<=xmax;gx+=xstep){s+=`<line x1="${sx(gx)}" y1="${pad.t}" x2="${sx(gx)}" y2="${H-pad.b}" stroke="var(--line-2)"/><text x="${sx(gx)}" y="${H-pad.b+16}" fill="var(--ink-2)" font-size="10" font-family="var(--mono)" text-anchor="middle">$${gx}</text>`;}
+ for(let gy=0;gy<=ymax;gy+=Math.max(1,Math.round(ymax/4))){s+=`<line x1="${pad.l}" y1="${sy(gy)}" x2="${W-pad.r}" y2="${sy(gy)}" stroke="var(--line-2)"/><text x="${pad.l-6}" y="${sy(gy)+3}" fill="var(--ink-2)" font-size="10" font-family="var(--mono)" text-anchor="end">${gy}</text>`;}
+ const fr=P.pareto.filter(p=>p.front).sort((a,b)=>a.x-b.x);
+ if(fr.length>1)s+=`<polyline points="${fr.map(p=>sx(p.x)+','+sy(p.y)).join(' ')}" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="4 3" opacity=".7"/>`;
+ P.pareto.forEach(p=>{const c=p.front?"var(--accent)":"var(--fp)",r=p.win?7:5.5;
+  s+=`<circle cx="${sx(p.x)}" cy="${sy(p.y)}" r="${r}" fill="${c}" stroke="var(--panel)" stroke-width="1.5"/>`;
+  const anchor=p.x>xmax*.75?"end":"start",dx=p.x>xmax*.75?-10:9;
+  s+=`<text x="${sx(p.x)+dx}" y="${sy(p.y)+3}" fill="var(--ink)" font-size="10.5" font-family="var(--mono)" text-anchor="${anchor}">${p.key}</text>`;});
+ s+=`</svg>`;document.getElementById("pareto").innerHTML=s;})();
+// heatmap
+const STAGES=["Recon","Hunt","Verify","Repro","Sweep","Report"];
+function heatColor(v){if(v===0)return"var(--line)";const t=v/5,st=[[216,58,63],[207,131,48],[31,138,125]];
+ let a,b,f;if(t<.5){a=st[0];b=st[1];f=t/.5}else{a=st[1];b=st[2];f=(t-.5)/.5}
+ const c=a.map((x,i)=>Math.round(x+(b[i]-x)*f));return`rgb(${c[0]},${c[1]},${c[2]})`;}
+let hh=`<div class="h"></div>`+STAGES.map(s=>`<div class="h">${s}</div>`).join("")+`<div class="h">&Sigma;/30</div>`;
+P.heat.forEach(r=>{hh+=`<div class="rl">${r.k}</div>`;
+ r.v.forEach(v=>{hh+=`<div class="cell" style="background:${heatColor(v)};color:${v>=3?'#0c1114':'#fff'}">${v||'–'}</div>`;});
+ hh+=`<div class="sumcell" style="color:${r.sum>=27?'var(--good)':r.sum<=9?'var(--crit)':'var(--ink)'}">${r.sum}</div>`;});
+document.getElementById("heat").innerHTML=hh;
+// variance
+if(P.variance){const v=P.variance;
+ const cap=(ids,n=14)=>{if(!ids.length)return '—';const t=ids.map(x=>x.replace('CANON-',''));
+  return t.length<=n?t.join('·'):t.slice(0,n).join('·')+` <span style="color:var(--ink-2);font-weight:400">+${t.length-n} more</span>`;};
+ document.getElementById("venn").innerHTML=`
+  <div>run ${v.a_run} only &nbsp;<b>${cap(v.a_only)}</b></div>
+  <div>run ${v.b_run} only &nbsp;<b>${cap(v.b_only)}</b></div>
+  <div style="margin-top:6px;color:var(--ink)">shared &nbsp;→ &nbsp;<span style="color:var(--good);font-weight:700">${cap(v.shared)}</span></div>
+  <div style="margin-top:10px;font-family:var(--sans);font-size:12.5px;color:var(--ink-2)">Jaccard overlap <b style="color:var(--ink)">${v.jaccard}</b>. Highs: run ${v.a_run} got <b style="color:var(--ink)">${v.a_high.length}</b>, run ${v.b_run} got <b style="color:var(--ink)">${v.b_high.length}</b> of ${P.answer_key.high}.</div>`;
+}else{document.getElementById("varpanel").style.display="none";}
+// uniques
+document.getElementById("uniq").innerHTML=P.uniques.map(u=>{
+ const col=u.sev==="High"?"var(--sev-high)":u.sev==="Medium"?"var(--sev-med)":"var(--sev-low)";
+ return `<li><span class="sevtag" style="background:${col}">${u.sev}</span><span><b class="mono">${u.run}</b> — ${u.ids}</span></li>`;}).join("")||'<li style="color:var(--ink-2)">no single-run-unique findings</li>';
+// footer
+document.getElementById("foot").innerHTML=`<p><b>Method.</b> Extract → Reconcile (${ak.canonical} canonical vulns, deduped by source→sink) → blind 3-vote adjudication reading real code → deterministic scoring → synthesis. TP = reported finding adjudicated real. Severity weights High 4 / Med 3 / Low 2. Cost is operator-reported $; token counts are not cross-provider comparable. Regenerated from <code>eval/scorecard.json</code>. Full report: <code>eval_rep/EVAL_REPORT.md</code>.</p>`;
+// theme toggle
+document.getElementById("tgl").addEventListener("click",()=>{const cur=document.documentElement.getAttribute("data-theme");
+ const now=cur?cur:(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+ document.documentElement.setAttribute("data-theme",now==="dark"?"light":"dark");});
+</script>

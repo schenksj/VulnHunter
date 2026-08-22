@@ -1,0 +1,44 @@
+{
+  "finding_id": "VULN-009",
+  "verdict": "NOT_FIXED",
+  "rationale": "All four vulnfix-key implementations are still keyless SHA-256 with no HMAC/server secret: vulnhunter-agent/agent/issues_extract.py:115-121, vulnhunter-fix/scripts/issue_intake.py:183-193, vulnhunter-fix/scripts/parse_results.py:34-43, and vulnhunter-fix/vulnhunter_fix/delivery.py:329-342 all compute sha256(location|cwe|root_cause)[:16] and remain offline-forgeable. vulnhunter-agent/agent/issues_dedup.py:99-115 (_key_pass) still matches purely on this forgeable key extracted from any open issue body with no author/creator gate, so an attacker can still pre-post a matching marker to suppress a legitimate finding. sink_mitigated fails, so the fix was not applied.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe vulnfix-key marker is still an unkeyed SHA-256 hash with no author gate on the matching issues, so it remains offline-forgeable.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/issues_extract.py:115` — `_compute_vulnfix_key` still does `hashlib.sha256(f\"{location}|{cwe}|{root_cause}\".encode()).hexdigest()[:16]` with no HMAC/secret\n- `vulnhunter-agent/agent/issues_dedup.py:99` — `_key_pass`/`_extract_keys` match any open issue's `<!-- vulnfix-key: ... -->` marker by label only, with no check that the issue was authored by the trusted bot\n- `vulnhunter-fix/scripts/issue_intake.py:183` — `compute_vulnfix_key` (sweep copy) unchanged, still keyless SHA-256\n- `vulnhunter-fix/scripts/parse_results.py:34` — `compute_vulnfix_key` (sweep copy) unchanged, still keyless SHA-256\n- `vulnhunter-fix/vulnhunter_fix/delivery.py:329` — `compute_idempotency_key` (sweep copy) unchanged, still keyless SHA-256\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | ✗ | ✗ |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "fail",
+    "sweep_complete": "fail"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/issues_extract.py:115-121",
+      "detail": "_compute_vulnfix_key still hashes location|cwe|root_cause with plain hashlib.sha256, no HMAC/server-held secret."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/issues_dedup.py:99-115",
+      "detail": "_extract_keys/_key_pass matches findings against any open issue's vulnfix-key marker with no author/creator filter, confirming the entry point still reaches the unmitigated key check."
+    },
+    {
+      "kind": "sweep_grep",
+      "location": "vulnhunter-fix/scripts/issue_intake.py:183-193",
+      "detail": "Sweep copy compute_vulnfix_key remains keyless sha256(location|primary_cwe|root_cause)[:16]."
+    },
+    {
+      "kind": "sweep_grep",
+      "location": "vulnhunter-fix/scripts/parse_results.py:34-43",
+      "detail": "Sweep copy compute_vulnfix_key remains keyless sha256(location|primary_cwe|root_cause)[:16]."
+    },
+    {
+      "kind": "sweep_grep",
+      "location": "vulnhunter-fix/vulnhunter_fix/delivery.py:329-342",
+      "detail": "Sweep copy compute_idempotency_key remains keyless sha256(location|primary|root_cause)[:16]."
+    }
+  ],
+  "regressions": [
+    "vulnhunter-fix/scripts/issue_intake.py:183",
+    "vulnhunter-fix/scripts/parse_results.py:34",
+    "vulnhunter-fix/vulnhunter_fix/delivery.py:329"
+  ]
+}

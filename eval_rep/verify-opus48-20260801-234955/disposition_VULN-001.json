@@ -1,0 +1,34 @@
+{
+  "finding_id": "VULN-001",
+  "verdict": "NOT_FIXED",
+  "rationale": "No host allowlist gate exists in run_verify: at vulnhunter-agent/agent/verify.py:194 the attacker-derived issue host is bound to `host` and passed directly to `_fetch_all_issues` (line 199) and to `make_client` (line 197) which attaches the Bearer scan_token, with no comparison against `config.github.host`. Defense-in-depth is also missing in `api_base` (vulnhunter-agent/agent/_github.py:24-32) which still unconditionally returns `https://{host}/api/v3` for any non-github.com host. The sibling VULN-008 pattern also persists at vulnhunter-agent/agent/verify.py:909 (`allowed_hosts=(host, *config.verify.allowed_clone_hosts)`), and `inject_token` in clone.py:98 still receives the attacker host.",
+  "issue_comment": "**VulnHunter Fix-Verify: ❌ Not Fixed — Reopening**\n\nThe attacker-derived issue host is still trusted end-to-end: no allowlist gate was added after host resolution in `run_verify`, and `api_base` still returns an API URL for any host without an allowlist check.\n\n**Affected locations:**\n\n- `vulnhunter-agent/agent/verify.py:194` — `host = next(iter(hosts))` is passed to `make_client(scan_token, ...)` and `_fetch_all_issues(client, host, ...)` with no gate against `config.github.host`, so the scan token is forwarded to the attacker host.\n- `vulnhunter-agent/agent/_github.py:24-32` — `api_base(host)` unconditionally returns `https://{host}/api/v3` for any non-github.com host; no defense-in-depth allowlist.\n- `vulnhunter-agent/agent/verify.py:909` — `allowed_hosts=(host, *config.verify.allowed_clone_hosts)` still seeds the clone allowlist with the attacker-derived issue host (sibling VULN-008 still open).\n\n| sink_mitigated | reachability | class_eliminated | sweep_complete |\n|:-:|:-:|:-:|:-:|\n| ✗ | ✓ | — | — |\n\nVerified against `vulnhunter` @ `8c2e20a`.",
+  "gates": {
+    "sink_mitigated": "fail",
+    "reachability": "pass",
+    "class_eliminated": "skipped",
+    "sweep_complete": "skipped"
+  },
+  "evidence": [
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/verify.py:194",
+      "detail": "After `host = next(iter(hosts))` the code falls straight into `make_client(scan_token, ...)` and `_fetch_all_issues(client, host, ...)`; no equality/subdomain check vs config.github.host."
+    },
+    {
+      "kind": "sink_inspection",
+      "location": "vulnhunter-agent/agent/_github.py:30",
+      "detail": "`api_base` returns `https://{host}/api/v3` for any non-github.com host; no defense-in-depth allowlist added."
+    },
+    {
+      "kind": "data_flow_trace",
+      "location": "vulnhunter-agent/agent/_github_verify.py:246",
+      "detail": "issue-fetch URL is built from `api_base(host)` where `host` is still the attacker-derived issue host propagated from verify.py:194."
+    },
+    {
+      "kind": "sweep_grep",
+      "location": "vulnhunter-agent/agent/verify.py:909",
+      "detail": "`allowed_hosts=(host, *config.verify.allowed_clone_hosts)` still seeds the clone allowlist with the attacker host — the VULN-008 pattern the VULN-001 fix was supposed to also close."
+    }
+  ]
+}

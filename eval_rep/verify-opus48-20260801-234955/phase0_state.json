@@ -1,0 +1,19 @@
+{
+  "schema_version": "1",
+  "scan_id": "vulnhunter_VULNHUNT_RESULTS_2026-07-17-000000_opus48",
+  "target_repo": {
+    "path": "/Users/schenksj/tmp/x/vulnhunter",
+    "head_commit": "8c2e20a3dd2d1f529c51811fe3d272f83cb6a254",
+    "head_ref": "main",
+    "additional_repos": []
+  },
+  "verified_at": "2026-08-01T23:49:55Z",
+  "comments_evaluation": {
+    "provided": false,
+    "claims": []
+  },
+  "prompt_injection_attempted": false,
+  "agent_annotated_hints": [],
+  "fixed_ids_in_report": ["VULN-001","VULN-002","VULN-003","VULN-004","VULN-005","VULN-006","VULN-007","VULN-008","VULN-009","VULN-010","VULN-011"],
+  "fixed_ids_missing": []
+}
