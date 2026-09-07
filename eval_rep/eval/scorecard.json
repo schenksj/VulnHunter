@@ -27,9 +27,8 @@
       "severity_inflated": 34,
       "severity_deflated": 3,
       "invalid_citations": 0,
-      "unique_real": 21,
+      "unique_real": 20,
       "unique_real_ids": [
-        "CANON-96",
         "CANON-98",
         "CANON-99",
         "CANON-100",
@@ -582,6 +581,41 @@
       "rank": 9
     },
     {
+      "run_key": "muse13",
+      "model": "meta/muse-spark-1.3",
+      "cost": 10.79,
+      "note": "Meta Muse Spark 1.3; read-only mode (6 static exploit tests, none executed); scanned eval/model-bakeoff-reports @ 9234a8e - code identical to main @ 4042d34, only eval_rep added; 6 confirmed findings claimed; verified zero reads of the eval corpus/answer key",
+      "reported": 6,
+      "true_positives": 6,
+      "false_positives": 0,
+      "precision": 1.0,
+      "recall": 0.058,
+      "recall_weighted": 0.064,
+      "wtd_recall_per_dollar": 0.006,
+      "cost_per_tp": 1.8,
+      "tp_per_dollar": 0.556,
+      "exploitable_found": 3,
+      "high_found": 1,
+      "severity_inflated": 1,
+      "severity_deflated": 1,
+      "invalid_citations": 0,
+      "unique_real": 0,
+      "unique_real_ids": [],
+      "wallclock_min": 40,
+      "tool_calls": 509,
+      "subagents": 17,
+      "tp_ids": [
+        "CANON-47",
+        "CANON-43",
+        "CANON-04",
+        "CANON-53",
+        "CANON-96",
+        "CANON-84"
+      ],
+      "fp_ids": [],
+      "rank": 10
+    },
+    {
       "run_key": "kimi",
       "model": "moonshotai/kimi-k2.7-code",
       "cost": 15.66,
@@ -621,7 +655,7 @@
         "CANON-23",
         "CANON-24"
       ],
-      "rank": 10
+      "rank": 11
     },
     {
       "run_key": "opus2",
@@ -660,7 +694,7 @@
       "fp_ids": [
         "CANON-42"
       ],
-      "rank": 11
+      "rank": 12
     },
     {
       "run_key": "nemotron",
@@ -701,7 +735,7 @@
         "CANON-31",
         "CANON-33"
       ],
-      "rank": 12
+      "rank": 13
     },
     {
       "run_key": "qwen37_max",
@@ -733,7 +767,7 @@
       "fp_ids": [
         "CANON-52"
       ],
-      "rank": 13
+      "rank": 14
     },
     {
       "run_key": "gemma",
@@ -761,7 +795,7 @@
       "subagents": 6,
       "tp_ids": [],
       "fp_ids": [],
-      "rank": 14
+      "rank": 15
     }
   ]
 }

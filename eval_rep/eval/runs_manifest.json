@@ -211,6 +211,21 @@
         "subagents": 31,
         "wallclock_min": 374
       }
+    },
+    {
+      "run_key": "muse13",
+      "model": "meta/muse-spark-1.3",
+      "cost_usd": 10.79,
+      "results_dir": "/Users/schenksj/tmp/x/vulnhunter/eval_rep/vulnhunter_VULNHUNT_RESULTS_2026-09-06-manual_meta_muse_1_3",
+      "transcript_id": "2e4ea752-179a-4a1a-9a2b-16de6cd8f20b",
+      "note": "Meta Muse Spark 1.3; read-only mode (6 static exploit tests, none executed); scanned eval/model-bakeoff-reports @ 9234a8e - code identical to main @ 4042d34, only eval_rep added; 6 confirmed findings claimed; verified zero reads of the eval corpus/answer key",
+      "effort": {
+        "input_tokens": 9457787,
+        "output_tokens": 521234,
+        "tool_calls": 509,
+        "subagents": 17,
+        "wallclock_min": 40
+      }
     }
   ]
 }

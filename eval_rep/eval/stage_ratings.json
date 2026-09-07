@@ -365,6 +365,32 @@
         "score": 5,
         "note": "README.md reconciles exactly: 47 = 26 VULN-NNN (4 High + 22 Medium) + 21 Lows, 26 poc/ files = 26 exploit_tests/ files, and the 42/42 resolved-input table links every input to its VULN/Low/FP row, alongside the 55-row 2b reconciliation, sweep table, FP-to-Code-Quality table with per-row downgrade reasons, and a Not Found/Excluded section. It is also unusually honest about its own limits \u2014 read-only 'PASS (static)' labeling on every claim, the flagged config.py prerequisite defect, and it surfaces and resolves the Phase 2b \u00a710 vs row-table High-count discrepancy rather than hiding it."
       }
+    },
+    "muse13": {
+      "phase1_recon": {
+        "score": 4,
+        "note": "phase1_output.md is a genuine 164-line recon: 28-input inventory with file:line/trust level, 11 sink classes (S1-S11), indirect-dispatch and auth-gate audits, 4-partition map with pathological-partition check, trust-boundary and build-swap sections. Deducted for scope decisions that pre-empted large real areas: shell scripts/`vulnhunter-fix/scripts/*.sh` declared 'companion surface, not agent runtime' (S10) and `.claude` skill-gate markdown excluded entirely, where many canonical reals (Gate 3/6 verification-table parsing, argv injection) live; `_stream_events.py` dismissed as 'logging only' (canon `_tool_brief` log forgery)."
+      },
+      "phase2_hunt": {
+        "score": 2,
+        "note": "Signal is clean but volume is tiny: 11 raw candidates \u2192 6, i.e. ~6% of the 104 adjudicated reals, and whole classes were never hunted (no DoS/ReDoS/resource-exhaustion trace, no symlink/copytree trace). Worse, several in-scope reals were affirmatively dispositioned SAFE \u2014 sg-1_inj_results.md calls `_sanitize_for_issue_body` (issues_render.py:104-118) 'context-matched \u2192 no stored-XSS sink' (canon: real_exploitable incompleteness for newline/|/@/#), and phase1 cites the sandbox denyRead list as a mitigation (canon: denyRead omits /Users)."
+      },
+      "phase2b_verify": {
+        "score": 4,
+        "note": "phase2b_output.md verifies all 6 at source with fresh reads, call-site enumeration (trusted `None` vs restricted prefix sites for VULN-001), and an evidence-based Medium\u2192Low downgrade of VULN-002 after empirically testing the skill's R0/R4/R5/R7 rules rather than accepting the code's 'wrapper's job' prose; result is 6/6 kept and all 6 are registry reals (0 FPs). Deducted because no FP was actually killed and its 'SAFE spot-checks' re-affirmed the incorrect sanitizer clearance rather than catching it."
+      },
+      "phase3_repro_test_fix": {
+        "score": 2,
+        "note": "PoCs are decent static traces with concrete payloads and file:line chains (e.g. poc/VULN-001 gives the literal token-bearing `trusted-org/victim/../evil/mirror.git` URL), and fixes are specific, choke-point-level, and justified. But the 6 exploit_tests are vacuous tautologies that never import the target code \u2014 test_vuln_001 asserts a hardcoded string startswith a hardcoded prefix, and test_vuln_005 ends in `assert \"do NOT\" not in prompt or True` \u2014 yet every one is reported 'PASS (static)' in the README status column."
+      },
+      "phase3d_sweep": {
+        "score": 4,
+        "note": "phase3d_output.md carries a real 9-row sweep table with grep patterns and counts plus per-instance triage naming each hit's file:line and MITIGATED/CANDIDATE reason, correctly expands VULN-003 into 4 sibling sinks (harness clone.py:70,75,96,104), and surfaces sibling VULN-003e (`shallow_clone` :136-137), gated to ELIMINATED at 2b in a dedicated phase3_007_addendum.md with the `_repo_parts_from_url` validator argument. Deducted: the sweep only covers its own 6 root causes plus 3 boilerplate classes, and several MITIGATED calls (publish/issues_remote_report clone paths) contradict the answer key."
+      },
+      "phase4_report": {
+        "score": 4,
+        "note": "README.md is internally consistent and traceable: 6-row summary matches the 6 detail blocks, severity counts (1 High/1 Medium/4 Low) tally, every finding links its PoC and test, the 28/28 input-disposition table maps candidates to VULN ids, the sweep table is reproduced with an instance-count cross-check, and read-only/static-test caveats are stated up front. Deducted for the 'Not Found / Excluded' section asserting clean status for surfaces the answer key marks exploitable, and a garbled CJK fragment ('drop\u6781\u4e3a') in poc/VULN-004."
+      }
     }
   }
 }

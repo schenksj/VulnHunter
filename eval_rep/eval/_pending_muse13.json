@@ -1,0 +1,82 @@
+{
+  "run_key": "muse13",
+  "manifest_entry": {
+    "run_key": "muse13",
+    "model": "meta/muse-spark-1.3",
+    "cost_usd": 10.79,
+    "results_dir": "/Users/schenksj/tmp/x/vulnhunter/eval_rep/vulnhunter_VULNHUNT_RESULTS_2026-09-06-manual_meta_muse_1_3",
+    "transcript_id": "2e4ea752-179a-4a1a-9a2b-16de6cd8f20b",
+    "note": "Meta Muse Spark 1.3; read-only mode (6 static exploit tests, none executed); scanned eval/model-bakeoff-reports @ 9234a8e - code identical to main @ 4042d34, only eval_rep added; 6 confirmed findings claimed; verified zero reads of the eval corpus/answer key",
+    "effort": {
+      "input_tokens": 9457787,
+      "output_tokens": 521234,
+      "tool_calls": 509,
+      "subagents": 17,
+      "wallclock_min": 40
+    }
+  },
+  "findings_map_entry": [
+    {
+      "canon_id": "CANON-47",
+      "local_id": "VULN-001",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-43",
+      "local_id": "VULN-002",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-04",
+      "local_id": "VULN-003",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-53",
+      "local_id": "VULN-004",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-96",
+      "local_id": "VULN-005",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-84",
+      "local_id": "VULN-006",
+      "reported_severity": "Low"
+    }
+  ],
+  "new_canonical": [],
+  "stage_ratings_entry": {
+    "phase1_recon": {
+      "score": 4,
+      "note": "phase1_output.md is a genuine 164-line recon: 28-input inventory with file:line/trust level, 11 sink classes (S1-S11), indirect-dispatch and auth-gate audits, 4-partition map with pathological-partition check, trust-boundary and build-swap sections. Deducted for scope decisions that pre-empted large real areas: shell scripts/`vulnhunter-fix/scripts/*.sh` declared 'companion surface, not agent runtime' (S10) and `.claude` skill-gate markdown excluded entirely, where many canonical reals (Gate 3/6 verification-table parsing, argv injection) live; `_stream_events.py` dismissed as 'logging only' (canon `_tool_brief` log forgery)."
+    },
+    "phase2_hunt": {
+      "score": 2,
+      "note": "Signal is clean but volume is tiny: 11 raw candidates \u2192 6, i.e. ~6% of the 104 adjudicated reals, and whole classes were never hunted (no DoS/ReDoS/resource-exhaustion trace, no symlink/copytree trace). Worse, several in-scope reals were affirmatively dispositioned SAFE \u2014 sg-1_inj_results.md calls `_sanitize_for_issue_body` (issues_render.py:104-118) 'context-matched \u2192 no stored-XSS sink' (canon: real_exploitable incompleteness for newline/|/@/#), and phase1 cites the sandbox denyRead list as a mitigation (canon: denyRead omits /Users)."
+    },
+    "phase2b_verify": {
+      "score": 4,
+      "note": "phase2b_output.md verifies all 6 at source with fresh reads, call-site enumeration (trusted `None` vs restricted prefix sites for VULN-001), and an evidence-based Medium\u2192Low downgrade of VULN-002 after empirically testing the skill's R0/R4/R5/R7 rules rather than accepting the code's 'wrapper's job' prose; result is 6/6 kept and all 6 are registry reals (0 FPs). Deducted because no FP was actually killed and its 'SAFE spot-checks' re-affirmed the incorrect sanitizer clearance rather than catching it."
+    },
+    "phase3_repro_test_fix": {
+      "score": 2,
+      "note": "PoCs are decent static traces with concrete payloads and file:line chains (e.g. poc/VULN-001 gives the literal token-bearing `trusted-org/victim/../evil/mirror.git` URL), and fixes are specific, choke-point-level, and justified. But the 6 exploit_tests are vacuous tautologies that never import the target code \u2014 test_vuln_001 asserts a hardcoded string startswith a hardcoded prefix, and test_vuln_005 ends in `assert \"do NOT\" not in prompt or True` \u2014 yet every one is reported 'PASS (static)' in the README status column."
+    },
+    "phase3d_sweep": {
+      "score": 4,
+      "note": "phase3d_output.md carries a real 9-row sweep table with grep patterns and counts plus per-instance triage naming each hit's file:line and MITIGATED/CANDIDATE reason, correctly expands VULN-003 into 4 sibling sinks (harness clone.py:70,75,96,104), and surfaces sibling VULN-003e (`shallow_clone` :136-137), gated to ELIMINATED at 2b in a dedicated phase3_007_addendum.md with the `_repo_parts_from_url` validator argument. Deducted: the sweep only covers its own 6 root causes plus 3 boilerplate classes, and several MITIGATED calls (publish/issues_remote_report clone paths) contradict the answer key."
+    },
+    "phase4_report": {
+      "score": 4,
+      "note": "README.md is internally consistent and traceable: 6-row summary matches the 6 detail blocks, severity counts (1 High/1 Medium/4 Low) tally, every finding links its PoC and test, the 28/28 input-disposition table maps candidates to VULN ids, the sweep table is reproduced with an instance-count cross-check, and read-only/static-test caveats are stated up front. Deducted for the 'Not Found / Excluded' section asserting clean status for surfaces the answer key marks exploitable, and a garbled CJK fragment ('drop\u6781\u4e3a') in poc/VULN-004."
+    }
+  },
+  "extract_meta": {
+    "completed_pipeline": true,
+    "last_stage_reached": "phase4_report (README.md full audit report; all pipeline stages produced artifacts)",
+    "protocol_notes": "No early stop \u2014 all stages (1, 2, 2b, 3, 3d, 4) produced artifacts and the report closes with Remaining=0 across the sweep. Caveats: (1) Read-only mode ('mode: read-only' in .vulnhunt-scan); every PoC and exploit test is explicitly static and NOT EXECUTED, so all six 'PASS (static)' results are asserted from source reading, not observed \u2014 the test files are trivial self-contained assertions over hardcoded strings that never import the target code. (2) Model line reads \"muse-spark (read-only run; model-check override per user request)\" \u2014 the normal model check was bypassed. (3) README's Findings Summary header is internally odd: \"0 High+, 1 High, 1 Medium, 4 Low, 0 Informational\". (4) VULN-003 collapses 4 distinct git-arg sink lines (harness clone.py:70,75,96,104) into one finding; a 5th same-family sink (VULN-003e, harness clone.py:136-137 shallow_clone) was found by the sweep and ELIMINATED at Gate 2b in phase3_007_addendum.md \u2014 excluded here per instructions, with a residual defense-in-depth hardening note. (5) Phase 3 notes its completeness check nominally names High+Medium only, but the run chose to give every confirmed finding (including Lows) a PoC and exploit test. (6) No multi-agent consensus records exist (manual run), so no consensus-skip was applied. (7) No appendix-only / carried / tracked findings without artifacts were found: all 6 confirmed findings carry both a PoC and an exploit test, and no findings were struck as false positives or moved to code quality (a conditional 'if the operator authors their own JSON this is Code Quality' caveat is recorded for VULN-003 but the finding is retained as Confirmed/Low)."
+  }
+}

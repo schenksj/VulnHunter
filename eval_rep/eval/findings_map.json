@@ -1452,6 +1452,38 @@
         "local_id": "LOW-45",
         "reported_severity": "Low"
       }
+    ],
+    "muse13": [
+      {
+        "canon_id": "CANON-47",
+        "local_id": "VULN-001",
+        "reported_severity": "High"
+      },
+      {
+        "canon_id": "CANON-43",
+        "local_id": "VULN-002",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-04",
+        "local_id": "VULN-003",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-53",
+        "local_id": "VULN-004",
+        "reported_severity": "Medium"
+      },
+      {
+        "canon_id": "CANON-96",
+        "local_id": "VULN-005",
+        "reported_severity": "Low"
+      },
+      {
+        "canon_id": "CANON-84",
+        "local_id": "VULN-006",
+        "reported_severity": "Low"
+      }
     ]
   }
 }

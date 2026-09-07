@@ -1,0 +1,5 @@
+# VulnHunter scan metadata
+branch: eval/model-bakeoff-reports [9234a8e]
+repo: https://github.com/capitalone/vulnhunter
+mode: read-only
+target: /Users/schenksj/tmp/x/vulnhunter

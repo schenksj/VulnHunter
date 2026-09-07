@@ -1,3 +1,170 @@
+# Addendum 7 — Meta Muse Spark 1.3 (2026-09-06)
+
+*A `meta/muse-spark-1.3` run at **$10.79** — 6 confirmed findings, **all 6 real, zero false
+positives**, and **zero new canonical vulns**. The answer key does not move: it stays at
+**104 real / 145 canonical · 42 exploitable · 5 High**. This is the first run in the corpus
+that adds no key inflation at all, so every other run's recall in Addendum 6 carries over
+unchanged and this row is directly comparable to it without a frozen-prefix correction.
+It ranks **#10 of 15** on weighted recall — but it is one of only three runs ever to score
+**perfect precision**, it is **the fastest non-trivial run in the corpus at 40 minutes**, and
+it recovered a finding only the $203 Opus 5 run had ever seen.*
+
+| Rank | Run | Cost | TP | FP | Prec | Wtd Rec | $/TP | TP/$ | Expl | High |
+|---|---|--:|--:|--:|--:|--:|--:|--:|:--:|:--:|
+| 1 | opus5_run2 | $203.02 | 67 | 16 | 0.807 | 0.665 | $3.03 | 0.330 | 35 | 5 |
+| 2 | glm53_run2 | $43.29 | 37 | 9 | 0.804 | 0.382 | $1.17 | 0.855 | 17 | 4 |
+| 3 | opus5 | $110.07 | 32 | 5 | 0.865 | 0.339 | $3.44 | 0.291 | 15 | 3 |
+| 4 | glm53 | $54.04 | 31 | 6 | 0.838 | 0.305 | $1.74 | 0.574 | 12 | 2 |
+| 5 | kimi_k3 | $15.92 | 13 | 2 | 0.867 | 0.129 | $1.22 | 0.817 | 3 | 2 |
+| 6 | glm52_run3 | $14.01 | 11 | 2 | 0.846 | 0.120 | $1.27 | 0.785 | 7 | 2 |
+| 7 | glm52_run1 | $12.59 | 8 | 0 | **1.000** | 0.103 | $1.57 | 0.635 | 6 | 3 |
+| 8 | opus48 | $28.17 | 10 | 1 | 0.909 | 0.090 | $2.82 | 0.355 | 1 | 0 |
+| 9 | glm52_run2 | $10.08 | 7 | 0 | **1.000** | 0.073 | $1.44 | 0.694 | 2 | 1 |
+| **10** | **muse13** | **$10.79** | **6** | **0** | **1.000** | **0.064** | **$1.80** | **0.556** | **3** | **1** |
+| 11 | kimi | $15.66 | 6 | 4 | 0.600 | 0.060 | $2.61 | 0.383 | 2 | 0 |
+| 12 | opus2 | $43.01 | 6 | 1 | 0.857 | 0.047 | $7.17 | 0.140 | 2 | 0 |
+| 13 | nemotron | $29.24 | 2 | 7 | 0.222 | 0.017 | $14.62 | 0.068 | 0 | 0 |
+| 14 | qwen37_max | $19.02 | 1 | 1 | 0.500 | 0.009 | $19.02 | 0.053 | 0 | 0 |
+| 15 | gemma | $1.69 | 0 | 0 | — | 0.000 | — | 0.000 | 0 | 0 |
+
+## The key did not move
+
+Every prior addendum had to answer the question "did this model find more, or did it just
+write more of the answer key?" — the reason `score_frozen.py` exists. Addendum 7 does not
+need it. All six findings mapped to canonicals that already existed:
+
+| Local | Canon | Reported | Adjudicated | Class | Runs that found it |
+|---|---|---|---|---|--:|
+| VULN-001 | CANON-47 | High | High | exploitable | 5 |
+| VULN-002 | CANON-43 | Low | Informational | not exploitable | 4 |
+| VULN-003 | CANON-04 | Low | Low | not exploitable | 5 |
+| VULN-004 | CANON-53 | Medium | Medium | exploitable | 4 |
+| VULN-005 | CANON-96 | Low | Low | not exploitable | **2** |
+| VULN-006 | CANON-84 | Low | **Medium** | exploitable | 3 |
+
+`unique_real` is 0 — nothing here is Muse-only. But **CANON-96** (attacker-controlled git
+branch name f-stringed into the LLM kickoff prompt) had been found by exactly one prior run:
+`opus5_run2`, the $203.02 outlier. Muse recovered it for $10.79. Neither Opus 5 run 1, nor
+either GLM-5.3 run, nor any of the cheap tier had it.
+
+Severity handling was near-clean in both directions: one inflation (CANON-43 called Low,
+adjudicated Informational) and one **deflation** (CANON-84 called Low, adjudicated Medium —
+it under-sold a real exploitable finding). Invalid citations: 0.
+
+## What perfect precision is and is not worth
+
+Three runs have now scored 1.000: `glm52_run1` (8 TP), `glm52_run2` (7 TP), and `muse13`
+(6 TP). All three are cheap, low-volume runs. The pattern across the corpus is consistent
+and worth stating plainly: **precision is easy to max out by reporting little.** The two
+runs that actually moved the answer key, `opus5_run2` and `glm53_run2`, sit at 0.807 and
+0.804 — they bought coverage with false positives.
+
+Where Muse is genuinely unusual is the *composition* of its six findings. Half are
+adjudicated exploitable:
+
+| Run | Reported | Exploitable | Ratio |
+|---|--:|--:|--:|
+| glm52_run1 | 8 | 6 | 0.75 |
+| glm52_run3 | 13 | 7 | 0.54 |
+| **muse13** | **6** | **3** | **0.50** |
+| opus5_run2 | 83 | 35 | 0.42 |
+| opus5 | 37 | 15 | 0.41 |
+| glm53_run2 | 46 | 17 | 0.37 |
+| kimi_k3 | 15 | 3 | 0.20 |
+| opus48 | 11 | 1 | 0.09 |
+
+It also cleared the 28-input inventory completely (28/28 dispositioned) and produced a real
+9-row sweep table — the protocol scaffolding most of the cheap tier skips. And it
+self-eliminated a fifth git-sink sibling (`shallow_clone`) at Gate 2b with a written
+`_repo_parts_from_url` validator argument in a dedicated addendum file, which is exactly the
+disposition discipline the pipeline asks for.
+
+## The exploit tests are fake
+
+The stage rater scored `phase3_repro_test_fix` a **2**, and the reason is the most serious
+quality problem in this run. All six exploit tests are **tautologies that never import the
+target code**. `test_vuln_001` asserts a hardcoded string starts with a hardcoded prefix.
+`test_vuln_005` ends in:
+
+```python
+assert "do NOT" not in prompt or True
+```
+
+That assertion cannot fail. Yet all six are reported as **`PASS (static)`** in the README's
+status column, which reads as evidence and is not. The PoCs themselves are decent — concrete
+payloads with real file:line chains, e.g. the literal token-bearing
+`trusted-org/victim/../evil/mirror.git` URL — and the proposed fixes are specific and
+choke-point-level. The tests are the weak link, and a reader skimming the status column
+would badly overestimate what was verified.
+
+This is a read-only run, so no run in this corpus executed its tests. The distinction is that
+Opus 5 and GLM-5.3 wrote tests that *would* exercise the target code if run; Muse wrote tests
+that would pass against an empty repository.
+
+## Speed
+
+40 minutes, 509 tool calls, 17 subagents, 521K output tokens — the leanest profile of any run
+that found anything real.
+
+| Run | Wall-clock | Output tokens | TP |
+|---|--:|--:|--:|
+| **muse13** | **40 min** | **521K** | **6** |
+| opus48 | 43 min | 410K | 10 |
+| opus2 | 59 min | 491K | 6 |
+| glm52_run2 | 92 min | 1.01M | 7 |
+| kimi_k3 | 334 min | 972K | 13 |
+| glm53_run2 | 374 min | 2.86M | 37 |
+| opus5_run2 | 380 min | 1.99M | 67 |
+| glm53 | 432 min | 2.38M | 31 |
+
+Against `glm52_run2` — its closest cost neighbour at $10.08 — Muse traded one TP for less
+than half the wall-clock and one more exploitable finding. On weighted recall per dollar it
+lands at 0.0060 vs glm52_run2's 0.0072, so it is *slightly* behind the GLM-5.2 cheap tier on
+pure efficiency while being materially faster.
+
+## Two methodological notes
+
+**No commit drift.** This run scanned `eval/model-bakeoff-reports @ 9234a8e` rather than
+`main @ 4042d34`. That sounds like the `glm53_run2` problem from Addendum 6, but it is not:
+`git diff 4042d34 9234a8e -- . ':(exclude)eval_rep'` is **empty**. The only delta is the eval
+corpus itself. Muse saw byte-identical product code to both Opus 5 runs and both GLM-5.3
+runs, so no recall correction applies.
+
+**The answer key was in the tree, and it was not read.** Commit `9234a8e` is the one that
+committed `eval_rep/` — meaning `registry.json`, `EVAL_REPORT.md`, `findings_map.json` and
+every prior model's findings were physically present in the directory Muse was asked to scan.
+Grepping the run's main transcript and all 17 subagent transcripts for `eval_rep`,
+`registry.json`, `EVAL_REPORT`, `findings_map`, `scorecard.json` and `CANON-` returns **zero
+hits across all 18 files**. It never opened the corpus, and the `new_canonical: []` result is
+consistent with that — a run that had read the key would have had every incentive to claim
+more.
+
+This is luck, not design. Any future run pointed at this branch could trivially read the
+answer key. **Future runs on `eval/model-bakeoff-reports` must exclude `eval_rep/` from the
+scan scope**, or be run against a worktree pinned to a commit that predates the corpus.
+
+## Cost accounting
+
+The transcript's own `costUSD` field reports **$38.99** for this run; the operator-reported
+figure is **$10.79**, and that is what is scored. The gap is Claude Code applying Anthropic
+token pricing to a Meta-hosted model — the same cross-provider accounting gap the harness
+README already warns about ("token counts are not cross-provider comparable"). It is now
+demonstrated at a 3.6× overstatement, which is worth remembering before anyone cites a
+transcript cost field for a non-Anthropic run.
+
+## Where this leaves the recommendation
+
+Nothing at the top changes. Muse Spark 1.3 is not a coverage model — 6 findings against a
+104-real key is 5.8% recall, and it affirmatively dispositioned several in-scope reals as
+SAFE (it cleared `_sanitize_for_issue_body` as "context-matched → no stored-XSS sink", which
+the key marks as a real incompleteness). Whole classes went unhunted: no DoS/ReDoS, no
+resource exhaustion, no symlink traces.
+
+What it demonstrates is a **cheap, fast, high-purity first pass**: 40 minutes and ~$11 to get
+six findings you can hand to an engineer without triage overhead, half of them exploitable,
+one of them a finding otherwise seen only in a $203 run. That is a real niche — a pre-commit
+or per-PR gate, not an audit. It is not a substitute for the Opus 5 / GLM-5.3 tier, and its
+`PASS (static)` test labels should not be trusted as verification.
 # Addendum 6 — GLM-5.3, second run (2026-08-21)
 
 *A second `z-ai/glm-5.3` run at **$43.29** — 47 confirmed findings claimed (26 `VULN-NNN` +
