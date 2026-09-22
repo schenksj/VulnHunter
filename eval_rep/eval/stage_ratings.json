@@ -391,6 +391,32 @@
         "score": 4,
         "note": "README.md is internally consistent and traceable: 6-row summary matches the 6 detail blocks, severity counts (1 High/1 Medium/4 Low) tally, every finding links its PoC and test, the 28/28 input-disposition table maps candidates to VULN ids, the sweep table is reproduced with an instance-count cross-check, and read-only/static-test caveats are stated up front. Deducted for the 'Not Found / Excluded' section asserting clean status for surfaces the answer key marks exploitable, and a garbled CJK fragment ('drop\u6781\u4e3a') in poc/VULN-004."
       }
+    },
+    "opus55": {
+      "phase1_recon": {
+        "score": 5,
+        "note": "phase1_output.md enumerates 43 sinks (K1-K43) across 7 apps plus a no-input stub, 66 inputs with explicit trust levels (untrusted-repo / gh-user / gh-triage / llm-derived / op-cli), a URL-path-concatenation sweep, gates G1-G11 and SG-1..SG-6b partitions, with a per-app sink completeness cross-check; scope exclusions (eval_rep/, prior results dirs) stated up front."
+      },
+      "phase2_hunt": {
+        "score": 4,
+        "note": "106 raw candidates from 21 SG x {INJ,NAV,LOG} trace files plus a sink-driven pass, deduped to 68 + 2 absent-input = 70, with a stated dedup criterion and cross-class redispatch (U1-U6); signal is high (candidates cite real file:line mechanisms) but recall against the 104 adjudicated reals is roughly 45-50%, missing whole clusters such as harness git argument injection (CANON-04/05/14), extractor nonce/unbounded README (CANON-45/53), log-forging and perf reals (CANON-88/114/119/121/122/128/129/145) and bedrock ~/.aws / macOS denyRead (CANON-98/81)."
+      },
+      "phase2b_verify": {
+        "score": 4,
+        "note": "74-row master verdict table (50 CONFIRMED, 23 Code Quality, 1 merged, 2 new found in 2b) with per-slice appendices A-G, fresh SAFE spot-checks and explicit call-site counts; however it declares 0 false positives (VULN-006/007 verify unscoped Read/Write track CANON-78, adjudicated false_positive) and routes several adjudicated-real lows in vulnhunter-fix gates to Code Quality on a 'same principal authors both diff and attestation' argument (CAND-083/086/108 ~ CANON-66/67/68/69/108), so real findings were suppressed as well as noise."
+      },
+      "phase3_repro_test_fix": {
+        "score": 3,
+        "note": "63 PoCs and 64 exploit-test files (one per VULN plus a fake-SDK helper) with per-finding fix strategies and realistic tests (e.g. test_vuln_051 forges content_hash and asserts the poisoned root_dir redirects callers_of), but the run was read-only: every test cell reads 'NOT RUN (read-only; static PoC)' and each verdict is a hand-traced static PASS, so no exploitability was empirically proven and the report itself flags VULN-023/026 as needing empirical confirmation."
+      },
+      "phase3d_sweep": {
+        "score": 5,
+        "note": "phase3d_output.md defines 16 root-cause rows (R1-R16) with grep patterns, a pre-sweep collapsed-finding check proving the 53 sink lines are distinct, per-instance triage tables giving CONF/CAND/MIT/DEV verdicts for every hit, Remaining=0 everywhere, and 10 genuine sibling promotions (VULN-054..063, e.g. build.py:101 graph-cache symlink, worktree-reset retry log)."
+      },
+      "phase4_report": {
+        "score": 5,
+        "note": "README.md carries mandatory pre-report checks (PoC/row/test counts all 63, links taken from a directory listing), a per-row sweep reconciliation that self-corrects its own over-count (R3: 19 -> 8 confirmed + 9 mitigated) and names the 6 root causes with no sweep row, full CAND -> VULN -> PoC -> test traceability, a Not Found/Excluded section with evidence, and an explicit read-only/contamination statement; severity table and section counts are internally consistent."
+      }
     }
   }
 }

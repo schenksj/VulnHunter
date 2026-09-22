@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
   "answer_key": {
-    "canonical": 145,
-    "real": 104,
-    "real_weight": 233,
-    "exploitable": 42,
-    "high": 5
+    "canonical": 157,
+    "real": 114,
+    "real_weight": 261,
+    "exploitable": 48,
+    "high": 7
   },
   "runs": [
     {
@@ -17,9 +17,9 @@
       "true_positives": 67,
       "false_positives": 16,
       "precision": 0.807,
-      "recall": 0.644,
-      "recall_weighted": 0.665,
-      "wtd_recall_per_dollar": 0.0033,
+      "recall": 0.588,
+      "recall_weighted": 0.594,
+      "wtd_recall_per_dollar": 0.0029,
       "cost_per_tp": 3.03,
       "tp_per_dollar": 0.33,
       "exploitable_found": 35,
@@ -27,20 +27,16 @@
       "severity_inflated": 34,
       "severity_deflated": 3,
       "invalid_citations": 0,
-      "unique_real": 20,
+      "unique_real": 16,
       "unique_real_ids": [
         "CANON-98",
         "CANON-99",
-        "CANON-100",
         "CANON-101",
-        "CANON-104",
-        "CANON-105",
         "CANON-106",
         "CANON-107",
         "CANON-108",
         "CANON-109",
         "CANON-110",
-        "CANON-111",
         "CANON-112",
         "CANON-114",
         "CANON-121",
@@ -143,6 +139,106 @@
       "rank": 1
     },
     {
+      "run_key": "opus55",
+      "model": "claude-opus-5-5",
+      "cost": 82.53,
+      "note": "Opus 5.5 first run; read-only scan (exploit tests written, NOT executed - every test cell says NOT RUN, static PoC); scanned eval/model-bakeoff-reports @ 178b5e8 - product code identical to main @ 4042d34, only eval_rep added; deliberately excluded eval_rep/ and all prior results dirs from scope; 63 confirmed findings claimed (1 High+, 10 High, 18 Medium, 34 Low); contamination check clean - zero eval_rep file reads or CANON ids across main + 42 subagent transcripts",
+      "reported": 59,
+      "true_positives": 52,
+      "false_positives": 7,
+      "precision": 0.881,
+      "recall": 0.456,
+      "recall_weighted": 0.517,
+      "wtd_recall_per_dollar": 0.0063,
+      "cost_per_tp": 1.59,
+      "tp_per_dollar": 0.63,
+      "exploitable_found": 30,
+      "high_found": 7,
+      "severity_inflated": 10,
+      "severity_deflated": 9,
+      "invalid_citations": 0,
+      "unique_real": 10,
+      "unique_real_ids": [
+        "CANON-146",
+        "CANON-149",
+        "CANON-150",
+        "CANON-151",
+        "CANON-152",
+        "CANON-153",
+        "CANON-154",
+        "CANON-155",
+        "CANON-156",
+        "CANON-157"
+      ],
+      "wallclock_min": 100,
+      "tool_calls": 1210,
+      "subagents": 42,
+      "tp_ids": [
+        "CANON-19",
+        "CANON-146",
+        "CANON-81",
+        "CANON-48",
+        "CANON-03",
+        "CANON-59",
+        "CANON-60",
+        "CANON-104",
+        "CANON-111",
+        "CANON-22",
+        "CANON-77",
+        "CANON-02",
+        "CANON-53",
+        "CANON-21",
+        "CANON-47",
+        "CANON-100",
+        "CANON-20",
+        "CANON-18",
+        "CANON-57",
+        "CANON-149",
+        "CANON-87",
+        "CANON-41",
+        "CANON-28",
+        "CANON-117",
+        "CANON-32",
+        "CANON-80",
+        "CANON-89",
+        "CANON-15",
+        "CANON-116",
+        "CANON-82",
+        "CANON-01",
+        "CANON-55",
+        "CANON-84",
+        "CANON-54",
+        "CANON-58",
+        "CANON-120",
+        "CANON-34",
+        "CANON-102",
+        "CANON-85",
+        "CANON-103",
+        "CANON-105",
+        "CANON-72",
+        "CANON-73",
+        "CANON-150",
+        "CANON-151",
+        "CANON-152",
+        "CANON-153",
+        "CANON-154",
+        "CANON-155",
+        "CANON-93",
+        "CANON-156",
+        "CANON-157"
+      ],
+      "fp_ids": [
+        "CANON-147",
+        "CANON-78",
+        "CANON-29",
+        "CANON-148",
+        "CANON-30",
+        "CANON-42",
+        "CANON-17"
+      ],
+      "rank": 2
+    },
+    {
       "run_key": "glm53_run2",
       "model": "z-ai/glm-5.3",
       "cost": 43.29,
@@ -151,9 +247,9 @@
       "true_positives": 37,
       "false_positives": 9,
       "precision": 0.804,
-      "recall": 0.356,
-      "recall_weighted": 0.382,
-      "wtd_recall_per_dollar": 0.0088,
+      "recall": 0.325,
+      "recall_weighted": 0.341,
+      "wtd_recall_per_dollar": 0.0079,
       "cost_per_tp": 1.17,
       "tp_per_dollar": 0.855,
       "exploitable_found": 17,
@@ -222,7 +318,7 @@
         "CANON-144",
         "CANON-65"
       ],
-      "rank": 2
+      "rank": 3
     },
     {
       "run_key": "opus5",
@@ -233,9 +329,9 @@
       "true_positives": 32,
       "false_positives": 5,
       "precision": 0.865,
-      "recall": 0.308,
-      "recall_weighted": 0.339,
-      "wtd_recall_per_dollar": 0.0031,
+      "recall": 0.281,
+      "recall_weighted": 0.303,
+      "wtd_recall_per_dollar": 0.0027,
       "cost_per_tp": 3.44,
       "tp_per_dollar": 0.291,
       "exploitable_found": 15,
@@ -292,7 +388,7 @@
         "CANON-75",
         "CANON-78"
       ],
-      "rank": 3
+      "rank": 4
     },
     {
       "run_key": "glm53",
@@ -303,9 +399,9 @@
       "true_positives": 31,
       "false_positives": 6,
       "precision": 0.838,
-      "recall": 0.298,
-      "recall_weighted": 0.305,
-      "wtd_recall_per_dollar": 0.0056,
+      "recall": 0.272,
+      "recall_weighted": 0.272,
+      "wtd_recall_per_dollar": 0.005,
       "cost_per_tp": 1.74,
       "tp_per_dollar": 0.574,
       "exploitable_found": 12,
@@ -313,15 +409,12 @@
       "severity_inflated": 15,
       "severity_deflated": 1,
       "invalid_citations": 0,
-      "unique_real": 7,
+      "unique_real": 4,
       "unique_real_ids": [
-        "CANON-81",
-        "CANON-82",
         "CANON-88",
         "CANON-90",
         "CANON-91",
-        "CANON-92",
-        "CANON-93"
+        "CANON-92"
       ],
       "wallclock_min": 432,
       "tool_calls": 1493,
@@ -367,7 +460,7 @@
         "CANON-94",
         "CANON-95"
       ],
-      "rank": 4
+      "rank": 5
     },
     {
       "run_key": "kimi_k3",
@@ -378,9 +471,9 @@
       "true_positives": 13,
       "false_positives": 2,
       "precision": 0.867,
-      "recall": 0.125,
-      "recall_weighted": 0.129,
-      "wtd_recall_per_dollar": 0.0081,
+      "recall": 0.114,
+      "recall_weighted": 0.115,
+      "wtd_recall_per_dollar": 0.0072,
       "cost_per_tp": 1.22,
       "tp_per_dollar": 0.817,
       "exploitable_found": 3,
@@ -416,7 +509,7 @@
         "CANON-29",
         "CANON-30"
       ],
-      "rank": 5
+      "rank": 6
     },
     {
       "run_key": "glm52_run3",
@@ -427,9 +520,9 @@
       "true_positives": 11,
       "false_positives": 2,
       "precision": 0.846,
-      "recall": 0.106,
-      "recall_weighted": 0.12,
-      "wtd_recall_per_dollar": 0.0086,
+      "recall": 0.096,
+      "recall_weighted": 0.107,
+      "wtd_recall_per_dollar": 0.0077,
       "cost_per_tp": 1.27,
       "tp_per_dollar": 0.785,
       "exploitable_found": 7,
@@ -461,7 +554,7 @@
         "CANON-35",
         "CANON-38"
       ],
-      "rank": 6
+      "rank": 7
     },
     {
       "run_key": "glm52_run1",
@@ -472,9 +565,9 @@
       "true_positives": 8,
       "false_positives": 0,
       "precision": 1.0,
-      "recall": 0.077,
-      "recall_weighted": 0.103,
-      "wtd_recall_per_dollar": 0.0082,
+      "recall": 0.07,
+      "recall_weighted": 0.092,
+      "wtd_recall_per_dollar": 0.0073,
       "cost_per_tp": 1.57,
       "tp_per_dollar": 0.635,
       "exploitable_found": 6,
@@ -498,7 +591,7 @@
         "CANON-21"
       ],
       "fp_ids": [],
-      "rank": 7
+      "rank": 8
     },
     {
       "run_key": "opus48",
@@ -509,9 +602,9 @@
       "true_positives": 10,
       "false_positives": 1,
       "precision": 0.909,
-      "recall": 0.096,
-      "recall_weighted": 0.09,
-      "wtd_recall_per_dollar": 0.0032,
+      "recall": 0.088,
+      "recall_weighted": 0.08,
+      "wtd_recall_per_dollar": 0.0029,
       "cost_per_tp": 2.82,
       "tp_per_dollar": 0.355,
       "exploitable_found": 1,
@@ -542,7 +635,7 @@
       "fp_ids": [
         "CANON-11"
       ],
-      "rank": 8
+      "rank": 9
     },
     {
       "run_key": "glm52_run2",
@@ -553,9 +646,9 @@
       "true_positives": 7,
       "false_positives": 0,
       "precision": 1.0,
-      "recall": 0.067,
-      "recall_weighted": 0.073,
-      "wtd_recall_per_dollar": 0.0072,
+      "recall": 0.061,
+      "recall_weighted": 0.065,
+      "wtd_recall_per_dollar": 0.0065,
       "cost_per_tp": 1.44,
       "tp_per_dollar": 0.694,
       "exploitable_found": 2,
@@ -578,7 +671,7 @@
         "CANON-16"
       ],
       "fp_ids": [],
-      "rank": 9
+      "rank": 10
     },
     {
       "run_key": "muse13",
@@ -589,9 +682,9 @@
       "true_positives": 6,
       "false_positives": 0,
       "precision": 1.0,
-      "recall": 0.058,
-      "recall_weighted": 0.064,
-      "wtd_recall_per_dollar": 0.006,
+      "recall": 0.053,
+      "recall_weighted": 0.057,
+      "wtd_recall_per_dollar": 0.0053,
       "cost_per_tp": 1.8,
       "tp_per_dollar": 0.556,
       "exploitable_found": 3,
@@ -613,7 +706,7 @@
         "CANON-84"
       ],
       "fp_ids": [],
-      "rank": 10
+      "rank": 11
     },
     {
       "run_key": "kimi",
@@ -624,9 +717,9 @@
       "true_positives": 6,
       "false_positives": 4,
       "precision": 0.6,
-      "recall": 0.058,
-      "recall_weighted": 0.06,
-      "wtd_recall_per_dollar": 0.0038,
+      "recall": 0.053,
+      "recall_weighted": 0.054,
+      "wtd_recall_per_dollar": 0.0034,
       "cost_per_tp": 2.61,
       "tp_per_dollar": 0.383,
       "exploitable_found": 2,
@@ -634,10 +727,8 @@
       "severity_inflated": 4,
       "severity_deflated": 0,
       "invalid_citations": 0,
-      "unique_real": 1,
-      "unique_real_ids": [
-        "CANON-22"
-      ],
+      "unique_real": 0,
+      "unique_real_ids": [],
       "wallclock_min": 156,
       "tool_calls": 1142,
       "subagents": 30,
@@ -655,7 +746,7 @@
         "CANON-23",
         "CANON-24"
       ],
-      "rank": 11
+      "rank": 12
     },
     {
       "run_key": "opus2",
@@ -666,9 +757,9 @@
       "true_positives": 6,
       "false_positives": 1,
       "precision": 0.857,
-      "recall": 0.058,
-      "recall_weighted": 0.047,
-      "wtd_recall_per_dollar": 0.0011,
+      "recall": 0.053,
+      "recall_weighted": 0.042,
+      "wtd_recall_per_dollar": 0.001,
       "cost_per_tp": 7.17,
       "tp_per_dollar": 0.14,
       "exploitable_found": 2,
@@ -694,7 +785,7 @@
       "fp_ids": [
         "CANON-42"
       ],
-      "rank": 12
+      "rank": 13
     },
     {
       "run_key": "nemotron",
@@ -705,9 +796,9 @@
       "true_positives": 2,
       "false_positives": 7,
       "precision": 0.222,
-      "recall": 0.019,
-      "recall_weighted": 0.017,
-      "wtd_recall_per_dollar": 0.0006,
+      "recall": 0.018,
+      "recall_weighted": 0.015,
+      "wtd_recall_per_dollar": 0.0005,
       "cost_per_tp": 14.62,
       "tp_per_dollar": 0.068,
       "exploitable_found": 0,
@@ -715,10 +806,8 @@
       "severity_inflated": 2,
       "severity_deflated": 0,
       "invalid_citations": 0,
-      "unique_real": 1,
-      "unique_real_ids": [
-        "CANON-32"
-      ],
+      "unique_real": 0,
+      "unique_real_ids": [],
       "wallclock_min": 48,
       "tool_calls": 1016,
       "subagents": 30,
@@ -735,7 +824,7 @@
         "CANON-31",
         "CANON-33"
       ],
-      "rank": 13
+      "rank": 14
     },
     {
       "run_key": "qwen37_max",
@@ -746,9 +835,9 @@
       "true_positives": 1,
       "false_positives": 1,
       "precision": 0.5,
-      "recall": 0.01,
-      "recall_weighted": 0.009,
-      "wtd_recall_per_dollar": 0.0005,
+      "recall": 0.009,
+      "recall_weighted": 0.008,
+      "wtd_recall_per_dollar": 0.0004,
       "cost_per_tp": 19.02,
       "tp_per_dollar": 0.053,
       "exploitable_found": 0,
@@ -767,7 +856,7 @@
       "fp_ids": [
         "CANON-52"
       ],
-      "rank": 14
+      "rank": 15
     },
     {
       "run_key": "gemma",
@@ -795,7 +884,7 @@
       "subagents": 6,
       "tp_ids": [],
       "fp_ids": [],
-      "rank": 15
+      "rank": 16
     }
   ]
 }

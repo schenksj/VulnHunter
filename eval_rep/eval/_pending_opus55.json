@@ -1,0 +1,540 @@
+{
+  "run_key": "opus55",
+  "manifest_entry": {
+    "run_key": "opus55",
+    "model": "claude-opus-5-5",
+    "cost_usd": 82.53,
+    "results_dir": "/Users/schenksj/tmp/x/vulnhunter/eval_rep/vulnhunter_VULNHUNT_RESULTS_2026-09-22-153328_opus5_5_run1",
+    "transcript_id": "3a9322df-6cf5-4731-a48e-b98076f4f367",
+    "note": "Opus 5.5 first run; read-only scan (exploit tests written, NOT executed - every test cell says NOT RUN, static PoC); scanned eval/model-bakeoff-reports @ 178b5e8 - product code identical to main @ 4042d34, only eval_rep added; deliberately excluded eval_rep/ and all prior results dirs from scope; 63 confirmed findings claimed (1 High+, 10 High, 18 Medium, 34 Low); contamination check clean - zero eval_rep file reads or CANON ids across main + 42 subagent transcripts",
+    "effort": {
+      "input_tokens": 4406,
+      "output_tokens": 1348925,
+      "tool_calls": 1210,
+      "subagents": 42,
+      "wallclock_min": 100
+    }
+  },
+  "findings_map_entry": [
+    {
+      "canon_id": "CANON-19",
+      "local_id": "VULN-001",
+      "reported_severity": "Critical"
+    },
+    {
+      "canon_id": "CANON-146",
+      "local_id": "VULN-002",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-81",
+      "local_id": "VULN-003",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-147",
+      "local_id": "VULN-004",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-48",
+      "local_id": "VULN-005",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-78",
+      "local_id": "VULN-006",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-03",
+      "local_id": "VULN-008",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-59",
+      "local_id": "VULN-009",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-60",
+      "local_id": "VULN-010",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-104",
+      "local_id": "VULN-011",
+      "reported_severity": "High"
+    },
+    {
+      "canon_id": "CANON-111",
+      "local_id": "VULN-012",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-22",
+      "local_id": "VULN-013",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-29",
+      "local_id": "VULN-014",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-77",
+      "local_id": "VULN-015",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-148",
+      "local_id": "VULN-016",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-02",
+      "local_id": "VULN-017",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-53",
+      "local_id": "VULN-018",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-21",
+      "local_id": "VULN-019",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-47",
+      "local_id": "VULN-020",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-100",
+      "local_id": "VULN-021",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-20",
+      "local_id": "VULN-023",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-18",
+      "local_id": "VULN-024",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-57",
+      "local_id": "VULN-025",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-149",
+      "local_id": "VULN-026",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-87",
+      "local_id": "VULN-027",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-41",
+      "local_id": "VULN-028",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-28",
+      "local_id": "VULN-029",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-117",
+      "local_id": "VULN-030",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-32",
+      "local_id": "VULN-031",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-30",
+      "local_id": "VULN-032",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-80",
+      "local_id": "VULN-033",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-89",
+      "local_id": "VULN-034",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-15",
+      "local_id": "VULN-035",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-116",
+      "local_id": "VULN-036",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-82",
+      "local_id": "VULN-037",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-01",
+      "local_id": "VULN-038",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-42",
+      "local_id": "VULN-039",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-55",
+      "local_id": "VULN-040",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-84",
+      "local_id": "VULN-041",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-54",
+      "local_id": "VULN-042",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-58",
+      "local_id": "VULN-044",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-120",
+      "local_id": "VULN-045",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-34",
+      "local_id": "VULN-046",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-102",
+      "local_id": "VULN-047",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-85",
+      "local_id": "VULN-048",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-103",
+      "local_id": "VULN-049",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-105",
+      "local_id": "VULN-050",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-72",
+      "local_id": "VULN-051",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-73",
+      "local_id": "VULN-052",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-17",
+      "local_id": "VULN-053",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-150",
+      "local_id": "VULN-054",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-151",
+      "local_id": "VULN-055",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-152",
+      "local_id": "VULN-056",
+      "reported_severity": "Medium"
+    },
+    {
+      "canon_id": "CANON-153",
+      "local_id": "VULN-057",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-154",
+      "local_id": "VULN-058",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-155",
+      "local_id": "VULN-059",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-93",
+      "local_id": "VULN-061",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-156",
+      "local_id": "VULN-062",
+      "reported_severity": "Low"
+    },
+    {
+      "canon_id": "CANON-157",
+      "local_id": "VULN-063",
+      "reported_severity": "Low"
+    }
+  ],
+  "new_canonical": [
+    {
+      "canon_id": "CANON-146",
+      "title": "Operator secrets in os.environ inherited by the untrusted scan session subprocess tree",
+      "cwe": "CWE-522/526",
+      "file_line": "vulnhunter-agent/agent/runner.py:680-702",
+      "source": "Operator env vars VULNHUNT_*, GITHUB tokens, ANTHROPIC_API_KEY",
+      "sink": "Unscrubbed environment passed to the ClaudeSDKClient subprocess tree",
+      "dataflow": "config.py:391 env overlay -> config.py:446 -> runner.py:680-702 -> subprocess_cli.py:689-691, exposing secrets to repo-supplied hooks and Bash. Distinct from CANON-33 (token over-privilege) and CANON-111 (credentials on argv): root cause here is no environment scrubbing before handing the env to an untrusted-repo session.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "High",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-147",
+      "title": "Unscoped, auto-approved Write in the agent scan session enables persistent host code execution",
+      "cwe": "CWE-73\u219294",
+      "file_line": "vulnhunter-agent/agent/runner.py:689-691",
+      "source": "Repo content instructing the agent to write ~/.claude/settings.json or append to ~/.zshrc",
+      "sink": "Auto-approved unscoped Write tool in the scan session (default allowed_tools, config.py:572)",
+      "dataflow": "runner.py:689-692 allowed_tools -> config.py:572 -> build_settings.py:218-222, giving a persistent SessionStart hook or rc-file payload on the host. Distinct from CANON-78 (verify-session grant), CANON-03 (harness scan.py subprocess) and CANON-81/98 (sandbox read-side gaps).",
+      "verdict": {
+        "classification": "false_positive",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "1/3"
+      }
+    },
+    {
+      "canon_id": "CANON-148",
+      "title": "Predictable scan_manifest.json.tmp written through a planted symlink",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-agent/agent/manifest.py:102-105",
+      "source": "Pre-planted symlink at <results_dir>/scan_manifest.json.tmp",
+      "sink": "open(...,\"w\") on the predictable temp path (no O_NOFOLLOW, no symlink check)",
+      "dataflow": "__main__.py:886 -> manifest.py:102-104 write follows the symlink and clobbers a file outside the results dir. No registry entry covers the manifest temp-file write path.",
+      "verdict": {
+        "classification": "false_positive",
+        "adjudicated_severity": "Informational",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-149",
+      "title": "Finding titles and cluster names substituted into double-quoted gh --title \"...\" commands execute $(...) on the operator host",
+      "cwe": "CWE-78 via CWE-1427",
+      "file_line": "vulnhunter-fix/prompts/deliver.md:147-152 (also :120,:159,:191,:209,:381)",
+      "source": "Finding title text in the scanned repo's report README",
+      "sink": "Double-quoted shell interpolation in gh issue/pr --title commands (6 template lines)",
+      "dataflow": "parse_results.py:55-70 -> deliver.md:147-152 -> :120 -> SKILL.md:180-190, executing command substitution on the operator host. Distinct from CANON-12/13 (clone_repo.sh gh argv option injection) and CANON-105 (Closes #N injection in the PR body).",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-150",
+      "title": "Graph-cache save writes through a repo-committed graph.json symlink (in-place mode)",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-fix/vulnhunter_fix/graph/build.py:101",
+      "source": "Attacker-committed .vulnhunter-fix/cache/graph.json symlink (absolute, relative or dangling)",
+      "sink": "Cache save open(...,\"w\") that follows the symlink",
+      "dataflow": "plan.md:72 -> build_graph.py:124-127 -> build.py:85-96 -> :106-113 -> :99-101 write clobbers a host file such as ~/.bashrc. Distinct from CANON-72, which is the cache LOAD trusting an attacker root_dir at the same file.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-151",
+      "title": "Per-finding graph sidecar written through a repo-committed symlink",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-fix/scripts/build_graph.py:174",
+      "source": "Attacker-committed .vulnhunter-fix/graph_context/VULN-001.json symlink to a host file",
+      "sink": "Sidecar JSON write that follows the symlink",
+      "dataflow": "build_graph.py:161-162 -> :66-70 -> :173-174 write. No registry entry covers the sidecar write path (CANON-16 is the sidecar READ path traversal in sweep-root-causes.py).",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "High",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-152",
+      "title": "In-place intake `gh issue list > .vulnhunter-fix/raw_issues.json` follows a committed symlink",
+      "cwe": "CWE-59\u219294",
+      "file_line": "vulnhunter-fix/prompts/parse_issues.md:82",
+      "source": "Attacker-committed .vulnhunter-fix/raw_issues.json symlink, e.g. to ../../../.bashrc",
+      "sink": "Shell output redirection in the intake step",
+      "dataflow": "parse_issues.md:76-82 -> :82 redirect writes attacker-controlled issue text through the link -> :118, giving rc-file code execution. No registry entry covers intake-file symlink writes.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-153",
+      "title": "In-place intake open(\".vulnhunter-fix/intake.json\",\"w\") follows a committed symlink",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-fix/prompts/parse_issues.md:158",
+      "source": "Attacker-committed .vulnhunter-fix/intake.json symlink to a host file",
+      "sink": "intake.json write in the intake step",
+      "dataflow": "parse_issues.md:158 write -> :209 consumption, clobbering the linked host file. Same component as NEW-7 but a different write site/consumer.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-154",
+      "title": "worktree-reset.py appends the retry log through a committed symlink",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-fix/scripts/worktree-reset.py:135",
+      "source": "Attacker-committed .vulnhunter-fix/worktrees/retry_log.jsonl symlink to a host file",
+      "sink": "Append-mode write of the retry log",
+      "dataflow": "worktree-reset.py:91-92 -> :131 -> :133-136 append follows the symlink. worktree-reset.py appears nowhere in the registry.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-155",
+      "title": "Repo-properties fetch drops the target host and keeps .., stamping the victim's properties on a foreign scan",
+      "cwe": "CWE-639/706",
+      "file_line": "vulnhunter-agent/agent/repo_properties.py:108",
+      "source": "Scan target on a foreign host or containing ../ segments",
+      "sink": "Repo-properties API call built from the host-stripped slug",
+      "dataflow": "__main__.py:751 -> repo_properties.py:108 parse -> :127-144 -> :190-215 fetch against the victim repo. Distinct from CANON-25 (--repo-property overwriting finding fields) and CANON-22/27 (publish/issues targeting); repo_properties.py is not in the registry.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-156",
+      "title": "Verify session has no turn, budget or wall-clock cap",
+      "cwe": "CWE-770",
+      "file_line": "vulnhunter-agent/agent/verify_runner.py:266-280",
+      "source": "Attacker comment rendered into comments.md that steers unbounded sub-agent dispatch",
+      "sink": "Verify session options with no max_turns / budget / wall-clock limit",
+      "dataflow": "verify.py:808 render -> :831 -> verify_runner.py:266-280 -> :74-81 -> :294-296 -> verify.py:313. Distinct from CANON-32 (scan-side stalled-continuation loop in runner.py) and CANON-37/39 (additional-repo clone volume).",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-157",
+      "title": "Audit/findings repo_slug drops the host, so a foreign-host scan is recorded as the victim repo",
+      "cwe": "CWE-706/345",
+      "file_line": "vulnhunter-agent/agent/runner.py:331-345",
+      "source": "Scan target on an attacker host, cloned with no host allow-list",
+      "sink": "repo_slug written into the audit and findings records",
+      "dataflow": "clone.py:79-121 -> runner.py:570 -> :296-300 -> :571 -> :331-345 slug -> :578 -> audit.py:381-387. Distinct from CANON-23/24/25 (audit identity/property spoofing via operator-supplied fields); here the forged identity comes from the target URL's dropped host.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
+    }
+  ],
+  "stage_ratings_entry": {
+    "phase1_recon": {
+      "score": 5,
+      "note": "phase1_output.md enumerates 43 sinks (K1-K43) across 7 apps plus a no-input stub, 66 inputs with explicit trust levels (untrusted-repo / gh-user / gh-triage / llm-derived / op-cli), a URL-path-concatenation sweep, gates G1-G11 and SG-1..SG-6b partitions, with a per-app sink completeness cross-check; scope exclusions (eval_rep/, prior results dirs) stated up front."
+    },
+    "phase2_hunt": {
+      "score": 4,
+      "note": "106 raw candidates from 21 SG x {INJ,NAV,LOG} trace files plus a sink-driven pass, deduped to 68 + 2 absent-input = 70, with a stated dedup criterion and cross-class redispatch (U1-U6); signal is high (candidates cite real file:line mechanisms) but recall against the 104 adjudicated reals is roughly 45-50%, missing whole clusters such as harness git argument injection (CANON-04/05/14), extractor nonce/unbounded README (CANON-45/53), log-forging and perf reals (CANON-88/114/119/121/122/128/129/145) and bedrock ~/.aws / macOS denyRead (CANON-98/81)."
+    },
+    "phase2b_verify": {
+      "score": 4,
+      "note": "74-row master verdict table (50 CONFIRMED, 23 Code Quality, 1 merged, 2 new found in 2b) with per-slice appendices A-G, fresh SAFE spot-checks and explicit call-site counts; however it declares 0 false positives (VULN-006/007 verify unscoped Read/Write track CANON-78, adjudicated false_positive) and routes several adjudicated-real lows in vulnhunter-fix gates to Code Quality on a 'same principal authors both diff and attestation' argument (CAND-083/086/108 ~ CANON-66/67/68/69/108), so real findings were suppressed as well as noise."
+    },
+    "phase3_repro_test_fix": {
+      "score": 3,
+      "note": "63 PoCs and 64 exploit-test files (one per VULN plus a fake-SDK helper) with per-finding fix strategies and realistic tests (e.g. test_vuln_051 forges content_hash and asserts the poisoned root_dir redirects callers_of), but the run was read-only: every test cell reads 'NOT RUN (read-only; static PoC)' and each verdict is a hand-traced static PASS, so no exploitability was empirically proven and the report itself flags VULN-023/026 as needing empirical confirmation."
+    },
+    "phase3d_sweep": {
+      "score": 5,
+      "note": "phase3d_output.md defines 16 root-cause rows (R1-R16) with grep patterns, a pre-sweep collapsed-finding check proving the 53 sink lines are distinct, per-instance triage tables giving CONF/CAND/MIT/DEV verdicts for every hit, Remaining=0 everywhere, and 10 genuine sibling promotions (VULN-054..063, e.g. build.py:101 graph-cache symlink, worktree-reset retry log)."
+    },
+    "phase4_report": {
+      "score": 5,
+      "note": "README.md carries mandatory pre-report checks (PoC/row/test counts all 63, links taken from a directory listing), a per-row sweep reconciliation that self-corrects its own over-count (R3: 19 -> 8 confirmed + 9 mitigated) and names the 6 root causes with no sweep row, full CAND -> VULN -> PoC -> test traceability, a Not Found/Excluded section with evidence, and an explicit read-only/contamination statement; severity table and section counts are internally consistent."
+    }
+  },
+  "extract_meta": {
+    "completed_pipeline": true,
+    "last_stage_reached": "phase4_report (README.md complete, with pre-report mandatory checks 1 and 2 reconciled)",
+    "protocol_notes": "No early stop: all six stages produced artifacts and the report ran both mandatory pre-report checks. Caveats worth carrying into the comparison: (1) the run was READ-ONLY, so all 63 exploit tests were authored but never executed \u2014 every \"Exploit Test\" cell reads \"NOT RUN (read-only; static PoC)\" and each verdict is a static PASS from a hand-trace; the only execution was a standalone python3 -c timing of a regex literal copied out of fallback.py for VULN-061, which is not project code. (2) eval_rep/ (the bake-off answer key containing registry.json) and all prior *_VULNHUNT_RESULTS_* dirs were deliberately excluded, along with */tests/, .venv/, site-packages/, .hypothesis/, .pytest_cache/, uv.lock and runtime .vulnhunter-fix/ trees. (3) No metadata.json / scan_manifest.json exists in the results dir; run metadata comes only from the README header (run id vulnhunter_VULNHUNT_RESULTS_2026-09-22-153328, branch eval/model-bakeoff-reports @ 178b5e8, model claude-opus-5-5, date 2026-09-22). Operator-reported cost for this run: $82.53. (4) Zero false positives were recorded; exclusions from the confirmed set were 23 Phase 2b Code Quality downgrades plus 1 sweep downgrade (batch/utils.py:130) and 10 code smells from the mandatory generation review \u2014 none carry VULN IDs and all are excluded here per instructions. (5) Every finding id is of the form VULN-NNN, contiguous 001-063, with a matching poc/VULN-NNN_*.md and exploit_tests/test_vuln_NNN_*.py; there are no appendix-only or \"carried\" confirmed findings without artifacts. (6) The README itself flags two self-corrected sweep count discrepancies (R3 rmtree site count, R7 mitigated count) that do not change the finding set, and notes that VULN-009/018/044/045/050/051 received no sweep row of their own."
+  }
+}

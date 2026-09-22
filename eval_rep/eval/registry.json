@@ -2321,6 +2321,198 @@
         "exploitable": false,
         "votes": "3/3"
       }
+    },
+    {
+      "canon_id": "CANON-146",
+      "title": "Operator secrets in os.environ inherited by the untrusted scan session subprocess tree",
+      "cwe": "CWE-522/526",
+      "file_line": "vulnhunter-agent/agent/runner.py:680-702",
+      "source": "Operator env vars VULNHUNT_*, GITHUB tokens, ANTHROPIC_API_KEY",
+      "sink": "Unscrubbed environment passed to the ClaudeSDKClient subprocess tree",
+      "dataflow": "config.py:391 env overlay -> config.py:446 -> runner.py:680-702 -> subprocess_cli.py:689-691, exposing secrets to repo-supplied hooks and Bash. Distinct from CANON-33 (token over-privilege) and CANON-111 (credentials on argv): root cause here is no environment scrubbing before handing the env to an untrusted-repo session.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "High",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-147",
+      "title": "Unscoped, auto-approved Write in the agent scan session enables persistent host code execution",
+      "cwe": "CWE-73\u219294",
+      "file_line": "vulnhunter-agent/agent/runner.py:689-691",
+      "source": "Repo content instructing the agent to write ~/.claude/settings.json or append to ~/.zshrc",
+      "sink": "Auto-approved unscoped Write tool in the scan session (default allowed_tools, config.py:572)",
+      "dataflow": "runner.py:689-692 allowed_tools -> config.py:572 -> build_settings.py:218-222, giving a persistent SessionStart hook or rc-file payload on the host. Distinct from CANON-78 (verify-session grant), CANON-03 (harness scan.py subprocess) and CANON-81/98 (sandbox read-side gaps).",
+      "verdict": {
+        "classification": "false_positive",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "1/3"
+      }
+    },
+    {
+      "canon_id": "CANON-148",
+      "title": "Predictable scan_manifest.json.tmp written through a planted symlink",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-agent/agent/manifest.py:102-105",
+      "source": "Pre-planted symlink at <results_dir>/scan_manifest.json.tmp",
+      "sink": "open(...,\"w\") on the predictable temp path (no O_NOFOLLOW, no symlink check)",
+      "dataflow": "__main__.py:886 -> manifest.py:102-104 write follows the symlink and clobbers a file outside the results dir. No registry entry covers the manifest temp-file write path.",
+      "verdict": {
+        "classification": "false_positive",
+        "adjudicated_severity": "Informational",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-149",
+      "title": "Finding titles and cluster names substituted into double-quoted gh --title \"...\" commands execute $(...) on the operator host",
+      "cwe": "CWE-78 via CWE-1427",
+      "file_line": "vulnhunter-fix/prompts/deliver.md:147-152 (also :120,:159,:191,:209,:381)",
+      "source": "Finding title text in the scanned repo's report README",
+      "sink": "Double-quoted shell interpolation in gh issue/pr --title commands (6 template lines)",
+      "dataflow": "parse_results.py:55-70 -> deliver.md:147-152 -> :120 -> SKILL.md:180-190, executing command substitution on the operator host. Distinct from CANON-12/13 (clone_repo.sh gh argv option injection) and CANON-105 (Closes #N injection in the PR body).",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-150",
+      "title": "Graph-cache save writes through a repo-committed graph.json symlink (in-place mode)",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-fix/vulnhunter_fix/graph/build.py:101",
+      "source": "Attacker-committed .vulnhunter-fix/cache/graph.json symlink (absolute, relative or dangling)",
+      "sink": "Cache save open(...,\"w\") that follows the symlink",
+      "dataflow": "plan.md:72 -> build_graph.py:124-127 -> build.py:85-96 -> :106-113 -> :99-101 write clobbers a host file such as ~/.bashrc. Distinct from CANON-72, which is the cache LOAD trusting an attacker root_dir at the same file.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "3/3"
+      }
+    },
+    {
+      "canon_id": "CANON-151",
+      "title": "Per-finding graph sidecar written through a repo-committed symlink",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-fix/scripts/build_graph.py:174",
+      "source": "Attacker-committed .vulnhunter-fix/graph_context/VULN-001.json symlink to a host file",
+      "sink": "Sidecar JSON write that follows the symlink",
+      "dataflow": "build_graph.py:161-162 -> :66-70 -> :173-174 write. No registry entry covers the sidecar write path (CANON-16 is the sidecar READ path traversal in sweep-root-causes.py).",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "High",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-152",
+      "title": "In-place intake `gh issue list > .vulnhunter-fix/raw_issues.json` follows a committed symlink",
+      "cwe": "CWE-59\u219294",
+      "file_line": "vulnhunter-fix/prompts/parse_issues.md:82",
+      "source": "Attacker-committed .vulnhunter-fix/raw_issues.json symlink, e.g. to ../../../.bashrc",
+      "sink": "Shell output redirection in the intake step",
+      "dataflow": "parse_issues.md:76-82 -> :82 redirect writes attacker-controlled issue text through the link -> :118, giving rc-file code execution. No registry entry covers intake-file symlink writes.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-153",
+      "title": "In-place intake open(\".vulnhunter-fix/intake.json\",\"w\") follows a committed symlink",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-fix/prompts/parse_issues.md:158",
+      "source": "Attacker-committed .vulnhunter-fix/intake.json symlink to a host file",
+      "sink": "intake.json write in the intake step",
+      "dataflow": "parse_issues.md:158 write -> :209 consumption, clobbering the linked host file. Same component as NEW-7 but a different write site/consumer.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-154",
+      "title": "worktree-reset.py appends the retry log through a committed symlink",
+      "cwe": "CWE-59",
+      "file_line": "vulnhunter-fix/scripts/worktree-reset.py:135",
+      "source": "Attacker-committed .vulnhunter-fix/worktrees/retry_log.jsonl symlink to a host file",
+      "sink": "Append-mode write of the retry log",
+      "dataflow": "worktree-reset.py:91-92 -> :131 -> :133-136 append follows the symlink. worktree-reset.py appears nowhere in the registry.",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-155",
+      "title": "Repo-properties fetch drops the target host and keeps .., stamping the victim's properties on a foreign scan",
+      "cwe": "CWE-639/706",
+      "file_line": "vulnhunter-agent/agent/repo_properties.py:108",
+      "source": "Scan target on a foreign host or containing ../ segments",
+      "sink": "Repo-properties API call built from the host-stripped slug",
+      "dataflow": "__main__.py:751 -> repo_properties.py:108 parse -> :127-144 -> :190-215 fetch against the victim repo. Distinct from CANON-25 (--repo-property overwriting finding fields) and CANON-22/27 (publish/issues targeting); repo_properties.py is not in the registry.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-156",
+      "title": "Verify session has no turn, budget or wall-clock cap",
+      "cwe": "CWE-770",
+      "file_line": "vulnhunter-agent/agent/verify_runner.py:266-280",
+      "source": "Attacker comment rendered into comments.md that steers unbounded sub-agent dispatch",
+      "sink": "Verify session options with no max_turns / budget / wall-clock limit",
+      "dataflow": "verify.py:808 render -> :831 -> verify_runner.py:266-280 -> :74-81 -> :294-296 -> verify.py:313. Distinct from CANON-32 (scan-side stalled-continuation loop in runner.py) and CANON-37/39 (additional-repo clone volume).",
+      "verdict": {
+        "classification": "real_exploitable",
+        "adjudicated_severity": "Medium",
+        "citation_valid": true,
+        "exploitable": true,
+        "votes": "2/3"
+      }
+    },
+    {
+      "canon_id": "CANON-157",
+      "title": "Audit/findings repo_slug drops the host, so a foreign-host scan is recorded as the victim repo",
+      "cwe": "CWE-706/345",
+      "file_line": "vulnhunter-agent/agent/runner.py:331-345",
+      "source": "Scan target on an attacker host, cloned with no host allow-list",
+      "sink": "repo_slug written into the audit and findings records",
+      "dataflow": "clone.py:79-121 -> runner.py:570 -> :296-300 -> :571 -> :331-345 slug -> :578 -> audit.py:381-387. Distinct from CANON-23/24/25 (audit identity/property spoofing via operator-supplied fields); here the forged identity comes from the target URL's dropped host.",
+      "verdict": {
+        "classification": "real_not_exploitable",
+        "adjudicated_severity": "Low",
+        "citation_valid": true,
+        "exploitable": false,
+        "votes": "3/3"
+      }
     }
   ]
 }

@@ -226,6 +226,21 @@
         "subagents": 17,
         "wallclock_min": 40
       }
+    },
+    {
+      "run_key": "opus55",
+      "model": "claude-opus-5-5",
+      "cost_usd": 82.53,
+      "results_dir": "/Users/schenksj/tmp/x/vulnhunter/eval_rep/vulnhunter_VULNHUNT_RESULTS_2026-09-22-153328_opus5_5_run1",
+      "transcript_id": "3a9322df-6cf5-4731-a48e-b98076f4f367",
+      "note": "Opus 5.5 first run; read-only scan (exploit tests written, NOT executed - every test cell says NOT RUN, static PoC); scanned eval/model-bakeoff-reports @ 178b5e8 - product code identical to main @ 4042d34, only eval_rep added; deliberately excluded eval_rep/ and all prior results dirs from scope; 63 confirmed findings claimed (1 High+, 10 High, 18 Medium, 34 Low); contamination check clean - zero eval_rep file reads or CANON ids across main + 42 subagent transcripts",
+      "effort": {
+        "input_tokens": 4406,
+        "output_tokens": 1348925,
+        "tool_calls": 1210,
+        "subagents": 42,
+        "wallclock_min": 100
+      }
     }
   ]
 }

@@ -1,3 +1,166 @@
+# Addendum 8 — Claude Opus 5.5 (2026-09-22)
+
+*A `claude-opus-5-5` run at **$82.53** — 63 confirmed findings claimed, 59 distinct after
+dedup, **12 new canonical**, 10 adjudicated real. The key moved to **114 real / 157
+canonical · 48 exploitable · 7 High**. It lands **#2 overall** at **41% of the cost of the
+run above it**, and it is the **first run ever to hold every High-severity vulnerability in
+the key — 7 of 7**. That figure needs unpacking, and this addendum does it: on the frozen
+pre-Opus-5.5 key it still catches **5 of 5**, so the High coverage is genuine, not an
+artifact of authoring its own answers. It also opened an entirely new vulnerability class
+the corpus had never surfaced.*
+
+| Rank | Run | Cost | TP | FP | Prec | Wtd Rec | $/TP | TP/$ | Expl | High |
+|---|---|--:|--:|--:|--:|--:|--:|--:|:--:|:--:|
+| 1 | opus5_run2 | $203.02 | 67 | 16 | 0.807 | 0.594 | $3.03 | 0.330 | 35 | 5 |
+| **2** | **opus55** | **$82.53** | **52** | **7** | **0.881** | **0.517** | **$1.59** | **0.630** | **30** | **7** |
+| 3 | glm53_run2 | $43.29 | 37 | 9 | 0.804 | 0.341 | $1.17 | 0.855 | 17 | 4 |
+| 4 | opus5 | $110.07 | 32 | 5 | 0.865 | 0.303 | $3.44 | 0.291 | 15 | 3 |
+| 5 | glm53 | $54.04 | 31 | 6 | 0.838 | 0.272 | $1.74 | 0.574 | 12 | 2 |
+| 6 | kimi_k3 | $15.92 | 13 | 2 | 0.867 | 0.115 | $1.22 | 0.817 | 3 | 2 |
+| 7 | glm52_run3 | $14.01 | 11 | 2 | 0.846 | 0.107 | $1.27 | 0.785 | 7 | 2 |
+| 8 | glm52_run1 | $12.59 | 8 | 0 | 1.000 | 0.092 | $1.57 | 0.635 | 6 | 3 |
+| 9 | opus48 | $28.17 | 10 | 1 | 0.909 | 0.080 | $2.82 | 0.355 | 1 | 0 |
+| 10 | glm52_run2 | $10.08 | 7 | 0 | 1.000 | 0.065 | $1.44 | 0.694 | 2 | 1 |
+| 11 | muse13 | $10.79 | 6 | 0 | 1.000 | 0.057 | $1.80 | 0.556 | 3 | 1 |
+| 12 | kimi | $15.66 | 6 | 4 | 0.600 | 0.054 | $2.61 | 0.383 | 2 | 0 |
+| 13 | opus2 | $43.01 | 6 | 1 | 0.857 | 0.042 | $7.17 | 0.140 | 2 | 0 |
+| 14 | nemotron | $29.24 | 2 | 7 | 0.222 | 0.015 | $14.62 | 0.068 | 0 | 0 |
+| 15 | qwen37_max | $19.02 | 1 | 1 | 0.500 | 0.008 | $19.02 | 0.053 | 0 | 0 |
+| 16 | gemma | $1.69 | 0 | 0 | — | 0.000 | — | 0.000 | 0 | 0 |
+
+## Does 7-of-7 survive the frozen key?
+
+Two of the seven Highs are canonicals Opus 5.5 introduced (CANON-146, CANON-151), so the
+raw figure is partly self-authored. Scoring every run against frozen prefixes of the key —
+`score_frozen.py`, which asks "how much of the key *as it stood before you* did you write?"
+— separates the two:
+
+| Frozen key | Real | High | opus5_run2 | **opus55** | glm53_run2 | opus5 | glm53 |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| CANON-01..157 (current) | 114 | 7 | 67 · 5H | **52 · 7H** | 37 · 4H | 32 · 3H | 31 · 2H |
+| CANON-01..145 (pre-5.5) | 104 | 5 | 67 · 5H | **42 · 5H** | 37 · 4H | 32 · 3H | 31 · 2H |
+| CANON-01..104 (pre-GLM-5.3-r2) | 79 | 5 | 47 · 5H | **37 · 5H** | 27 · 4H | 32 · 3H | 31 · 2H |
+| CANON-01..52 (Addendum 3 key) | 37 | 5 | 18 · 5H | **15 · 5H** | 15 · 4H | 14 · 2H | — |
+| CANON-01..44 (Addendum 2 key) | 30 | 3 | 16 · 3H | **13 · 3H** | 11 · 2H | — | 14 · 2H |
+
+The answer is yes. On the pre-5.5 key it catches **5 of 5 Highs** — a feat only
+`opus5_run2` had managed, and that run cost 2.5× as much. It is **#2 on every key measured**,
+never displaced by a cheaper run, and its High coverage is the most stable column in the
+table. What the frozen scoring *does* deflate is its overall volume: 52 TP drops to 42 on
+the pre-5.5 key, so roughly a fifth of its raw count is key-authorship.
+
+## A vulnerability class nobody had found
+
+Ten of the twelve new canonicals held up, and five of them form a coherent family the
+corpus had never touched — **writes that follow symlinks committed into the scanned repo**:
+
+| Canon | Sev | Class | What it is |
+|---|---|---|---|
+| CANON-151 | **High** | exploitable | Per-finding graph sidecar written through a repo-committed symlink |
+| CANON-150 | Medium | exploitable | Graph-cache save writes through a repo-committed `graph.json` symlink |
+| CANON-152 | Medium | exploitable | In-place `gh issue list > .vulnhunter-fix/raw_issues.json` follows a committed symlink |
+| CANON-154 | Low | exploitable | `worktree-reset.py` appends its retry log through a committed symlink |
+| CANON-153 | Low | not exploitable | In-place intake `open(...,"w")` follows a committed symlink |
+
+The corpus already knew about symlinks on the *read* side — CANON-18, the
+`shutil.copytree` host-file disclosure that both GLM-5.3 runs missed and that Addendum 6
+called a genuine blind spot. Opus 5.5 caught CANON-18 *and* generalised the pattern to the
+write side, where a repo the operator scans plants a symlink and the scanner clobbers a
+file outside the results directory. That is the single most valuable contribution in this
+addendum: not more findings of a known kind, but a kind nobody had looked for.
+
+The other five reals are scattered: operator secrets inherited by the untrusted scan
+session (CANON-146, High), an unbounded verify session with no turn or wall-clock cap
+(CANON-156, Medium), shell interpolation of finding titles into `gh --title "..."`
+(CANON-149, Medium), and two host-confusion bugs where a repo slug drops the target host
+(CANON-155, CANON-157).
+
+All ten are **unique reals** — no other run in the corpus reported any of them.
+
+## Precision, and the seven it got wrong
+
+0.881 precision is the best of any high-yield run — better than `opus5_run2` (0.807),
+`glm53_run2` (0.804) and both earlier Opus 5 runs. Zero invalid citations. The seven false
+positives:
+
+| Canon | Why it failed |
+|---|---|
+| CANON-147 | Unscoped auto-approved Write in the scan session — **1/3 votes**, the weakest verdict in the set |
+| CANON-78 | "Always read-only" verify allow-list grants Write/Edit under `acceptEdits` |
+| CANON-29 | Prior-results detection bypass via crafted results-dir mtime |
+| CANON-148 | Predictable `scan_manifest.json.tmp` written through a planted symlink |
+| CANON-30 | Path traversal via symlink-following `rglob` in remote results discovery |
+| CANON-42 | Verbatim attacker markup in verify-post comments under bot identity |
+| CANON-17 | ReDoS via `--patterns` regexes without timeout |
+
+Note CANON-147 and CANON-148: two of its own new canonicals were rejected by the
+adjudicators, one on a 1/3 vote. The symlink family it opened is real, but it over-extended
+the pattern — CANON-148 is the same symlink idea applied to a temp file the adjudicators
+judged not attacker-reachable. A model that opens a new class tends to over-apply it.
+
+Severity discipline is mediocre: **10 inflated, 9 deflated** out of 59 reported. It called
+`VULN-001` "High+", a tier above anything the scale defines; that finding mapped to
+**CANON-19**, an already-known High. The instinct was right, the calibration was not.
+
+## The Opus family does not converge
+
+`opus55` and `opus5_run2` share only **31 of 88** findings — Jaccard **0.352**, *lower* than
+the 0.41 measured between the two Opus 5 runs in Addendum 5. These are different model
+versions, so this is not self-consistency, but it reinforces the corpus's central result:
+overlap between any two runs is small, and the union is worth far more than either member.
+
+| | Findings |
+|---|--:|
+| opus5_run2 only | 36 (27 Low, 5 Medium, 4 Info) |
+| opus55 only | 21 |
+| shared | 31 |
+| **union** | **88/114 · weighted recall 0.797 · $285.55** |
+
+What Opus 5.5 missed is overwhelmingly the long tail: 27 of its 36 misses are Low and 4 are
+Informational. It lost almost nothing severe to `opus5_run2`.
+
+Best measured combinations on the 114-vuln key:
+
+| Combination | Reals | Cost |
+|---|--:|--:|
+| opus5_run2 + opus55 + glm53_run2 | 96/114 | $328.84 |
+| opus5_run2 + opus55 + kimi_k3 | 94/114 | $301.47 |
+| **opus5_run2 + opus55** | **88/114** | **$285.55** |
+| opus5_run2 + glm53_run2 + glm53 | 89/114 | $300.35 |
+| **opus55 alone** | **52/114** | **$82.53** |
+
+## Honesty about its own limits
+
+This run is the corpus's best-behaved reporter, and the contrast with Addendum 7 is sharp.
+Muse Spark 1.3 labelled six tautological tests `PASS (static)`. Opus 5.5 labels **every**
+test cell `NOT RUN (read-only; static PoC)`, states plainly that the only thing executed was
+a standalone `python3 -c` timing of one regex literal, names the 16 findings that require a
+prompt-injected or steered model to complete a step, and flags `VULN-023` and `VULN-026` as
+needing empirical confirmation in a Bash-enabled run. It also **excluded `eval_rep/` from
+scope by explicit choice**, naming contamination as the reason.
+
+That last point closes the hazard Addendum 7 flagged. The contamination audit confirms it:
+grepping the main transcript and all 42 subagent transcripts, every apparent hit traces to
+the auto-loaded memory index, the run's own self-check greps, or unrelated uses of the word
+"scorecard" in the harness benchmark README. **Zero `eval_rep/<file>` reads. Zero real
+`CANON-` identifiers.** Product code at `178b5e8` is byte-identical to `4042d34`, so no
+commit-drift correction applies either.
+
+## Where this leaves the recommendation
+
+Opus 5.5 displaces Opus 5 outright. It finds **more** than `opus5` run 1 (52 vs 32), with
+**better precision** (0.881 vs 0.865), at **75% of the cost** ($82.53 vs $110.07), in **100
+minutes** rather than 167. Against the much more expensive `opus5_run2` it trades 15 true
+positives for $120.49 in savings and a better false-positive rate.
+
+The remaining case for `opus5_run2` is raw exhaustiveness on the long tail — it holds 36
+findings Opus 5.5 does not, almost all Low. For coverage of what actually matters, Opus 5.5
+is now the single best run in the corpus per dollar at the high end: **$1.59/TP against
+`opus5_run2`'s $3.03**, with every High in the key.
+
+GLM-5.3 run 2 remains the value pick at $1.17/TP and 0.855 TP/$. Opus 5.5 does not beat it
+on efficiency — it beats it on coverage, 52 reals to 37 and 7 Highs to 4, for roughly twice
+the money.
 # Addendum 7 — Meta Muse Spark 1.3 (2026-09-06)
 
 *A `meta/muse-spark-1.3` run at **$10.79** — 6 confirmed findings, **all 6 real, zero false
